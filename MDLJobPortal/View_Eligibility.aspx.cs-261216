@@ -1,0 +1,295 @@
+﻿using System;
+using System.Data;
+using System.Web.UI;
+using System.Web.UI.HtmlControls;
+using System.Web.UI.WebControls;
+using System.Drawing;
+using Com.MDL.Services;
+using ServiceProvider;
+using System.Net;
+using System.Text;
+
+public partial class MDLJobPortal2016_View_Eligibility : System.Web.UI.Page
+{
+    jobportal objdal = new jobportal();
+    biztbl_post_job obj_post_Post = new biztbl_post_job();
+    biztbl_job_apply obj_jobapply = new biztbl_job_apply();
+    IJob_User objuser = new Job_User();
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            if (!IsPostBack)
+            {
+                BindData();
+            }
+
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
+        }
+    }
+
+    private void BindData()
+    {
+        try
+        {
+            DataSet ds = objuser.GetJobPostDetails(objdal.Decode(Request.QueryString["id"]));
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                if (!string.IsNullOrEmpty(ds.Tables[0].Rows[0]["post_only_for"].ToString()))
+                {
+                    if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("general"))
+                    {
+                        divGeneral.Visible = true;
+                    }
+                    else
+                    {
+                        divGeneral.Visible = false;
+                    }
+                    if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("sc"))
+                    {
+                        divsc.Visible = true;
+                    }
+                    else
+                    {
+                        divsc.Visible = false;
+                    }
+                    if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("obc"))
+                    {
+                        divOBC.Visible = true;
+                    }
+                    else
+                    {
+                        divOBC.Visible = false;
+                    }
+                    if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("st"))
+                    {
+                        divst.Visible = true;
+                    }
+                    else
+                    {
+                        divst.Visible = false;
+                    }
+                    if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("pd"))
+                    {
+                        if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("general"))
+                        {
+                            divGenPWD.Visible = true;
+                        }
+                        else
+                        {
+                            divGenPWD.Visible = false;
+                        }
+                        if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("sc"))
+                        {
+                            divSCPWD.Visible = true;
+                        }
+                        else
+                        {
+                            divSCPWD.Visible = false;
+                        }
+                        if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("obc"))
+                        {
+                            divOBCPWD.Visible = true;
+                        }
+                        else
+                        {
+                            divOBCPWD.Visible = false;
+                        }
+                        if (ds.Tables[0].Rows[0]["post_only_for"].ToString().Contains("st"))
+                        {
+                            divSTPWD.Visible = true;
+                        }
+                        else
+                        {
+                            divSTPWD.Visible = false;
+                        }
+
+                    }
+                }
+
+
+                lblExpRe.Text = ds.Tables[0].Rows[0]["Experience_to_be_reckoned_as_on"].ToString();
+                lblUpperAgeLimitAsOn.Text = ds.Tables[0].Rows[0]["Age_limit_on"].ToString();
+
+                string Degree_ids = ds.Tables[0].Rows[0]["Degree_ids"].ToString();
+                DataSet ds1 = objuser.Get_Degree_ids(Degree_ids);
+
+                StringBuilder str = new StringBuilder();
+                str.Append("<html><table>");
+
+                string[] MinPer = ds.Tables[0].Rows[0]["Percentage_min"].ToString().Split(',');
+
+                for (int i = 0; i < MinPer.Length; i++)
+                {
+                    str.Append("<tr><td>" + ds1.Tables[0].Rows[i]["Degree_name"].ToString() + " : " + MinPer[i] + "% </td><td></td></tr>");
+                }
+
+                str.Append("</table></html>");
+
+                divMinimumPer.InnerHtml = str.ToString();
+
+
+                int Post_age_max = Convert.ToInt32(ds.Tables[0].Rows[0]["Post_age_max"].ToString());
+
+                int Obc_age_relaxation = Convert.ToInt32(ds.Tables[0].Rows[0]["Obc_age_relaxation"].ToString());
+                int General_age_relaxation = Convert.ToInt32(ds.Tables[0].Rows[0]["General_age_relaxation"].ToString());
+                int Sc_age_relaxation = Convert.ToInt32(ds.Tables[0].Rows[0]["Sc_age_relaxation"].ToString());
+                int St_age_relaxation = Convert.ToInt32(ds.Tables[0].Rows[0]["St_age_relaxation"].ToString());
+                int Physical_disability_age_relaxation = Convert.ToInt32(ds.Tables[0].Rows[0]["Physical_disability_age_relaxation"].ToString());
+
+                int GeneralAge = Post_age_max + General_age_relaxation;
+                int ObcAge = Post_age_max + Obc_age_relaxation;
+                int ScAge = Post_age_max + Sc_age_relaxation;
+                int StAge = Post_age_max + St_age_relaxation;
+
+                int ObcPwd = Post_age_max + Obc_age_relaxation + Physical_disability_age_relaxation;
+                int ScPwd = Post_age_max + Sc_age_relaxation + Physical_disability_age_relaxation;
+                int GeneralPwd = Post_age_max + General_age_relaxation + Physical_disability_age_relaxation;
+                int StPwd = Post_age_max + St_age_relaxation + Physical_disability_age_relaxation;
+                string expMin = ds.Tables[0].Rows[0]["Experience_min"].ToString();
+
+                string expMax = ds.Tables[0].Rows[0]["Experience_max"].ToString();
+
+
+                lblWorkExp.Text = "Minimum " + expMin + " Years";
+
+
+                lblJobRequirement.Text = ds.Tables[0].Rows[0]["Job_requirement"].ToString();
+
+                lblNoOfYears.Text = ds.Tables[0].Rows[0]["Experience_min"].ToString();
+                lblUpperAgeLimit.Text = ds.Tables[0].Rows[0]["Post_age_max"].ToString();
+
+                lblGeneralCandidate.Text = GeneralAge.ToString();
+                lblOBC.Text = ObcAge.ToString();
+                lblSC.Text = ScAge.ToString();
+                lblST.Text = StAge.ToString();
+                lblPWD.Text = GeneralPwd.ToString();
+                lblOBCPWD.Text = ObcPwd.ToString();
+                lblSCPWD.Text = ScPwd.ToString();
+                lblSTPWD.Text = StPwd.ToString();
+
+                string isSSC = ds.Tables[0].Rows[0]["isSSC"].ToString();
+                string isHSC = ds.Tables[0].Rows[0]["isHSC"].ToString();
+                string isGraduation = ds.Tables[0].Rows[0]["isGraduation"].ToString();
+                string isPostGraduation = ds.Tables[0].Rows[0]["isPostGraduation"].ToString();
+                string isDiploma = ds.Tables[0].Rows[0]["isDiploma"].ToString();
+
+                if (isDiploma == "Y" && (isSSC == "Y" || isHSC == "Y" || isGraduation == "Y" || isPostGraduation == "Y"))
+                {
+                    lblQualiRequired.Text = "Diploma / ";
+                }
+                else
+                {
+                    lblQualiRequired.Text = "Diploma";
+                }
+
+                if (isPostGraduation == "Y" && isSSC == "Y" && isHSC == "Y" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Post Gradution";
+                }
+
+                else if (isPostGraduation == "Y" && isDiploma == "N" && isSSC == "Y" && isHSC == "Y" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Post Gradution";
+                }
+
+                else if (isPostGraduation == "N" && isDiploma == "N" && isSSC == "Y" && isHSC == "Y" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Gradution";
+                }
+
+                else if (isPostGraduation == "N" && isSSC == "Y" && isHSC == "Y" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Graduation";
+                }
+
+                else if (isPostGraduation == "N" && isDiploma == "N" && isSSC == "Y" && isHSC == "Y" && isGraduation == "N")
+                {
+                    lblQualiRequired.Text = "HSC";
+                }
+
+                else if (isPostGraduation == "N" && isDiploma == "N" && isSSC == "Y" && isHSC == "N" && isGraduation == "N")
+                {
+                    lblQualiRequired.Text = "SSC";
+                }
+
+                else if (isPostGraduation == "Y" && isSSC == "Y" && isHSC == "N" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Post Gradution";
+                }
+                else if (isPostGraduation == "N" && isSSC == "Y" && isHSC == "N" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Gradution";
+                }
+                else if (isHSC == "Y" && isGraduation == "Y")
+                {
+                    lblQualiRequired.Text = "Gradution";
+                } 
+                //For degree
+                string DegreeRequired = "";
+                int countrow = Convert.ToInt32(ds1.Tables[0].Rows.Count.ToString());
+                for (int i = 0; i < countrow; i++)
+                {
+                    string degree = ds1.Tables[0].Rows[i]["Degree_name"].ToString();
+                    DegreeRequired += degree + "/";
+                }
+
+                DegreeRequired = DegreeRequired.TrimEnd('/');
+                string file = "~/writereaddata/" + ds.Tables[0].Rows[0]["Upload_file_name"].ToString();
+                a_Advertisement.HRef = file.ToString();
+
+                string id = objdal.Decode(Request.QueryString["id"]);
+
+                hf_idvalue.Value = objdal.Encode(id); 
+            }
+
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
+        }
+     }
+
+    private void ShowPdf()
+    {
+        try
+        {
+            DataSet ds = objuser.GetJobPostDetails(objdal.Decode(Request.QueryString["id"]));
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                string filename = ds.Tables[0].Rows[0]["Upload_file_name"].ToString();
+                string pdfPath = Server.MapPath("writereaddata/" + filename);
+                WebClient client = new WebClient();
+                Byte[] buffer = client.DownloadData(pdfPath);
+                Response.ContentType = "application/pdf";
+                Response.AddHeader("content-length", buffer.Length.ToString());
+                Response.BinaryWrite(buffer);
+            }
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
+        }
+    }
+    public void showError(string error)
+    {
+        jobportal.writeLog(error, Server.MapPath("~") + "/" + Page.ToString(), Server.MapPath("~/writedata") + "/error_log.txt");
+    }
+
+    protected void lbtn_apply_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            Server.Transfer("Terms_and_conditions.aspx?reg_id=" + Request.QueryString["reg_id"].ToString() + "&id=" + Request.QueryString["id"]);
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
+        }
+
+    }
+}

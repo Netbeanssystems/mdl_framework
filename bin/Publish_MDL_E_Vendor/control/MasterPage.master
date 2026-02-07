@@ -1,0 +1,72 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="control_MasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+
+     <!-- Session Code -->
+
+    <script type="text/javascript">
+        function SessionExpireAlert(timeout) {
+            var seconds = timeout / 1000;
+
+            document.getElementsByName("seconds").innerHTML = seconds;
+            setInterval(function () {
+                seconds--;
+                document.getElementById("seconds").innerHTML = seconds;
+
+            }, 1000);
+            setTimeout(function () {
+                //Show Popup before 20 seconds of timeout.
+                $find("mpeTimeout").show();
+            }, timeout - 20 * 1000);
+            setTimeout(function () {
+                window.location = "index.aspx?s=0";
+            }, timeout);
+        };
+    </script>
+
+    <!--Session Code Ends here -->
+
+
+    <title>Untitled Page</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+            <div id="header">
+  <div class="topHeader">
+    <div class="container_16">
+      <div class="grid_8">
+        <div class="topHeaderMenu">
+          
+          <br />
+        </div>
+      </div>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div id="header-inner">
+
+        <div style="float: right;">
+                    Your Session will expire in&nbsp;<strong><span id="seconds"></span></strong>&nbsp;seconds.<br />
+                </div>
+
+    <div class="container_16">
+      <div class="grid_16" style="text-align:center;"> <img alt="MDL Logo" src="../../images/logo-english.jpg"> </div>
+    </div>
+  </div>
+  <div class="pull-right" style="text-align: right;">Welcome Admin!!!</div>
+</div>
+
+
+
+    
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+    </asp:ContentPlaceHolder>
+    </form>
+    <!--#include file="inc/footer.asp" -->
+</body>
+</html>

@@ -1,0 +1,114 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MDLJobPortal2016/User.master" AutoEventWireup="true" CodeFile="View_Eligibility.aspx.cs" Inherits="MDLJobPortal2016_View_Eligibility" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+<div id="main-content">
+    <div id="main-content-inner">
+        <div class="title-grid">Eligibility</div>  
+        <div class="mdlcontentborders">
+            <div class="divmainpost">
+              <h2>
+                <asp:Label ID="lblJobTitle" runat="server"></asp:Label>
+              </h2>
+              <ul class="listStyle">
+                <li>
+                  <label>Mandatory Education Qualification: </label>
+                  <span>
+                  <asp:Label ID="lblQualiRequired" runat="server"></asp:Label>
+                  </span> </li>
+                <li>
+                  <label>Minimum % required: </label>
+                  <span>
+                  <div id="divMinimumPer" runat="server"></div>
+                  </span> </li>
+                <li>
+                  <label>Work Experience: </label>
+                  <span>
+                  <asp:Label ID="lblWorkExp" runat="server"></asp:Label>
+                  </span> </li>
+                <li>
+                  <label>Job Requirement: </label>
+                  <span>
+                  <asp:Label ID="lblJobRequirement" runat="server"></asp:Label>
+                  </span> </li>
+                <li>
+                  <label>No. of Years of Experience Required as on (
+                    <asp:Label ID="lblExpRe" runat="server"></asp:Label>
+                    ) : </label>
+                  <span>
+                  <asp:Label ID="lblNoOfYears" runat="server" Visible="false"></asp:Label>
+                  </span> </li>
+                  
+            	 <li class="nobg"><ul>
+  				  	<li>
+                  <label>Upper Age Limit as on (
+                    <asp:Label ID="lblUpperAgeLimitAsOn" runat="server"></asp:Label> 
+                    ): </label>  
+                  <span>
+                  <asp:Label ID="lblUpperAgeLimit" runat="server" Visible="false"></asp:Label>
+                  </span> </li>
+          	        <div id="divGeneral" runat="server" visible="false">
+                     <li>
+                  <label>General Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblGeneralCandidate" runat="server"></asp:Label> Years
+                  </span> </li>
+                          </div>
+                       <div id="divOBC" runat="server" visible="false">
+        	        <li>
+                  <label>OBC Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblOBC" runat="server"></asp:Label> Years
+                  </span> </li></div>
+                      <div id="divsc" runat="server" visible="false">
+            	    <li>
+                  <label>SC Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblSC" runat="server"></asp:Label> Years
+                  </span> </li></div>
+                      <div id="divst" runat="server" visible="false">
+            	    <li>
+                  <label>ST Candidates: </label> 
+                  <span>
+                  <asp:Label ID="lblST" runat="server"></asp:Label> Years
+                  </span> </li></div>
+                      <div id="divGenPWD" runat="server" visible="false">
+              	    <li>
+                  <label>General PWD Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblPWD" runat="server"></asp:Label> Years
+                  </span> </li></div>
+                      <div id="divOBCPWD" runat="server" visible="false">
+              	    <li>
+                  <label>OBC PWD Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblOBCPWD" runat="server"></asp:Label> Years
+                  </span> </li></div>
+                      <div id="divSCPWD" runat="server" visible="false">
+               		<li>
+                  <label>SC-PWD Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblSCPWD" runat="server"></asp:Label> Years
+                  </span> </li></div>
+                      <div id="divSTPWD" runat="server" visible="false">
+              		<li>
+                  <label>ST-PWD Candidates: </label>
+                  <span>
+                  <asp:Label ID="lblSTPWD" runat="server"></asp:Label> Years
+                  </span> </li></div>
+				</ul></li>
+                  
+              </ul>
+              <ul class="pdf">
+                <li>
+                  <label><a id="a_Advertisement" target="_blank" runat="server">Click here for detailed advertisement</a></label>
+                </li>
+              </ul>
+              <div>
+                <asp:HiddenField ID="hf_idvalue" runat="server" />
+                <asp:LinkButton CssClass="button" ID="lbtn_apply" runat="server" CommandArgument='<%# Eval("id")%>'
+                    CommandName="Apply"    OnClick="lbtn_apply_Click">Apply Now</asp:LinkButton>
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+</asp:Content>

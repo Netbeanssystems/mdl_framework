@@ -1,0 +1,125 @@
+<table>
+	<tr>
+		<th scope="col">Sr.No</th><th scope="col">City Name</th><th scope="col">State Name</th><th scope="col">Action</th>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_0">1</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_0">Pune</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_0">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_1">2</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_1">Ahmadnagar</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_1">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_2">3</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_2">Shirdi</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_2">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_3">4</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_3">Akola</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_3">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_4">5</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_4">Amravati</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_4">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_5">6</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_5">Bhandara</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_5">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_6">7</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_6">Ambejogai</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_6">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_7">8</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_7">Bid</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_7">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_8">9</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_8">Lonar</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_8">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_9">10</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_City_name_9">Gadchiroli</span>
+                                    </td><td>
+                                        <span id="lbl_country_name_9">Maharashtra</span>
+                                    </td><td>
+                                        
+                                        
+                                    </td>
+	</tr>
+</table>

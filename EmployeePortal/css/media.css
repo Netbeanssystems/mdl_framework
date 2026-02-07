@@ -1,0 +1,130 @@
+
+
+#main-content{background: none}
+#main-content-inner .title-grid{margin-bottom: 20px;}
+
+#header-inner img{max-width: auto;}
+.designBy{text-align: right; display: block;}	
+.boxxx{background: #fff;}
+.boxxx ul{padding: 0px;}
+.boxxx ul li{padding: 10px; font-size: 16px; border-bottom: 1px solid #f5f5f5;}
+.boxxx ul li strong{ width: 140px; display: inline-block;}
+.boxxx ul li{}
+
+@media only screen and (max-width: 1080px) {
+	.overflow-table{overflow: scroll;}
+	body{overflow-x: hidden; }
+	.container_16{width: 98%;margin: 0px 10px;} 
+	#header-inner img{max-width: 100%;}
+	#header-inner {width: 100%;}
+	#header-inner .logo{}
+	#header-inner img{float: none!important;}
+	label.title-L { padding-top: 35px;}
+	#footer-inner{max-width: 100%;}
+	/*#main-content{min-height: auto;}*/
+	.title-grid{padding: 10px 0px;}
+	.news-wrapper {  }
+	.news-wrapper h3{text-align: left;}
+
+
+
+
+  .navbar.plain .navbar-nav, .navbar-grey .navbar-nav{border: none;}
+  nav { width: 96%;  position:absolute;  top:0px; margin:0 auto; left:0; right:0px;}
+  nav ul { float: none; }
+  nav ul li a:hover, nav ul li.current a { background-image: none; }
+  .touchBtn { background:#192C66; cursor: pointer;display: block; padding: 8px 12px; position: relative;  /*width: 45px;*/ z-index: 9999; position:absolute;  right:10px; top:130px;}
+  nav ul li ul li a:hover, nav ul li ul li.active a {border-bottom:none;}
+  .icon-bar { background-color: #fff; border-radius: 1px; display: block; height: 2px; width: 20px; -webkit-transform: rotate(0); -ms-transform: rotate(0); transform: rotate(0); -webkit-transition: -webkit-transform 80ms ease-out; transition: transform 80ms ease-out; margin: 4px 0; }
+  .active .icon-bar { background: #192C66; }
+  .active .icon-bar:first-child, .active .icon-bar:last-child { background: #fff; position: relative; z-index: 1; }
+  .active .icon-bar:first-child { top: 6px; -webkit-transform: rotate(-45deg); -ms-transform: rotate(-45deg); transform: rotate(-45deg); background:#fff; }
+  .active .icon-bar:last-child { top: -6px; -webkit-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); background:#fff;}
+  .arrowBtn { background: #E0AA00 url(../images/down-arrow.png) 10px center no-repeat; position: absolute; right: 0; top: 0; z-index: 999; padding: 22px 25px 21px; cursor: pointer; display: block; }
+  .jt-menu { display: none; float: none; width: auto; position:absolute; width:100%; top:175px; border-top: 1px solid #f5f5f5 !important; margin:0 auto !important; left:0; z-index:999; padding: 0px !important;}
+  .jt-menu ul { position: relative; background: #fff; top: 0; width: auto; display: none; }
+  .jt-menu li { float: none; width: auto; background:#52659c; border-bottom: 1px solid #192C64 !important;  position:relative; padding: 0px;}
+  .jt-menu li:last-child{border-bottom: none !important; }
+  .jt-menu li a { padding: 12px 10px; color: #fff; display:block; border:0;     text-transform: capitalize; font-weight: 300 !important; text-shadow: none; font-size: 15px;}
+  .jt-menu li:hover, .jt-menu li.active a, .jt-menu li:hover li { /*background: #008CCC;*/ margin-bottom: 0; background-image: none }
+  .jt-menu li.active {/* border-bottom: 1px solid #fff;*/ background:#C4161C; }
+  .jt-menu li:hover a, .jt-menu li.active a, .jt-menu li:hover li a {background:#192C66 !important; color: #fff!important; /*border-bottom: 1px solid #008CCC;*/ }
+  .jt-menu li ul li.active > a { background:#c74c00 !important; color:#fff; }
+  ul.jt-menu li > ul {background:rgba(0, 140, 204, 0.4); padding: 0px}
+  ul.jt-menu li:hover > ul { display: none; }
+  .jt-menu li ul { /*border-top: 1px solid #fff;*/ }
+  .arrowBtn.activeSub {transform: rotate(180deg);}
+  .jt-menu li:hover ul, .jt-menu li.sfHover ul { top:0;}
+  .jt-menu li ul li a { padding-left: 20px; background: #52659c; margin-right: 0; border-bottom: 0; display: block; font-size: 15px; font-weight: 300 !important;padding:12px 15px;}
+  .jt-menu li ul li, .jt-menu li.item-114 ul li { width: auto; }
+  .jt-menu li ul li{border-color: #ccc !important; }
+  .jt-menu li ul li:last-child{border-bottom: none !important; }
+  .jt-menu a { position: inherit; }
+  .arrowBtnLast { background:#E0AA00 url(../images/down-arrow.png) 10px center no-repeat; position: absolute; right: 0; top: 0; z-index: 999; padding: 22px 25px 22px; cursor: pointer; display: block; }
+  .jt-menu li ul li ul li { width: auto; }
+  .jt-menu li ul li ul li a { padding-left: 40px; background:url(../images/sub_menu_over.png) 36px 13px no-repeat; }
+  ul.jt-menu li li:hover ul { left:0; }
+  ul.jt-menu li:hover li ul { top:0; }
+  .formholder {width: 100%;}
+  .formholder ul li input, .formholder ul li textarea, .formholder ul li select { width: 81%;}
+}
+@media only screen and (max-width: 959px) {
+}
+@media only screen and (max-width: 800px) {
+}
+@media only screen and (max-width: 812px) {
+	label.title-L{text-align: center;}
+	#header-inner .logo{text-align: center;}
+	#footer-inner{max-width: 100%; text-align: center;}
+	.designBy{text-align: center;}
+	label.title-L { padding-top: 0px;}
+	.batterlogs{width: 96%; margin: 0 auto}
+	.news-wrapper {width: 96%; margin: 20px auto}
+	  .formholder ul li input, .formholder ul li textarea, .formholder ul li select { width: 100%;}
+	  #main-content{min-height: auto}
+
+
+}
+ @media only screen and (max-width: 600px) {
+}
+ @media only screen and (max-width: 568px) {
+}
+@media only screen and (max-width: 480px) {
+}
+@media only screen and (max-width: 427px) {
+	.timer{color: black; padding-bottom: 15px; font-size: 13px;}
+	#main-content-inner{max-width: 100%;padding-top: 20px;}
+	#main-content-inner .title-grid{margin-top: 0px;}
+	#main-content-inner .col-xs-12{padding: 0px 10px;}
+	.boxxx ul li strong{width: 100%;}
+	label.title-L {font-size: 16px;text-align: left;}
+	#header-inner{padding-top: 0px;}
+	.touchBtn {right: 0px; top: 140px;}
+	.boxxx ul li { width: 98%;margin: 0px; padding: 10px 0px;}
+	.container_16 {  width: 96%;margin: 0px 10px;}
+	.news-wrapper {    width: 98%;}
+	.batterlogs ul li a {display: block;padding-top: 15px;}
+
+}
+@media only screen and (max-width: 390px) {
+		label.title-L {font-size: 15px;}
+		.touchBtn {right: 0px; top: 130px;}
+
+}
+
+ @media (max-width: 320px) {
+	label.title-L {font-size: 13px;}
+	.touchBtn {right: 0px; top: 110px;}
+	.jt-menu {top: 147px}
+
+
+}
+
+
+@media print {
+}
+
+
+@media screen, 3D {
+
+}

@@ -1,0 +1,32 @@
+<table>
+	<tr>
+		<th scope="col">Sr.No</th><th scope="col">Nature of Business</th><th scope="col">Action</th>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_0">1</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_Nature_of_Business_0">Manufacturer</span>
+                                    </td><td>
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_1">2</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_Nature_of_Business_1">Service Sub-contract</span>
+                                    </td><td>
+                                        
+                                    </td>
+	</tr><tr>
+		<td>
+                                        <span id="lbl_SRNo_2">3</span>
+                                        
+                                    </td><td>
+                                        <span id="lbl_Nature_of_Business_2">Trader</span>
+                                    </td><td>
+                                        
+                                    </td>
+	</tr>
+</table>

@@ -1,0 +1,130 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="control_MasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+      <%--Added by akash--%>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+  
+    <%--   End--%>
+
+     <!-- Session Code -->
+    <link href="../../assets/css/custom.css" rel="stylesheet" />
+        <script type="text/javascript" src="../../js/Validation/Validation.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://code.jquery.com/jquery-migrate-3.4.1.js"></script>
+    <script type="text/javascript">
+        function SessionExpireAlert(timeout) {
+            var seconds = timeout / 1000;
+
+            document.getElementsByName("seconds").innerHTML = seconds;
+            setInterval(function () {
+                seconds--;
+                document.getElementById("seconds").innerHTML = seconds;
+
+            }, 1000);
+            setTimeout(function () {
+                //Show Popup before 20 seconds of timeout.
+                $find("mpeTimeout").show();
+            }, timeout - 20 * 1000);
+            setTimeout(function () {
+                window.location = "index.aspx?s=0";
+            }, timeout);
+        };
+    </script>
+
+    <!--Session Code Ends here -->
+        <script>
+            (function () {
+
+                // Allow only alphabets, numbers and space
+                const stripRegex = /[^a-zA-Z0-9 @._,\/-]/g;
+
+                function sanitize(val) {
+                    return val.replace(stripRegex, "");
+                }
+
+                function applyRestriction(el) {
+                    if (!el) return;
+
+                    el.addEventListener("input", function () {
+                        let cleaned = sanitize(el.value);
+                        if (el.value !== cleaned) {
+                            el.value = cleaned;
+                        }
+                    });
+
+                    el.addEventListener("paste", function (e) {
+                        e.preventDefault();
+                        let text = (e.clipboardData || window.clipboardData).getData("text");
+                        el.value = sanitize(el.value + text);
+                    });
+
+                    el.addEventListener("keydown", function (e) {
+                        const allowedKeys = [
+                            "Backspace", "Tab", "Enter", "Escape",
+                            "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
+                            "Home", "End", "Delete"
+                        ];
+
+                        if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey)
+                            return;
+
+                        if (e.key.length === 1 && sanitize(e.key) === "")
+                            e.preventDefault();
+                    });
+                }
+
+                function init() {
+                    const selector = "input[type='text'], input[type='email'], input[type='search'], input[type='password'], textarea";
+
+                    document.querySelectorAll(selector).forEach(applyRestriction);
+
+                    const observer = new MutationObserver(mutations => {
+                        mutations.forEach(m => {
+                            m.addedNodes.forEach(node => {
+                                if (node.querySelectorAll) {
+                                    node.querySelectorAll(selector).forEach(applyRestriction);
+                                }
+                            });
+                        });
+                    });
+
+                    observer.observe(document.body, { childList: true, subtree: true });
+                }
+
+                document.readyState === "loading"
+                    ? document.addEventListener("DOMContentLoaded", init)
+                    : init();
+
+            })();
+        </script>
+
+
+    <title>Untitled Page</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+       
+
+     <%--Added by rohit--%>
+   <header class="site-header header-rti">
+		<div class="header-top">
+			<div class="logo"><a href="/">
+				<img src="/Assets/images/logo.svg" alt=""></a></div>
+			<%--  <p class="text-white">Heading</p>--%>
+		
+		</div>
+	</header>
+     <%--End--%>
+
+    
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+    </asp:ContentPlaceHolder>
+    </form>
+    <!--#include file="inc/footer.asp" -->
+</body>
+</html>

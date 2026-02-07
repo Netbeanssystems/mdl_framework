@@ -1,0 +1,436 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Login.aspx.cs" Inherits="MDLJobPortal2016_Login" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Login :: MDL Aprentice :: Mazagon Dock Shipbuilders Limited</title>
+
+         <%--Added by akash--%>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+<link rel="stylesheet" href="../assets/css/custom.css">
+    <%--   End--%>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="../js/aes.js"></script>
+    <link href="css/mdl.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" language="javascript">
+        //Disable right click script III- By Renigade (renigade@mediaone.net)
+        //For full source code, visit http://www.dynamicdrive.com
+        var message = "";
+        ///////////////////////////////////
+        function clickIE() { if (document.all) { (message); return false; } }
+        function clickNS(e) {
+            if 
+        (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers)
+        { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = clickNS; }
+        else { document.onmouseup = clickNS; document.oncontextmenu = clickIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+    <script type="text/javascript">
+        window.history.forward();
+        function noBack() { window.history.forward(); }
+    </script>
+    <script type="text/javascript">
+        function SubmitsEncry() {
+            var txtUserName = document.getElementById("<%=txtUserName.ClientID %>").value.trim();
+            var txtpassword = document.getElementById("<%=txtPassword.ClientID %>").value.trim();
+            var txt_login_verify = document.getElementById("<%=txt_login_verify.ClientID %>").value.trim();
+            if (txtUserName == "") {
+                alert('Please enter UserName');
+                return false;
+            }
+            else if (txtpassword == "") {
+                alert('Please enter Password');
+                return false;
+            }
+            else if (txt_login_verify == "") {
+                alert('Please enter Catpcha');
+                return false;
+            }
+            else {
+                $.ajax({
+                    async: false,
+                    type: "POST",
+                    url: "Login.aspx/GetKey_data",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        var key = CryptoJS.enc.Utf8.parse(response.d);
+                        var iv = CryptoJS.enc.Utf8.parse(response.d);
+
+                        var encryptedlogin = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(txtUserName), key,
+                        {
+                            keySize: 128 / 8,
+                            iv: iv,
+                            mode: CryptoJS.mode.CBC,
+                            padding: CryptoJS.pad.Pkcs7
+                        });
+
+                        document.getElementById("<%=HDusername.ClientID %>").value = encryptedlogin;
+                        document.getElementById("<%=txtUserName.ClientID %>").value = encryptedlogin;
+
+                        var encryptedpassword = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(txtpassword), key,
+                        {
+                            keySize: 128 / 8,
+                            iv: iv,
+                            mode: CryptoJS.mode.CBC,
+                            padding: CryptoJS.pad.Pkcs7
+                        });
+                        document.getElementById("<%=HDPassword.ClientID %>").value = encryptedpassword;
+                        document.getElementById("<%=txtPassword.ClientID %>").value = encryptedpassword;
+                    }
+                });
+            }
+}
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            document.getElementById('imgCaptcha').ondragstart = function () { return false; };
+            $("input").attr("autocomplete", "off");
+        });
+    </script>
+
+    <script type="text/javascript" src="js/jquery.tools.min.js"></script>
+    <script type="text/javascript" src="js/functions.js"></script>
+    <script src="js/jquery-3.6.0.min.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        function Wire_data() {
+            alert("");
+            var a = document.getElementById("txtUserName").text;
+            if (a != "") {
+                alert(a);
+                document.getElementById("txtUserName").value = Secure_text(a);
+            }
+            var ab = document.getElementById("txtPassword").value;
+            if (ab != "") {
+                document.getElementById("txtPassword").value = Secure_text(a);
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function (e) {
+            $("#btn_login").click(function (e) {
+                var En = $('#txtUserName').val();
+                if (En != '') {
+                    $('#hf_1').val(Write_data(En));
+                }
+                var En_1 = $('#txtPassword').val();
+                if (En_1 != '') {
+                    $('#txtPassword').val(Write_data(En_1));
+
+                }
+                var i = 0;
+                $("#form1 input[type=text]").each(function () {
+
+                    var p = $(this).val();
+                    if (p.match(/([\<])([^\>]{1,})*([\>])/i) != null) {
+                        i = i + 1;
+                        $(this).val('');
+                    }
+                });
+                if (i > 0) {
+                    alert("Html Tags not Allowed");
+                    e.preventDefault();
+                }
+            });
+        });
+        $(function () {
+            var getErrorMsgs = $('#lbl_message').html();
+            var getErrorMsgs1 = $('#lbl_attempt').html();
+            if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+                $('.errors').hide();
+            }
+            $('#dlNewsAdmin > span:odd').addClass('odd');
+        });
+    </script>
+    <style type="text/css">
+        #header {
+            border-bottom: 5px solid #35528e;
+        }
+
+        .message-box {
+            padding: 0px 0px 23px 0px;
+        }
+    </style>
+<style type="text/css">
+        .blink {
+            animation: blink 1s steps(1, end) infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body onload="noBack();" onpageshow="if (event.persisted) noBack();" style="background-color: #ececec;" onunload="">
+    <!--#include file="inc/header.asp" -->
+    <form id="form1" runat="server">
+   <div class="mid-content contracts" style="padding:30px">
+      <div class="container">
+         <div class="row" id="">
+            <div class="col-6" >
+               <div style="margin-left: 30px !important;box-shadow:0px 0px 8px 3px #00000014;border-radius:10px; margin:10px;height:490px;">
+                  <div class="title">
+                     <div class="row">
+                        <h2 style="font-weight:600;margin-top:-10px;margin-left:20px">Login</h2>
+                     </div>
+                      <div style="margin-top: -20px;margin-bottom: 20px;">
+                     <asp:Label ID="lbl_message" runat="server" Font-Size="Large"  Font-Bold="true" Style="color: Red;"></asp:Label>
+                     <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large"  Font-Bold="true" Style="color: Red;margin-left:50px;"></asp:Label>
+                      </div>
+                   
+                  </div>
+                  <div id="divlogin" runat="server" style="margin:-25px 10px 13px 50px">
+                     <div class="loginForm">
+                        <div class="form-group" >
+                           <span style="font-weight:600">P.No</span>
+                           <div style="display: flex;align-items: center; gap: 5px;margin-bottom:20px">
+                              <img style="border-radius:5px;height:40px; box-shadow:0px 0px 8px 3px #00000014;" src="../img/prsn.png" alt=""/>
+                              <asp:TextBox ID="txtUserName" runat="server" MaxLength="50" class="input_field inputform form-control" placeholder="यूजर का नाम / Username" TabIndex="1"></asp:TextBox>
+                              <asp:HiddenField ID="HDusername" runat="server" />
+                              <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Please enter username" ValidationGroup="login"
+                                 ControlToValidate="txtUserName">*</asp:RequiredFieldValidator>
+                           </div>
+                        </div>
+                        <div class ="form-group">
+                           <span style="font-weight:600">Password</span>
+                           <div style="display: flex;align-items: center; gap: 5px;margin-bottom:15px">
+                              <img style="border-radius:5px;height:40px; box-shadow:0px 0px 8px 3px #00000014;" src="../img/key.png" alt="" />
+                              <asp:TextBox ID="txtPassword" runat="server" class="input_field inputform form-control" TextMode="Password" TabIndex="2"
+                                 autocomplete="off" placeholder="पासवर्ड /Password"></asp:TextBox>
+                              <asp:HiddenField ID="HDPassword" runat="server" />
+                              <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter password" ValidationGroup="login"
+                                 ControlToValidate="txtPassword">*</asp:RequiredFieldValidator>
+                           </div>
+                        </div>
+                        <p style="margin:5px !important;font-size:15px;font-weight:600">Verifiaction code (case sensitive) <span>*</span></p>
+                     </div>
+                     <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                     <asp:UpdatePanel ID="UP1" runat="server">
+                        <ContentTemplate>
+                           <div class="row captcha-section" id="captcha" style="margin:-30px 0px 0px -25px;height:50px ">
+                              <p>
+                                 <asp:Image ID="imgCaptcha" runat="server" Style="margin-top: -22px" />
+                                 <asp:ImageButton ID="ImgbtnRefresh" Height="30px" Width="30px" runat="server" ValidationGroup="captcha" ImageUrl="~/img/refress.png" style="" OnClick="ImgbtnRefresh_Click" />
+                              </p>
+                           </div>
+                        </ContentTemplate>
+                     </asp:UpdatePanel>
+                     <div class ="row" style="margin:18px -17px 37px;width:172px">
+                        <asp:TextBox ID="txt_login_verify" runat="server" ValidationGroup="Submit" class="inputtext" TabIndex="3" onpaste="return false" ondrag="return false" ondrop="return false"
+                           MaxLength="6" placeholder="Verification Code" Style="margin-top: 10px; display: inline-block;box-shadow:0px 0px 8px 3px #00000014"></asp:TextBox>
+                     </div>
+                     <asp:RequiredFieldValidator ID="RequiredFieldValidator136" runat="server" ErrorMessage="Enter Verification Code" Display="Dynamic" ValidationGroup="login"
+                        CssClass="ErrorMsg" ControlToValidate="txt_login_verify">Please enter Verification Code</asp:RequiredFieldValidator>
+                     <div class="btn" style="margin-top: -50px;  border: 0px;
+    box-shadow: none;">
+                        <div class="forgotPassword" style="float:right;margin-right: 55px;margin-bottom:10px">
+                           <a href="ForgotPassword.aspx" tabindex="5">पासवर्ड भूल गए ? / Forgot Password?</a>
+                        </div>
+                        <asp:Button ID="btn_login" runat="server" class="btnn" Text="लॉगिन / Login" OnClick="btn_login_Click" ValidationGroup="login"  TabIndex="4"
+                           OnClientClick="return SubmitsEncry();" />
+                        <asp:ValidationSummary ID="ValidationSummary1" runat="server" ShowMessageBox="True" ValidationGroup="login"
+                           ShowSummary="False" />
+                     </div>
+                     <span class="star"></span>
+                     <asp:HiddenField ID="hf_1" runat="server" />
+                  </div>
+               </div>
+            </div>
+            <%--</div>--%>
+            <div class="col-5">
+               <div style=" margin-top:25px">
+                  <div class="floatinleft" style="box-shadow:0px 0px 8px 3px #00000014; border-radius:20px;border:none">
+                     <h3>Important Links</h3>
+                     <ul style="display:block">
+                        <li><a href="Registration.aspx">नया खाता बनाएँ / Create New Account</a></li>
+                        <li><a href="Welcome.aspx">वापस नौकरी की सूची में /Back to Job List</a></li>
+                        <li><a href="ReVerifyRegLink.aspx">सत्यापित लिंक फिर से भेजें / ReSend Verify Link</a></li>
+                     </ul>
+                  </div>
+               </div>
+               <div style=" width: 400px;  margin-top: 260px;">
+                  <div class="news-wrapper newsheight" style="width:100%;border-radius:20px; box-shadow:0px 0px 8px 3px #00000014;border:none">
+                     <h3 class="blink" style="color:blue"><strong>News</strong></h3>
+                     <a href="writereaddata/UploadNotice/Group_A_Declaration_of_2nd_Waiting_List_Batch_2021.pdf" target="_blank"><strong>Group A Declaration of 2nd Waiting List Batch 2021</strong></a>
+                     <br />
+                     <br /> 
+                     <a href="writereaddata/UploadNotice/Group_B_Declaration_of_2nd_Waiting_List_Batch_2021.pdf" target="_blank"><strong>Group B Declaration of 2nd Waiting List Batch 2021</strong></a>
+                     <br />
+                     <br />
+                     <a href="writereaddata/UploadNotice/Group_C_Declaration_of_2nd_Waiting_List_Batch_2021.pdf" target="_blank"><strong>Group C Declaration of 2nd Waiting List Batch 2021</strong></a>
+                     <br />
+                     <br />
+                     <marquee direction="up" scrollamount="2" onmouseover="this.stop();" onmouseout="this.start();">
+                        <asp:DataList ID="dlNewsAdmin" runat="server" Width="100%" RepeatLayout="Flow" OnItemDataBound="dlNewsAdmin_ItemDataBound">
+                           <ItemTemplate>
+                              <asp:Label ID="lbl_Notice_Id" runat="server" Text='<%# Eval("Notice_Id") %>' Visible="false"></asp:Label>
+                              <asp:HiddenField ID="hfNewimg" runat="server" Value='<%# Eval("IsNew") %>'/>
+                              <asp:ImageButton ID="imgbtnNew" runat="server" ImageUrl="~/MDLJobPortal/images/WhatsNew.gif" Class="whatsnew" />
+                              <a id="hrefNoticeFile" runat="server" target="_blank">
+                                 <asp:Label ID="lbl_Title" Text='<%# Eval("NoticeContent") %>' runat="server"></asp:Label>
+                              </a>
+                              <asp:Label ID="lbl_NoticeFileName" Text='<%# Eval("FileName") %>' runat="server"
+                                 Visible="false"></asp:Label>
+                           </ItemTemplate>
+                        </asp:DataList>
+                        <div align="center">
+                           <asp:Label ID="lblNoNews" runat="server" 
+                              Visible="false"></asp:Label>
+                        </div>
+                     </marquee>
+                     <a id="hrefViewAllExecutiveNews" runat="server" target="_blank" href="view_notices.aspx?msg=e" visible="false" class="views-all">View All News</a>
+                     <a id="hrefViewAllNews" runat="server" target="_blank" href="view_notices.aspx" visible="false" class="views-all">View All News</a>
+                     <a id="hrefViewAllNonExecutiveNews" runat="server" target="_blank" href="view_notices.aspx?msg=n" visible="false" class="views-all">View All News</a>
+                  </div>
+               </div>
+             <%--  <div id="main-content-inner" style="padding: 80px 0 25px;">
+                  <div class="">
+                  </div>
+                  <div class="clear"></div>
+               </div>--%>
+            </div>
+         </div>
+         <%--<div style="padding-left:200px;padding-right:80px;">
+            <marquee direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+            <label style="color:crimson; font-size:large"><strong>"Result of Group C is declared. For Group A & B it will be declared by 17-09-2021. Please check website regularly for latest updates." </strong></label>
+                </marquee>
+            </div>--%>
+         <div class="clear"></div>
+      </div>
+   </div>
+   <!--#include file="inc/footer.asp" -->
+</form>
+
+
+    <style type="text/css">
+        .inputform{
+                height: 40px;
+                width: 77%;
+                box-shadow:0px 0px 8px 3px #00000014
+        }
+        .login-wrap {
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .floatinleft {
+            background: #fff;
+            
+            width: 400px;
+            float: left;
+            padding: 0 10px;
+            box-shadow: 0 0 3px #35528e;
+           
+        }
+
+            .floatinleft h3 {
+                text-align: center;
+                border-bottom: 1px solid #ccc;
+                margin: 0 0 10px 0;
+                padding: 10px 0;
+            }
+
+            .floatinleft ul li a {
+                display: block;
+                padding: 5px 0;
+            }
+
+            .btnn{  
+    font-size: 16px;
+    background-color: #35528e;
+    color: #ffffff;
+    margin: 0 auto;
+    display: block;
+    border: none;
+    padding: 10px 40px;
+    border-radius: 20px;
+    cursor: pointer; 
+    width: 380px !important;
+    margin-left:-5px
+}
+            
+            .floatinleft:after {
+                display: block;
+                clear: both;
+                content: "";
+            }
+   
+
+
+            .floatinleft ul {
+                list-style-type: none;
+                padding-left: 0;
+            }
+
+                .floatinleft ul li {
+                    margin-bottom: 10px;
+                    list-style-type: circle;
+                    margin-left: 20px;
+                }
+
+                    .floatinleft ul li a {
+                        text-decoration: none;
+                    }
+
+                .floatinleft ul:last-child {
+                    border-top: 1px solid #ccc;
+                    margin-top: 15px;
+                    padding-top: 15px;
+                }
+
+        .news-wrapper {
+            position: static;
+            top: 80px;
+            right: 72px;
+            border: 1px solid #ccc;
+            padding: 0 10px;
+            width: 250px;
+            background: #fff;
+        }
+
+            .news-wrapper h3 {
+                text-align: center;
+                border-bottom: 1px solid #ccc;
+                margin: 0 0 10px 0;
+                padding: 10px 0;
+            }
+
+        .floatinleft ul:last-child li a {
+            border: 1px solid #5a80d1;
+           
+            padding: 5px 15px;
+            color: #fff !important;
+            background: #5a80d1;
+            font-weight: 200;
+            border-radius: 4px;
+            margin-bottom: 8px;
+
+        }
+
+        .floatinleft ul:last-child li {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .news-wrapper marquee {
+            max-height: 297px;
+        }
+        
+    </style>
+</body>
+</html>

@@ -1,0 +1,107 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="ForgotPassword.aspx.cs" Inherits="BillTrackingSystem_Control_ForgotPassword" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <link href="../css/mdl.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../fancyeffect/css/jquery.fancybox.css">
+    <script type="text/javascript" src="../js/jquery.min.js"></script>
+    <script type="text/javascript" src="../js/jquery.tools.min.js"></script>
+    <link href="../css/jqueryslidemenu.css" rel="stylesheet" type="text/css" />
+    <script src="../js/jqueryslidemainmenu.js" type="text/javascript"></script>
+    <script type="text/javascript" language="javascript">
+        //Disable right click script III- By Renigade (renigade@mediaone.net)
+        //For full source code, visit http://www.dynamicdrive.com
+
+        var message = "";
+        ///////////////////////////////////
+        function clickIE() { if (document.all) { (message); return false; } }
+        function clickNS(e) {
+            if 
+        (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers)
+        { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = clickNS; }
+        else { document.onmouseup = clickNS; document.oncontextmenu = clickIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+    <script src="fancyeffect/js/jquery.fancybox.js"></script>
+
+    <script type="text/javascript" src="../js/jquery-1.5.1.min.js"></script>
+    <link href="../css/ui-lightness/jquery-ui-1.8.19.custom.css" rel="stylesheet" type="text/css" />
+    <script src="../js/jquery-ui-1.8.19.custom.min.js" type="text/javascript"></script>
+    <script>
+        $(document).ready(function () {
+            document.getElementById('imgCaptcha').ondragstart = function () { return false; };
+        $("input").attr("autocomplete", "off");
+    });
+</script>
+
+</head>
+<body>
+    <form id="form1" runat="server">
+          <!--#include file="../inc/header-control.asp" -->
+    <div id="main-content">
+            <div id="main-content-inner" style="padding: 30px 0 50px 0;">
+                <div class="batterlogs">
+                <h3><asp:Label ID="lbl_message" runat="server" Text="Forgot Password"></asp:Label></h3>
+                <div class="holdlogsin">
+                    <ul>
+
+                        <li><asp:Label ID="lblmsg" runat="server" Font-Bold="True" Font-Size="Small" ForeColor="#993333"></asp:Label></li>
+                        <li>
+                            <label>Username</label>
+                            <i class="fa fa-envelope-o" aria-hidden="true"></i><asp:TextBox ID="txt_username" placeholder="Username" runat="server" class="width200"></asp:TextBox>
+                                                                <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server" ErrorMessage="Please enter username"
+                                                                    ControlToValidate="txt_username">*</asp:RequiredFieldValidator> 
+                        </li>
+                                                                <li>
+                                    <label class="formLabel" for="normal">
+                                        Verification Code (Case Sensitive) <span class="star">*</span></label>
+                                </li>
+                                <li>
+                                    <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                                    <asp:UpdatePanel ID="UP1" runat="server">
+                                        <ContentTemplate>
+                                            <table>
+                                                <tr>
+                                                    <td style="height: 50px; width: 100px;">
+                                                        <asp:Image ID="imgCaptcha" runat="server" />
+                                                    </td>
+                                                    <td valign="middle">
+                                                        <asp:ImageButton ID="ImgbtnRefresh" Height="30px" Width="30px" runat="server" ValidationGroup="captcha" ImageUrl="../../images/refresh.png" OnClick="ImgbtnRefresh_Click" />
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </ContentTemplate>
+                                    </asp:UpdatePanel>
+                                </li>
+                        <li>
+                            <i class="fa fa-key" aria-hidden="true"></i>
+                           <asp:TextBox ID="txt_code" runat="server" placeholder="Verification code"  MaxLength="6" ></asp:TextBox>
+                                                                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter security code" ControlToValidate="txt_code">*</asp:RequiredFieldValidator><br />
+                                                                    <span class="distfrmabove">(Please type the above code.)</span>
+                        </li>
+                        <li class="submtbtn">
+                        <asp:Button ID="btn_for_pass" runat="server" class="button" Text="Submit" onclick="btn_for_pass_Click" align="right"/>
+                        </li>
+                        <li class="rtalign">
+                            <a href="login.aspx"> Click to login</a>
+                        </li>
+                        <li>
+                            <asp:ValidationSummary ID="ValidationSummary1" runat="server" ShowMessageBox="True"
+                                ShowSummary="False" />
+                        </li>
+                    </ul>
+                </div>
+            </div>
+           
+            </div>
+        </div>
+           <!--#include file="../inc/footer.asp" -->
+    </form>
+</body>
+
+</html>

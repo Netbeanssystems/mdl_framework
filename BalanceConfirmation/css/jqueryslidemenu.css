@@ -1,0 +1,144 @@
+.jqueryslidemenu{
+font-size: 13px;
+font-family: 'Roboto', sans-serif;
+width:980px;
+margin:0px auto;
+}
+
+.jqueryslidemenu ul{
+margin: 0;
+padding: 0;
+list-style-type: none;
+}
+
+/*Top level list items*/
+.jqueryslidemenu ul li{
+position: relative;
+display: inline;
+float: left;
+}
+
+/*Top level menu link items style*/
+.jqueryslidemenu ul li a {
+display: block;
+padding:8px 25px 12px 25px;
+color:#fff;
+text-transform:uppercase;
+font-weight:normal;
+text-decoration:none;
+border-right:1px solid #094f74;
+border-top:4px solid transparent;
+
+}
+
+.jqueryslidemenu ul li ul li a {
+display: block;
+background-color:#35528e;
+color:#fff;
+/*padding: 8px 10px;*/
+border-right: 0px;
+text-decoration: none;
+
+}
+
+.jqueryslidemenu ul li ul li a:hover {
+display: block;
+background: #fff; 
+color:#000;
+text-decoration: none;
+
+}
+
+* html .jqueryslidemenu ul li a { /*IE6 hack to get sub menu links to behave correctly*/
+display: inline-block;
+}
+
+/*.jqueryslidemenu ul li a:link, .jqueryslidemenu ul li a:visited{
+color: white;
+}*/
+
+.jqueryslidemenu ul li:hover > a, .jqueryslidemenu ul li > a.active, .jqueryslidemenu ul li.active > a {
+/*background: black; tab link background during hover state*/
+background-color:#fff;
+color:#000;
+border-top-color:#FFBA00;
+	/*padding:5px 20px;*/
+}
+	
+/*1st sub level menu*/
+.jqueryslidemenu ul li ul {
+position: absolute;
+left: 0;
+display: block;
+visibility: hidden;
+/*padding-top:5px;*/
+overflow: inherit !important; 
+}
+
+/*Sub level menu list items (undo style from Top level List Items)*/
+.jqueryslidemenu ul li ul li{
+display: list-item;
+float: none;
+}
+
+/*All subsequent sub menu levels vertical offset after 1st level sub menu */
+.jqueryslidemenu ul li ul li ul{
+top: 0;
+}
+
+/* Sub level menu links style */
+.jqueryslidemenu ul li ul li a {
+font-size: 12px;
+width:160px; /*width of sub menus*/
+padding:10px 10px;
+margin: 0;
+
+border-bottom: 1px solid #094f74;
+}
+
+.jqueryslidemenuz ul li ul li a:hover { /*sub menus hover style*/
+background:#35528e;
+color:#666
+}
+
+/* ######### CSS classes applied to down and right arrow images  ######### */
+
+.downarrowclass{
+/*position: absolute;
+top: 50%;
+right: 7px;
+margin-top:-5px;*/
+margin-left:10px;
+}
+
+.rightarrowclass{
+position: absolute;
+top: 6px;
+right: 5px;
+}
+.jqueryslidemenuz ul li ul li:hover ul {display: block !important; left: 100% !important; z-index: 100; overflow:visible !important;}
+.jqueryslidemenuz ul li ul li:hover a{background: #f00;}
+
+
+
+/*nav { margin:0; width:100%; background:#35528e; }
+nav ul { }
+nav ul  li { float:left; list-style-type:none; margin:0; }
+nav ul  li  a { padding:12px 15px 16px 15px; color:#fff; display:block; transition: all 0.2s ease-in-out 0s; font-size:14px; border-top:4px solid #35528e; }
+nav ul  li >  a:hover, nav ul  li.active  a, nav ul  li:hover > a { color:#FFBA00; border-top:4px solid #FFBA00; }
+
+nav ul li ul { position:absolute; background: #fff; width:180px; display:none; padding-left: 0; z-index: 10; border: 1px solid #ccc; border-top: none; }
+nav ul li:hover ul { display:block; }
+nav ul li ul li { float:none; margin: 0; padding:0; position: relative; }
+nav ul li ul li a, nav ul li.active ul li a, nav ul li:hover ul li a { font-size:12px; padding: 8px 10px; border-bottom:1px solid #fff; color:#333; line-height:18px; }
+nav ul li ul li a:hover, nav ul li ul li.active a { display:block; border-bottom:none; background:#3A73A0; padding: 10px 10px; color: #fff; text-decoration: none; }
+
+nav ul li:hover ul li ul { display:none; }
+nav ul li ul li ul {  position: absolute; width: 180px; display:none; background: #fff; left: 100%; top: 0; }
+nav ul li ul li:hover ul { display:block; }
+nav ul li ul li a, nav ul li.active ul li a, nav ul li ul li:hover ul li a { text-transform:none; }
+
+nav ul li:hover ul li ul li ul { display:none; }
+nav ul li ul li ul li ul { margin: -35px 0 0 180px; position: absolute; width: 180px; display:none; background:#fff; }
+nav ul li ul li ul li:hover ul { display:block; }
+nav ul li ul li ul li a, nav ul li ul li.active ul li a, nav ul li ul li:hover ul li a { text-transform:none; }*/

@@ -1,0 +1,31 @@
+<table>
+	<tr>
+		<th scope="col">Sr.No</th><th scope="col">Company Name</th><th scope="col">Email</th><th scope="col">Query / Feedback</th><th scope="col">Enquiry Added</th><th scope="col">Action</th>
+	</tr><tr>
+		<td>
+                                <span id="lbl_SRNo_0">1</span>
+                                
+                            </td><td>
+                                <span id="lbl_name_0">KISAAN STEELS PRIVATE LIMITED</span>
+                            </td><td>
+                                <span id="lbl_email_0">sales@kisaansteels.com</span>
+                            </td><td>
+                                <span id="lbl_query_0">We have completed our Online registration and waiting for your update on the receipt of the documents at your end  as the 2nd step. Please guide us in this regard.</span>
+                            </td><td>
+                                <span id="lbl_Enquiry_date_0">13/02/2023</span>
+                            </td><td>
+                                <table width="100%">
+                                    <tr>
+                                        <td>
+                                            
+                                            
+                                            
+                                        </td>
+                                        <td>
+                                            
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+	</tr>
+</table>

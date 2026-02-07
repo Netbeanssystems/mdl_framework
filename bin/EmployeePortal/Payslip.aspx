@@ -1,0 +1,36 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/EmployeePortal/Employee.master" AutoEventWireup="true" CodeFile="Payslip.aspx.cs" Inherits="EmployeePortal_Payslip" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <cc1:ToolkitScriptManager ID="ScriptManager1" runat="server">
+    </cc1:ToolkitScriptManager>
+    <div class="main-section">
+        
+        <div class="main-section_inner">
+
+            <div class="section-middle">
+                
+                <div class="middlecontent">
+                    <div class="heading_sectionm">
+                        <h5 class="hr">Payslip List</h5>
+                    </div>
+                    <div id="divCircularList" runat="server">
+                        <asp:Label ID="lblMessage" runat="server" Visible="false" Style="border: 1px solid; padding: 5px 15px; border-radius: 5px; margin-bottom: 10px; display: inline-block;" Text="No Data Found"></asp:Label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+         $(document).ready(function () {
+
+             $(document).on("click", ".document", function () {                 
+                 $filename = $(this).attr("data-file");                 
+                 $document_name = $(this).attr("data-document");
+                 window.open(window.location.origin + "/EmployeePortal/DocumentHandler.ashx?filename=" + $filename +"&DocumentName="+$document_name);
+             })
+         })
+     </script>
+</asp:Content>
+

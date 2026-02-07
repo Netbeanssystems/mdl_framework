@@ -1,0 +1,338 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Data;
+using System.Data.SqlClient;
+using System.Configuration;
+using System.Web.UI.WebControls;
+
+
+/// <summary>
+/// Summary description for IBaseInterface
+/// </summary>
+namespace ServiceProvider
+{
+
+    #region Notification
+
+    public interface INotification
+    {
+        DataSet GetCategory();
+        string InsertNotification(object[] InsertData);
+        DataSet GetNotificationList(string where);
+        DataSet GetNotificationData(string tender_id);
+        string Delete_Document(int Document_id);
+        string UpdateNotification(object[] UpdateData);
+
+        DataSet GetDocumentsbyTenderId(string Tender_id);
+        DataSet GetNotificationCategories();
+
+        string UpdateNotificationStatusByTender_ID(string Status, string Tender_id);
+        string DeleteNotificationByTender_ID(string Tender_id);
+    }
+    #endregion
+
+    public interface IStacs
+    {
+        string InsertStacs(object[] InsertData);
+        DataSet GetStacsList(string where);
+        DataSet GetStacsDataforEdit(string Category_id);
+
+        string UpdateStacs(object[] UpdateData);
+
+        string Delete_STDocument(int Document_id);
+        string Delete_ForamtDocument(int Document_id);
+        string Delete_OthersDocument(int Document_id);
+       
+    }
+
+    public interface IContracts
+    {
+        string InsertContracts(object[] insertdata);
+        DataSet GetYear();
+        DataSet GetContractCategories();
+        DataSet GetContractList(string where);
+        DataSet GetContractsDataforEdit(string Category_id);
+        string UpdateContracts(object[] UpdateData);
+        string Delete_ContractDocument(int Contract_Doc_Id);
+
+        DataSet GetContractsDataDisplay(int Category_id);
+
+        string GetContractLastUpdated(int Category_id);
+    }
+
+    public interface ILogin
+    {
+        DataSet GetLoginDetails(string Login_EmailID, string Login_Password);
+        DataSet GetForgotPassword(string Login_EmailID);
+        DataSet GetLoginDetailsByLogin_id(string Login_id);
+        string UpdatePassword(object[] InsertData);
+    }
+
+    public interface ICareer
+    {
+        DataSet GetCareerCategory();
+        string InsertJobDetails(object[] InsertData);
+        DataSet GetCareerJobDetailsByCareer_Cat_id(string where);
+        string DeleteCareerJobRecords(string Career_Job_ID);
+        DataSet GetCareerJobDetailsByCareer_Job_ID(string Career_Job_ID);
+        string UpdateJobDetailsByCareer_Job_ID(object[] UpdateData);
+        string UpdateJobDetailsStatusByCareer_Job_ID(string Status, string Career_Job_ID);
+        DataSet GetCareerJobsByCareer_Cat_id(string where);
+        string DeleteCareerFileByCareer_Job_ID(string Career_Job_ID);
+    }
+
+    public interface IExEmployeeCareer
+    {
+        DataSet GetExEmployeeCareerCategory();
+        string InsertExEmployeeCareerDetails(object[] InsertData);
+        DataSet GetExEmployeeCareersByEx_Employee_Career_CatID(string where);
+        string DeleteExEmployeeCareerJobRecords(string Ex_Employee_Career_JobID);
+        DataSet GetExEmployeeCareerByEx_Employee_Career_JobID(string Ex_Employee_Career_JobID);
+        string UpdateExEmployeeJobByEx_Employee_Career_JobID(object[] UpdateData);
+        string UpdateExEmployeeJobStatusByEx_Employee_Career_JobID(string Status, string Ex_Employee_Career_JobID);
+        DataSet GetExEmployeeCareersByCatID(string where);
+        string DeleteExEmployeeCareerFile(string Ex_Employee_Career_JobID);
+    }
+
+    public interface IUserModel
+    {
+        string InsertGuestBookDetails(object[] InsertData);
+        string InsertEnquiryDetails(object[] InsertData);
+        DataSet GetCountries();
+        DataSet GetStatesByCountriesID(string Country_id);
+        DataSet GetCitiesByStateID(string State_id);
+        string InsertGrievanceDetails(object[] InsertData);
+
+
+        #region Registation
+
+        string Registration_insert(object[] Insertdata);
+        DataSet Nature_of_Business();
+        DataSet Industry_Type();
+        DataSet Send_activationcode(int id);
+        #endregion
+
+        #region Acivation Code
+
+        DataSet Acivation_Check(string code);
+
+        #endregion
+
+        #region Login
+
+        DataSet Getlogin(string Username, string Password);
+        string Update_login(object[] Insertdata);
+
+        #endregion
+
+        #region organization_information
+
+        DataSet Get_County();
+        DataSet Get_State(int id);
+        DataSet Get_City(int id);
+        DataSet Get_Firm_Registered_Major();
+        DataSet Get_Firm_Registered_Major_foregin();
+        DataSet Items_of_manufacture_Sought();
+        DataSet Service_registration_sought();
+        DataSet Get_userdetails_after_login(int id);
+        DataSet Get_India_country_id();
+        string Update_organization_information(object[] Update_info);
+        DataSet Get_organization_information(int id);
+        DataSet Get_organization_information_by_vendor_id(int id);
+        #endregion
+
+        #region  Error Log
+        string InsertErrorLog(string error);
+        #endregion
+
+        #region RegistrationStatus
+
+        string Update_vendor_Reg_Status(object[] Update_info);
+        #endregion
+
+
+    }
+
+
+    public interface ILegalInforamationModel
+    {
+        void GetState(int id, DropDownList ddl);
+        void GetCity(int country_id, int state_id, DropDownList ddl);
+        void GetCompanyRegWith(DropDownList ddl);
+        string Update_Legal_Information(object[] InsertData);
+        string Get_Nature_Of_Business_By_Vendor_Id(string vid);
+        DataSet GetLegalInformation(int vid);
+        void GetBankAccountType(DropDownList ddl);
+        DataSet GetLegalInformation_View(int vid);
+    }
+
+    
+
+    public interface IEmailTemplates
+    {
+        void SendActivationMailWithAttachment(string strTo, string strFrom, string strBody, string strSub, string strCc, string attachment);
+    }
+
+    public interface IFieldLevelDifferenciation
+    {
+
+        DataSet Get_file_extenstion();
+        string Get_Tr_Visible_Status(string tr_page, string tr_vendor_type, string tr_name, string tr_nature_of_business, string tr_industry_type);
+        DataSet Get_Tr_Visible_Status_of_vendor(string tr_page, string tr_vendor_type);
+
+        DataSet Get_Tr_Visible_True(string vendor_type, string vendor_NB, string vendor_industry, string tr_page_name);
+        string File_update(object[] Update_files);
+        string File_Valid_upto_date(object[] Update_files);
+    }
+
+
+    public interface IFinancialInformation
+    {
+
+        string Update_Financial_Information(object[] InsertData);
+        DataSet GetFinancialInformation(int vid);
+    }
+
+    public interface IOriginalDocument
+    {
+
+        DataSet GetOriginalDocumentInformation(int vid);
+        string GetFileIcon(string extension);
+        string File_Remove(object[] Update_files);
+        string Update_Status(object[] Update_files);
+    }
+
+    public interface IAdmin
+    {
+        DataSet Get_vendor_details_grid_bind(int row_start, int rows);
+        DataSet Get_Vendor_Status();
+        DataSet Get_vendor_details_by_search(int row_start, int rows, string query);
+        DataSet Get_vendor_size();
+        DataSet Get_contract_type();
+        string Update_information(object[] update_info);
+        DataSet Get_organization_information(int id);
+        string Update_rejection_sts(int id);
+    }
+
+    public interface IMethods
+    {
+        string Change_Password(string Password, int id, string oldpassword);
+        DataSet Forgot_Password(string email_id);
+        DataSet Nature_of_Business(int id);
+        DataSet Vendor_Type();
+        DataSet Industry_Type(int id);
+        DataSet Get_Tr_Visible_Status_of_vendor(string tr_page, string tr_vendor_type, string tr_nature_of_business, string tr_industry_type);
+        string Update_Exp_Date(int id);
+    }
+
+
+    public interface IMasters
+    {
+        #region IAdmin Country Masters
+
+        string Insert_master_county(object[] Insert);
+        string Update_master_country(object[] Update);
+        string Delete_master_country(object[] Delete);
+        DataSet Get_master_country(int row_start, int rows);
+        DataSet Get_master_country_byid(int id);
+        #endregion
+
+        #region IAdmin State Masters
+        string Insert_master_State(object[] Insert);
+        string Update_master_State(object[] Update);
+        string Delete_master_State(object[] Delete);
+        DataSet Get_master_State(int row_start, int rows);
+        DataSet Get_master_State_byid(int id);
+        #endregion
+
+        #region IAdmin City Masters
+        string Insert_master_City(object[] Insert);
+        string Update_master_City(object[] Update);
+        string Delete_master_City(object[] Delete);
+        DataSet Get_master_City(int row_start, int rows);
+        DataSet Get_master_City_byid(int id);
+        DataSet Get_master_State();
+        #endregion
+
+        #region IAdmin City Masters
+        string Insert_master_Contract_Type(object[] Insert);
+        string Update_master_Contract_Type(object[] Update);
+        string Delete_master_Contract_Type(object[] Delete);
+        DataSet Get_master_Contract_Type(int row_start, int rows);
+        DataSet Get_master_Contract_Type_byid(int id);
+        #endregion
+
+        #region IAdmin Product Masters
+        string Insert_master_Product(object[] Insert);
+        string Update_master_Product(object[] Update);
+        string Delete_master_Product(object[] Delete);
+        DataSet Get_master_Product(int row_start, int rows);
+        DataSet Get_master_Product_byid(int id);
+        #endregion
+
+        #region IAdmin Vendor Size Masters
+        string Insert_master_Vendor_Size(object[] Insert);
+        string Update_master_Vendor_Size(object[] Update);
+        string Delete_master_Vendor_Size(object[] Delete);
+        DataSet Get_master_Vendor_Size(int row_start, int rows);
+        DataSet Get_master_Vendor_Size_byid(int id);
+        #endregion
+
+        #region IAdmin Vendor Status Masters
+        string Insert_master_Vendor_Status(object[] Insert);
+        string Update_master_Vendor_Status(object[] Update);
+        string Delete_master_Vendor_Status(object[] Delete);
+        DataSet Get_master_Vendor_Status(int row_start, int rows);
+        DataSet Get_master_Vendor_Status_byid(int id);
+        #endregion
+
+        #region IAdmin Bank Type Masters
+        string Insert_master_Bank_Type(object[] Insert);
+        string Update_master_Bank_Type(object[] Update);
+        string Delete_master_Bank_Type(object[] Delete);
+        DataSet Get_master_Bank_Type(int row_start, int rows);
+        DataSet Get_master_Bank_Type_byid(int id);
+        #endregion
+
+        #region IAdmin Nature Of Business Masters
+        string Insert_master_Nature_Of_Business(object[] Insert);
+        string Update_master_Nature_Of_Business(object[] Update);
+        DataSet Get_master_Nature_Of_Business(int row_start, int rows);
+        DataSet Get_master_Nature_Of_Business_byid(int id);
+        #endregion
+
+        #region IAdmin Industry Masters
+        string Insert_master_Industry(object[] Insert);
+        string Update_master_Industry(object[] Update);
+        DataSet Get_master_Industry(int row_start, int rows);
+        DataSet Get_master_Industry_byid(int id);
+        #endregion
+    }
+
+    public interface ITrackBill
+    {
+        DataView Get_Track_Bill(object[] SearchParas);
+        DataSet Get_Track_Bill_Search(object[] SearchParas);
+        DataSet Get_Track_Bill_Search_for_admin(object[] SearchParas);
+        DataView Get_Track_Bill_for_admin(object[] SearchParas);
+    }
+
+    public interface IEnquiry
+    {
+        string Insert_Enquiry(object[] InsertData);
+        DataView Get_Enquiry_List(object[] SearchParas);
+        string Update_Enquiry_Del_sts(object[] InsertData);
+        string Update_Enquiry_Ans_sts(object[] InsertData);
+        DataSet Get_Enquiry_Search(object[] SearchParas);
+    }
+
+    public interface ITransactionLog
+    {
+        string Insert_transaction_log(object[] InsertData);
+    }
+
+
+
+}

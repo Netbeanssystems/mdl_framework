@@ -1,0 +1,216 @@
+﻿<%@ Page Language="C#" MasterPageFile="~/MDLJobPortal/User.master" AutoEventWireup="true" CodeFile="editProfile.aspx.cs" Inherits="MDLJobPortal2016_editProfile" %>
+
+<%@ Register TagPrefix="FCKeditorV2" Namespace="FredCK.FCKeditorV2" Assembly="FredCK.FCKeditorV2" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+     
+    <link href="css/mdl.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="js/jquery-1.5.1.min.js"></script>
+    <link rel="stylesheet" href="css/jquery.fancybox.css">
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/jquery.tools.min.js"></script>
+
+
+    <script type="text/javascript" language="javascript">
+        //Disable right click script III- By Renigade (renigade@mediaone.net)
+        //For full source code, visit http://www.dynamicdrive.com
+
+        var message = "";
+        ///////////////////////////////////
+        function clickIE() { if (document.all) { (message); return false; } }
+        function clickNS(e) {
+            if 
+        (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers)
+        { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = clickNS; }
+        else { document.onmouseup = clickNS; document.oncontextmenu = clickIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+    <script src="js/jquery.fancybox.js"></script>
+        <script type="text/javascript" src="js/jquery-1.5.1.min.js"></script>
+    <link href="css/ui-lightness/jquery-ui-1.8.19.custom.css" rel="stylesheet" type="text/css" />
+    <script src="js/jquery-ui-1.8.19.custom.min.js" type="text/javascript"></script>
+
+
+    <script type="text/javascript">
+		function pageLoad() {
+			var dob = document.getElementById("ctl00_ContentPlaceHolder1_txt_date_of_birth");
+			$(dob).datepicker({
+				changeMonth: true,
+				changeYear: true,
+				maxDate: '0',
+				yearRange: '1940:2050'
+			});
+		}
+	</script>
+
+    <script type="text/javascript">
+        function pageLoad() {
+            //  var dob = document.getElementById("txt_date_of_birth");
+            var dob = $('#<%= txt_date_of_birth.ClientID %>');
+            $(dob).datepicker({
+                changeMonth: true,
+                changeYear: true,
+                yearRange: '1940:2050'
+            });
+        }
+    </script>
+    <script type="text/javascript">  function ValidateInput(obj) {
+
+      if (obj.value != "") {
+          obj.value = obj.value.toUpperCase();
+      }
+
+  }
+    </script>
+
+    <script type="text/JavaScript">
+        function validCal(f) {
+            var value = f.value;
+            f.value = f.value.replace(value, "");
+            return false;
+        }
+    </script>
+
+    <cc1:ToolkitScriptManager ID="ScriptManager1" runat="server">
+    </cc1:ToolkitScriptManager>
+    <div id="">
+        <div id="main-content-inner">
+            <div class="title-grid">Edit Profile</div>
+            <div class="content-grid accordian-wrapper master-pages">
+                <div id="ShowMsg" runat="server" style="color: green"></div>
+                <div class="formholder keepmeleft" id="RegForm" runat="server">
+                    <ul>
+                        <li>
+                            <label>सम्बोधन / Salutation <span class="star"></span></label>
+                            <asp:DropDownList ID="ddl_salutation" runat="server" >
+                                <asp:ListItem Value="0">--Select--</asp:ListItem>
+                                <asp:ListItem Value="Mr.">Mr.</asp:ListItem>
+                                <asp:ListItem Value="Ms.">Ms.</asp:ListItem>
+                                <asp:ListItem Value="Mrs.">Mrs.</asp:ListItem>
+                                <asp:ListItem Value="Prof.">Prof.</asp:ListItem>
+                                <asp:ListItem Value="Doc">Doc.</asp:ListItem>
+                            </asp:DropDownList>
+                            <br />
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator1" ControlToValidate="ddl_salutation" InitialValue="0" runat="server" ErrorMessage="Please select Salutation" Display="Dynamic"></asp:RequiredFieldValidator>
+                        </li>
+                        <li>
+                            <label>पहला नाम / First Name <span class="star">*</span></label>
+                            <asp:TextBox ID="txt_first_name" runat="server" onkeyup="ValidateInput(this);"></asp:TextBox><br />
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter First Name" ControlToValidate="txt_first_name" CssClass="spanvalid" Display="Dynamic"></asp:RequiredFieldValidator>
+                            <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender2" runat="server" FilterType="LowercaseLetters, UppercaseLetters"
+                                TargetControlID="txt_first_name" />
+                        </li>
+                        <li>
+                            <label>मध्य नाम / Middle Name <span class="star"></span></label>
+                            <asp:TextBox ID="txt_middle_name" runat="server" onkeyup="ValidateInput(this);"></asp:TextBox>
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator4" runat="server" ControlToValidate="txt_middle_name" CssClass="spanvalid"
+                                ValidationExpression="[a-zA-Z ]*$" ErrorMessage="*Allow Only Valid characters: Alphabets and space." Display="Dynamic" />
+                            <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterType="LowercaseLetters, UppercaseLetters"
+                                TargetControlID="txt_middle_name" />
+                        </li>
+                        <li>
+                            <label>उप नाम / Last Name <span class="star"></span></label>
+                            <asp:TextBox ID="txt_last_name" runat="server" onkeyup="ValidateInput(this);"></asp:TextBox>
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator5" runat="server" ControlToValidate="txt_last_name" CssClass="spanvalid"
+                                ValidationExpression="[a-zA-Z ]*$" ErrorMessage="*Allow Only Valid characters: Alphabets and space." Display="Dynamic" />
+                            <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender3" runat="server" FilterType="LowercaseLetters, UppercaseLetters"
+                                TargetControlID="txt_last_name" />
+                        </li>
+                        <li>
+                            <label>जन्मतिथि / Date of Birth <span class="star"></span></label>
+                            <asp:TextBox ID="txt_date_of_birth" runat="server" onkeyup="validCal(this)"></asp:TextBox>
+
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server" ErrorMessage="Enter Date of Birth" ControlToValidate="txt_date_of_birth" CssClass="spanvalid" Display="Dynamic"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator9" runat="server" ControlToValidate="txt_date_of_birth" CssClass="spanvalid"
+                                ErrorMessage="Date format in DD/MM/YYYY" ValidationExpression="^(0[1-9]|[12][0-9]|3[01])[-/.](0[1-9]|1[012])[-/.](19|20)\d\d$"
+                                Display="Dynamic"></asp:RegularExpressionValidator>
+                        </li>
+                        <li>
+                            <label>लिंग / Gender <span class="star"></span></label>
+                            <asp:DropDownList ID="ddl_gender"  runat="server">
+                                <asp:ListItem Value="0">--Select--</asp:ListItem>
+                                <asp:ListItem Value="Male">Male</asp:ListItem>
+                                <asp:ListItem Value="Female">Female</asp:ListItem>
+                            </asp:DropDownList>
+                            <asp:RequiredFieldValidator ID="rfv_gender" ControlToValidate="ddl_gender" InitialValue="0" runat="server" CssClass="spanvalid" ErrorMessage="Please select Gender"></asp:RequiredFieldValidator>
+                        </li>
+                        <li>
+                            <label>मुख्य ईमेल / Primary Email <span class="star"></span></label>
+                            <asp:TextBox ID="txt_primary_email" runat="server" ></asp:TextBox><br />
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator6" runat="server" ErrorMessage="Enter Email" ControlToValidate="txt_primary_email" Display="Dynamic"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator1" runat="server" ControlToValidate="txt_primary_email" ErrorMessage="Please Select Valid Email Id" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" Display="Dynamic"></asp:RegularExpressionValidator>
+                        </li>
+                        <li>
+                            <label>वैकल्पिक ईमेल / Alternate Email</label>
+                            <asp:TextBox ID="txt_alternate_email" runat="server"></asp:TextBox><br />
+                            <asp:RegularExpressionValidator ID="RegularExpressionValidator2" runat="server" ControlToValidate="txt_alternate_email" ErrorMessage="Please Select Valid Email Id" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*" Display="Dynamic" CssClass="spanvalid"></asp:RegularExpressionValidator>
+                            <div id="msg_alt_email" runat="server"></div>
+                        </li>
+                        <li>
+                            <label>मोबाईल सं / Mobile No <span class="star">*</span></label>
+                            <asp:TextBox ID="txt_mobile_no" runat="server" MaxLength="10"></asp:TextBox><br />
+                            <asp:RequiredFieldValidator ID="RequiredFieldValidator8" runat="server" ErrorMessage="Enter Mobile No" ControlToValidate="txt_mobile_no" Display="Dynamic" CssClass="spanvalid"></asp:RequiredFieldValidator>
+                            <asp:RegularExpressionValidator ID="revtxt_mobile_no" runat="server" Display="Dynamic" CssClass="spanvalid"
+                                ControlToValidate="txt_mobile_no" ErrorMessage="Enter Valid Mobile Number"
+                                ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>
+
+                            <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender4" runat="server" FilterType="Numbers"
+                                TargetControlID="txt_mobile_no" />
+
+                        </li>
+                        <li>
+                            <label>वैकल्पिक मोबाईल सं / Alternate Mobile No</label>
+                            <asp:TextBox ID="txt_alternate_mobile_no" runat="server" MaxLength="10"></asp:TextBox><br />
+                            <asp:RegularExpressionValidator ID="revtxt_alternate_mobile_no" runat="server" Display="Dynamic" CssClass="spanvalid"
+                                ControlToValidate="txt_alternate_mobile_no" ErrorMessage="Enter Valid Mobile Number"
+                                ValidationExpression="[0-9]{10}"></asp:RegularExpressionValidator>
+
+                            <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender5" runat="server" FilterType="Numbers"
+                                TargetControlID="txt_alternate_mobile_no" />
+                        </li>
+                        <div id="msg_alt_mob" runat="server"></div>
+
+                        <li>
+                            <label>क्या आप शारीरिक रूप से विकलांग है /<br /> Are You Phisical Disable</label>
+                            <asp:RadioButtonList ID="rbtnPhysicalDisable" runat="server" Enabled="false" RepeatDirection="Horizontal">
+                                <asp:ListItem Value="Y">Yes</asp:ListItem>
+                                <asp:ListItem Value="N">No</asp:ListItem>
+                            </asp:RadioButtonList>
+                            <br />
+                            <asp:RequiredFieldValidator ID="rfvrbtnPhysicalDisable" runat="server" ControlToValidate="rbtnPhysicalDisable"
+                                Display="Dynamic" ErrorMessage="Select Phisical Disable"></asp:RequiredFieldValidator>
+                        </li>
+                        <li class="submitme">
+                            <ul>
+                                <li>
+                                    <asp:Button ID="btn_update" runat="server" OnClick="btn_Update_Click" Text="Update" />
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+                .formholder {
+            width: 80%;
+        }
+        .formholder.keepmeleft ul li label {
+    min-width: 260px;
+}
+        .formholder.keepmeleft ul li span.spanvalid {
+    margin-left: 28%;
+}
+        #main-content-inner {
+    margin-left: 122px;
+}
+    </style>
+</asp:Content>
+
+

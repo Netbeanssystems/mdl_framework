@@ -1,0 +1,349 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="notificationMaster.master.cs" Inherits="MDLJobPortal2016_notificationMaster" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Job Application Status:: Job Portal :: Mazagon Dock Limited</title>
+     <%--Added by akash--%>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+<link rel="stylesheet" href="../assets/css/custom.css">
+    <%--   End--%>
+
+    <script src="js/notification_jquery.min.js"></script>
+    <link href="css/mdl.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="css/jquery.fancybox.css">
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/jquery.tools.min.js"></script>
+    <link href="css/jqueryslidemenu.css" rel="stylesheet" type="text/css" />
+    <script src="js/jqueryslidemainmenu.js" type="text/javascript"></script>
+    <script type="text/javascript" language="javascript">
+        //Disable right click script III- By Renigade (renigade@mediaone.net)
+        //For full source code, visit http://www.dynamicdrive.com
+
+        var message = "";
+        ///////////////////////////////////
+        function clickIE() { if (document.all) { (message); return false; } }
+        function clickNS(e) {
+            if 
+        (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers)
+        { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = clickNS; }
+        else { document.onmouseup = clickNS; document.oncontextmenu = clickIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+    <script src="js/jquery.fancybox.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function (e) {
+            $("#btn_Submit").click(function (e) {
+                var i = 0;
+                $("#form1 input[type=text]").each(function () {
+                    var p = $(this).val();
+                    if (p.match(/([\<])([^\>]{1,})*([\>])/i) != null) {
+                        i = i + 1;
+                        $(this).val('');
+                    }
+                });
+                if (i > 0) {
+                    alert("Html Tags not Allowed");
+                    e.preventDefault();
+                }
+            });
+            $(".fancybox").fancybox();
+            var getPathname = window.location.pathname;
+            var getPathnameSplit = getPathname.split('/').pop();
+            $('#nav #myslidemenu ul li a').each(function () {
+                var getHref = $(this).attr('href');
+                if (getPathnameSplit == getHref) {
+                    $(this).addClass('active');
+                }
+            });
+        });
+    </script>
+
+    <!-- Session Code -->
+
+    <script type="text/javascript">
+        function SessionExpireAlert(timeout) {
+            var seconds = timeout / 1000;
+
+            document.getElementsByName("seconds").innerHTML = seconds;
+            setInterval(function () {
+                seconds--;
+                document.getElementById("seconds").innerHTML = seconds;
+
+            }, 1000);
+            setTimeout(function () {
+                //Show Popup before 20 seconds of timeout.
+                $find("mpeTimeout").show();
+            }, timeout - 30 * 1000);
+            setTimeout(function () {
+                window.location = "Login.aspx?s=0";
+            }, timeout);
+        };
+    </script>
+    <!--Session Code Ends here -->
+        <script>
+            (function () {
+
+                // Allow only alphabets, numbers and space
+                const stripRegex = /[^a-zA-Z0-9 @._,\/-]/g;
+
+                function sanitize(val) {
+                    return val.replace(stripRegex, "");
+                }
+
+                function applyRestriction(el) {
+                    if (!el) return;
+
+                    el.addEventListener("input", function () {
+                        let cleaned = sanitize(el.value);
+                        if (el.value !== cleaned) {
+                            el.value = cleaned;
+                        }
+                    });
+
+                    el.addEventListener("paste", function (e) {
+                        e.preventDefault();
+                        let text = (e.clipboardData || window.clipboardData).getData("text");
+                        el.value = sanitize(el.value + text);
+                    });
+
+                    el.addEventListener("keydown", function (e) {
+                        const allowedKeys = [
+                            "Backspace", "Tab", "Enter", "Escape",
+                            "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
+                            "Home", "End", "Delete"
+                        ];
+
+                        if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey)
+                            return;
+
+                        if (e.key.length === 1 && sanitize(e.key) === "")
+                            e.preventDefault();
+                    });
+                }
+
+                function init() {
+                    const selector = "input[type='text'], input[type='email'], input[type='search'], input[type='password'], textarea";
+
+                    document.querySelectorAll(selector).forEach(applyRestriction);
+
+                    const observer = new MutationObserver(mutations => {
+                        mutations.forEach(m => {
+                            m.addedNodes.forEach(node => {
+                                if (node.querySelectorAll) {
+                                    node.querySelectorAll(selector).forEach(applyRestriction);
+                                }
+                            });
+                        });
+                    });
+
+                    observer.observe(document.body, { childList: true, subtree: true });
+                }
+
+                document.readyState === "loading"
+                    ? document.addEventListener("DOMContentLoaded", init)
+                    : init();
+
+            })();
+        </script>
+
+</head>
+<body>
+    <!--#include file="inc/header.asp" -->
+    <div id="divmenu" runat="server" visible="false">
+        <div id="nav">
+            <div id="myslidemenu" class="jqueryslidemenu">
+                <ul> 
+                    <li><a href="Dashboard.aspx">Home</a></li>
+                    <li id="li_processing_fees" runat="server" visible="false"><a href="ProcessingFees.aspx">Upload Challan</a>
+                    </li>
+                    <li><a href="Contact_us.aspx">Contact Us</a></li>
+                    <li><a href="editProfile.aspx">EDIT PROFILE</a></li>
+                    <li><a href="ChangePassword.aspx">CHANGE PASSWORD</a></li>
+                    <li><a href="Logout.aspx">Logout</a></li>
+                    <div id="div1" runat="server">
+                        <li id="noti_Container">
+                            <div id="noti_Counter"></div>
+                            <!--SHOW NOTIFICATIONS COUNT.-->
+                            <!--A CIRCLE LIKE BUTTON TO DISPLAY NOTIFICATION DROPDOWN.-->
+                            <div id="noti_Button"></div>
+                            <!--THE NOTIFICAIONS DROPDOWN BOX.-->
+                            <div id="notifications">
+                                <h3>Notifications</h3>
+                                <div id="divnotification" runat="server">
+                                </div>
+                                <div class="seeAll"><a id="HrefSeeAll" runat="server">See All</a></div>
+                            </div>
+                        </li>
+                    </div>
+                </ul>
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+    <form id="form1" runat="server">
+        <asp:HiddenField ID="hfcounter" runat="server" />
+        <div class="container_16">
+            <div class="grid_16">
+                <div style="float: right;">
+                    Your Session will expire in&nbsp;<strong><span id="seconds"></span></strong>&nbsp;seconds.<br />
+                </div>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+    </form>
+
+    <!--#include file="inc/footer.asp" -->
+    <%--//--%>
+    <script>
+        //debugger;
+        $(document).ready(function () {
+            <%--  var NotificationCount = $('#<%= lblID.ClientID %>').text();--%>
+            var NotificationCount = $('#<%= hfcounter.ClientID %>').val();
+            // ANIMATEDLY DISPLAY THE NOTIFICATION COUNTER.
+            $('#noti_Counter')
+                .css({ opacity: 0 })
+
+            .text(NotificationCount)         //.text('7')              // ADD DYNAMIC VALUE (YOU CAN EXTRACT DATA FROM DATABASE OR XML).
+                .css({ top: '-10px' })
+                .animate({ top: '-2px', opacity: 1 }, 500);
+
+            $('#noti_Button').click(function () {
+
+                // TOGGLE (SHOW OR HIDE) NOTIFICATION WINDOW.
+                $('#notifications').fadeToggle('fast', 'linear', function () {
+                    if ($('#notifications').is(':hidden')) {
+                        $('#noti_Button').css('background-color', '#2E467C');
+                    }
+                    else $('#noti_Button').css('background-color', '#FFF');        // CHANGE BACKGROUND COLOR OF THE BUTTON.
+                });
+
+                $('#noti_Counter').fadeOut('slow');                 // HIDE THE COUNTER.
+
+                return false;
+            });
+
+            // HIDE NOTIFICATIONS WHEN CLICKED ANYWHERE ON THE PAGE.
+            $(document).click(function () {
+                $('#notifications').hide();
+
+                // CHECK IF NOTIFICATION COUNTER IS HIDDEN.
+                if ($('#noti_Counter').is(':hidden')) {
+                    // CHANGE BACKGROUND COLOR OF THE BUTTON.
+                    $('#noti_Button').css('background-color', '#2E467C');
+                }
+            });
+
+        });
+    </script>
+    <style>
+        ul li a {
+            color: #FFF;
+            text-decoration: none;
+            padding: 6px 15px;
+            cursor: pointer;
+        }
+
+            ul li a:hover {
+                background: #425B90;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+        #noti_Container {
+            position: relative;
+        }
+
+        /* A CIRCLE LIKE BUTTON IN THE TOP MENU. */
+        #noti_Button {
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            border-radius: 50%;
+            -moz-border-radius: 50%;
+            -webkit-border-radius: 50%;
+            background: #FFF;
+            margin: -3px 10px 0 10px;
+            cursor: pointer;
+        }
+
+        /* THE POPULAR RED NOTIFICATIONS COUNTER. */
+        #noti_Counter {
+            display: block;
+            position: absolute;
+            background: #E1141E;
+            color: #FFF;
+            font-size: 12px;
+            font-weight: normal;
+            padding: 1px 3px;
+            margin: -8px 0 0 25px;
+            border-radius: 2px;
+            -moz-border-radius: 2px;
+            -webkit-border-radius: 2px;
+            z-index: 1;
+        }
+
+        /* THE NOTIFICAIONS WINDOW. THIS REMAINS HIDDEN WHEN THE PAGE LOADS. */
+        #notifications {
+            display: none;
+            width: 430px;
+            position: absolute;
+            top: 30px;
+            left: 0;
+            background: #425B90;
+            border: solid 1px rgba(100, 100, 100, .20);
+            -webkit-box-shadow: 0 3px 8px rgba(0, 0, 0, .20);
+            z-index: 0;
+        }
+            /* AN ARROW LIKE STRUCTURE JUST OVER THE NOTIFICATIONS WINDOW */
+            #notifications:before {
+                content: '';
+                display: block;
+                width: 0;
+                height: 0;
+                color: transparent;
+                border: 10px solid #CCC;
+                border-color: transparent transparent #FFF;
+                margin-top: -20px;
+                margin-left: 10px;
+            }
+
+        h3 {
+            display: block;
+            color: #333;
+            background: #FFF;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 8px;
+            margin: 0;
+            border-bottom: solid 1px rgba(100, 100, 100, .30);
+        }
+
+        .seeAll {
+            /*background: #F6F7F8;*/
+            background: #333;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-top: solid 1px rgba(100, 100, 100, .30);
+            text-align: center;
+        }
+
+            .seeAll a {
+                color: #3b5998;
+            }
+
+                .seeAll a:hover {
+                    background: #F6F7F8;
+                    color: #3b5998;
+                    text-decoration: underline;
+                }
+    </style>
+
+    <%--//--%>
+</body>
+</html>

@@ -1,0 +1,400 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="Login.aspx.cs" Inherits="OnlinePortal_Control_Login" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Login: Online Portal- Retired Executives:: Mazagon Dock Shipbuilders Limited</title>
+
+    <%--Added by akash--%>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link rel="stylesheet" href="../../assets/css/custom.css">
+    <%--   End--%>
+
+    <link href="../css/mdl.css" rel="stylesheet" type="text/css" />
+    <link href="../css/jqueryslidemenu.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="../js/jquery.min.js"></script>
+    <script src="../js/jqueryslidemenu.js" type="text/javascript"></script>
+
+    <script type="text/javascript" src="../../js/aes.js"></script>
+
+    <script language="JavaScript" type="text/javascript" src="../../js/sha512.min.js">  </script>
+    <script type="text/javascript" src="../../js/Validation/Validation.js"></script>
+    <script language="JavaScript" type="text/javascript">
+        function sha512auth() {
+            var seed = '<%= Session["rand"] %>';
+            var pswd = sha512($('#txt_password').val());
+            var Captcha = sha512(document.forms[0].txt_login_verify.value);
+            var hash = sha512(seed + pswd);
+
+
+            document.forms[0].txt_login_verify.value = '';
+            document.forms[0].txt_login_verify.value = Captcha;
+            document.forms[0].HDcaptcha.value = Captcha;
+
+            $('#txt_password').val(hash);
+            $('#HDPassword').val(hash);
+            return true;
+        }
+    </script>
+
+    <script type="text/javascript">
+        function SubmitsEncry() {
+            var chaptcha = '<%= Session["captchahash"] %>';
+            var txtUserName = $('#txt_username').val();
+            var txtpassword = $('#txt_password').val();
+            var txt_login_verify = sha512(document.forms[0].txt_login_verify.value);
+            if (txtUserName == "") {
+                alert('Please enter UserName');
+                return false;
+            }
+            else if (txtpassword == "") {
+                alert('Please enter Password');
+                return false;
+            }
+            else if (txt_login_verify != chaptcha) {
+                alert("invalid chaptcha !");
+                $("#txtUserName").val("");
+                $("#txt_login_verify").val("");
+                $("#txtPassword").val("");
+                location.reload();
+                return false;
+            }
+            else if (txt_login_verify == "") {
+                alert('Please enter Catpcha');
+                return false;
+            }
+            else {
+                var USER1 = $('#txt_username').val();
+                $('#HDusername').val(USER1);
+                sha512auth();
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("input").attr("autocomplete", "off");
+        });
+    </script>
+    <script type="text/javascript" language="javascript">
+        var message = "";
+
+        function clickIE() { if (document.all) { (message); return false; } }
+        function clickNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = clickNS; }
+        else { document.onmouseup = clickNS; document.oncontextmenu = clickIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+    <script type="text/javascript">
+        window.history.forward();
+        function noBack() { window.history.forward(); }
+    </script>
+    <script type="text/javascript" src="../js/jquery.tools.min.js"></script>
+    <script type="text/javascript" src="../js/functions.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function (e) {
+            $("#btn_login").click(function (e) {
+                var En = $('#txt_username').val();
+                if (En != '') {
+                    $('#txt_username').val("********").css('color', 'white');
+                    $('#hf_1').val(Write_data(En));
+                }
+                var En_1 = $('#txt_password').val();
+                if (En_1 != '') {
+                    $('#txt_password').val(Write_data(En_1));
+
+                }
+                var i = 0;
+                if (i > 0) {
+                    alert("Html Tags not Allowed");
+                    e.preventDefault();
+                }
+            });
+        });
+
+        $(function () {
+            document.getElementById('imgCaptcha').ondragstart = function () { return false; };
+            var getErrorMsgs = $('#lbl_message').html();
+            var getErrorMsgs1 = $('#lbl_attempt').html();
+            if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+                $('.errors').hide();
+            }
+        });
+    </script>
+    <style type="text/css">
+        #header {
+            border-bottom: 5px solid #35528e;
+        }
+
+        .inputform {
+            height: 40px;
+            width: 142% !important;
+            box-shadow: 0px 0px 8px 3px #00000014;
+            color: #000000 !important;
+        }
+
+        .logimg {
+            border-radius: 5px;
+            height: 40px;
+            box-shadow: 0px 0px 8px 3px #00000014;
+        }
+
+        .loginfirld {
+            height: 35px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 8px 3px #00000014;
+        }
+
+
+        .toplogo {
+            border-bottom: 1px solid #eff3f6;
+            padding: 10px 0;
+        }
+
+        #captcha input {
+            background: src("../img/refress.png");
+            // background: url() no-repeat scroll 0 0 transparent;
+            margin: -40px 120px 10px;
+            padding: 0;
+            border: medium none;
+            cursor: pointer;
+            width: 15px;
+        }
+
+        .refbtn {
+            height: 35px;
+            width: 125px;
+            margin-left: 35px;
+            margin-top: -30px !important;
+            box-shadow: 0px 0px 8px 3px #00000014;
+            border: none
+        }
+
+
+        .container .toplogo .logo {
+            margin: 0 auto;
+            display: block;
+        }
+
+        .container.loginwrap {
+            /*height: 86vh;*/
+            /*overflow-y: scroll;*/
+        }
+
+        .loginForm input {
+            width: 100%;
+            display: block;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .container .loginForm p {
+            padding: 0;
+            margin: 0;
+        }
+
+        .loginForm input::placeholder {
+            color: #aaa9a9;
+        }
+
+        .captcha-section p img#imgCaptcha {
+            width: 100%;
+        }
+
+        .container .btn .btnn {
+            font-size: 16px;
+            background-color: #35528e;
+            color: #ffffff;
+            margin: 0 auto;
+            display: block;
+            border: none;
+            padding: 10px 40px;
+            cursor: pointer;
+            width: 400px !important;
+            margin-left: -8px;
+            border-radius: 20px;
+        }
+
+        .container .forgotPassword {
+            color: #35528e;
+            text-align: center;
+            margin-top: 0px;
+            padding-bottom: 22px;
+        }
+
+        .forgotPassword a {
+            text-decoration: none;
+            font-size: 12px;
+            color: #35528f;
+        }
+
+        .captcha-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 0 10px 20px;
+        }
+
+            .captcha-section p {
+                max-width: 128px;
+                width: 100%;
+                border-radius: 5px;
+            }
+
+            .captcha-section input {
+                max-width: 120px;
+                padding: 17px;
+                border-radius: 5px;
+            }
+
+        .captchabtn {
+            height: 20px;
+            width: 20px !important;
+            margin-top: -27px !important;
+        }
+
+        .fillcaptch {
+            margin-top: -20px;
+            display: inline-block;
+            width: 126px;
+            margin-left: 16px;
+            height: 39px;
+            border: none;
+            box-shadow: 0px 0px 8px 5px #00000014;
+        }
+
+        .btnsubmit {
+            border: none;
+            box-shadow: none !important;
+        }
+
+
+        @media (max-width: 480px) {
+            .container.loginwrap {
+                padding: 0;
+            }
+        }
+    </style>
+        <style type="text/css">
+    .otp-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.6);
+        z-index: 99999;
+        justify-content: center;
+        align-items: center;
+    }
+    .otp-box {
+        background: #fff;
+        padding: 25px;
+        width: 300px;
+        border-radius: 8px;
+        text-align: center;
+    }
+</style>
+</head>
+<body onload="noBack();" onpageshow="if (event.persisted) noBack();" style="background-color: #ececec;" onunload="">
+    <form id="form1" runat="server">
+        <!--#include file="../inc/login.asp" -->
+        <div class="row p-5">
+            <div class="container bg-white" style="margin: auto; max-width: 1200px">
+                <div class="row">
+                    <div class="col-6">
+                        <div style="margin: 77px 0px 30px 100px">
+                            <h5 class="keepmeincenter"></h5>
+                            <div class="row">
+                                <h4 style="font-weight: 600; margin-top: 20px;">Login</h4>
+                            </div>
+                            <asp:TextBox runat="server" ID="lblbrower" Style="display: none"></asp:TextBox>
+                            <asp:Label ID="lbl_message" runat="server" Font-Bold="True" Font-Size="Small" ForeColor="#993333"></asp:Label>
+                            <asp:Label ID="lbl_attempt" runat="server" Font-Bold="True" Font-Size="Small" ForeColor="#993333"></asp:Label>
+                            <div id="divlogin" runat="server">
+                                <div class="loginForm">
+                                    <div class="">
+                                        <span style="font-weight: 600">User Name</span>
+                                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
+                                            <img class="logimg" src="../../img/prsn.png" al="" />
+                                            <asp:TextBox ID="txt_username" runat="server" onkeypress="validateKeypressCustom();" autocomplete="off" MaxLength="32"
+                                                onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" placeholder="यूजर का नाम / Username" TabIndex="1"></asp:TextBox>
+
+                                            <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
+                                                ValidationExpression="^[A-Za-z0-9@.]*$" ValidationGroup="login" runat="server" ErrorMessage=""></asp:RegularExpressionValidator>
+
+                                            <asp:HiddenField ID="HDusername" runat="server" />
+                                            <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" Font-Bold="true" ForeColor="Red" ErrorMessage="" ValidationGroup="login"
+                                                ControlToValidate="txt_username">Please enter Username</asp:RequiredFieldValidator>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <span style="font-weight: 600">Password</span>
+                                        <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
+                                            <img class="logimg" src="../../img/key.png" alt="" />
+                                            <asp:TextBox ID="txt_password" runat="server" class="input_field inputform form-control" onkeypress="validateKeypressCustom();" TextMode="Password" autocomplete="off" placeholder="पासवर्ड / Password" TabIndex="2"></asp:TextBox>
+                                            <asp:HiddenField ID="HDPassword" runat="server" />
+                                            <asp:RequiredFieldValidator ID="RequiredFieldValidator2" Font-Bold="true" ForeColor="Red" runat="server" ErrorMessage="Please enter password" ValidationGroup="login"
+                                                ControlToValidate="txt_password">Please enter Password</asp:RequiredFieldValidator>
+                                        </div>
+                                    </div>
+                                    <p style="margin: 5px !important; font-size: 15px; font-weight: 600">Verification code (case sensitive) <span>*</span></p>
+                                </div>
+                     
+                                        <div class="row captcha-section" id="captcha">
+                                            <p>
+                                                <asp:Image ID="Image1" runat="server" />
+                                                <asp:ImageButton runat="server" ID="imgrefress" OnClick="imgrefress_Click" Style="margin-left: 88%; cursor: pointer;" CssClass="captchabtn" ImageUrl="~/refresh_new.png" />
+                                            </p>
+                                        </div>
+                                        <div class=" row">
+                                            <asp:TextBox ID="txt_login_verify" runat="server" placeholder="Catpcha" ValidationGroup="Submit" class="inputtext fillcaptch" TabIndex="3" onpaste="return false" ondrag="return false" ondrop="return false"
+                                                MaxLength="6"></asp:TextBox>
+                                               <asp:HiddenField ID="HDcaptcha" runat="server" />
+                                        </div>
+                                        <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server" ErrorMessage="Enter Verification Code" Display="Dynamic" ValidationGroup="login" CssClass="ErrorMsg" ControlToValidate="txt_login_verify">Please Enter Verification Code</asp:RequiredFieldValidator>
+                               
+                                <div class="btn btnsubmit">
+                                    <div class="forgotPassword" style="float: right; margin-right: 50px">
+                                        <a href="ForgotPassword.aspx" tabindex="5" style="font-size: 15px">Forgot Password?</a>
+                                    </div>
+                                    <asp:Button ID="btn_login" runat="server" class="btnn" Text="लॉगिन / Login" OnClick="btn_login_Click" OnClientClick="return SubmitsEncry();" ValidationGroup="login" TabIndex="4" />
+                                    <span class="star"></span>
+                                </div>
+                                <asp:ValidationSummary ID="ValidationSummary2" runat="server" ShowMessageBox="True" ValidationGroup="login" ShowSummary="False" />
+                            </div>
+                        </div>
+                    </div>
+                    <div id="otpPopup" class="otp-overlay">
+    <div class="otp-box">
+        <h3>Enter OTP</h3>
+        <p>The OTP has been sent to your registered email ID</p>
+
+        <input type="text" id="txtOtp" runat="server"   class="form-control"  maxlength="6" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+
+        <asp:Button ID="btnVerifyOtp" runat="server"
+            Text="Verify"
+            CssClass="btn btn-primary mt-2"
+            OnClick="btnVerifyOtp_Click" />
+
+        <asp:Label ID="lblOtpError" runat="server" CssClass="text-danger mt-2" Visible="false"></asp:Label>
+    </div>
+</div>
+                    <div class="col-6">
+                        <img style="margin-top: 95px; margin-left: 70px; height: 370px" src="../../img/form.Png" alt="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--#include file="../inc/footer.asp" -->
+    </form>
+</body>
+</html>
