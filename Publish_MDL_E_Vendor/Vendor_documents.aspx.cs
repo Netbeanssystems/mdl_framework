@@ -275,7 +275,7 @@ public partial class Publish_MDL_E_Vendor_Vendor_documents : VendorPortalUserSes
                 {
                     if (lbl_Vendor_document_Id.Text == "9") // Factory license is optional
                     {
-                        span_Star.Visible = false; 
+                        span_Star.Visible = false;
                     }
                 }
 
@@ -624,97 +624,137 @@ public partial class Publish_MDL_E_Vendor_Vendor_documents : VendorPortalUserSes
         }
     }
 
-	public static bool HasXssPayloadInRawPdf(string pdfFilePath)
-	{
-		var patterns = new List<string>
-		{
-			"/JS",                         // JavaScript object
+    public static bool HasXssPayloadInRawPdf(string pdfFilePath)
+    {
+        var patterns = new List<string>
+        {
+            "/JS",                         // JavaScript object
 			"/JavaScript",                // Explicit JavaScript key
 			"javascript:",                // JS URI
 			"<script.*?>.*?</script>",    // Script tags
 			"onerror\\s*=",               // Event handlers
 			"onload\\s*=",
-			"onclick\\s*=",
-			"eval\\(",
-			"document\\.",
-			"window\\."
-		};
+            "onclick\\s*=",
+            "eval\\(",
+            "document\\.",
+            "window\\."
+        };
 
-		string rawContent = File.ReadAllText(pdfFilePath);
+        string rawContent = File.ReadAllText(pdfFilePath);
 
-		foreach (var pattern in patterns)
-		{
-			if (Regex.IsMatch(rawContent, pattern, RegexOptions.IgnoreCase | RegexOptions.Singleline))
-			{
-				return true; // Suspicious content found
-			}
-		}
+        foreach (var pattern in patterns)
+        {
+            if (Regex.IsMatch(rawContent, pattern, RegexOptions.IgnoreCase | RegexOptions.Singleline))
+            {
+                return true; // Suspicious content found
+            }
+        }
 
-		return false;
-	}
+        return false;
+    }
+
+    //private string getfile(FileUpload Filecontrol)
+    //{
+    //    try
+    //    {
+    //        string file = "";
+    //        string fpath = "";
+    //        file = Filecontrol.PostedFile.FileName;
+    //        if (Filecontrol.PostedFile.ContentLength < 4194304)
+    //        {
+    //            file = Path.GetFileName(file);
+    //            if (!file.Equals(""))
+    //            {
+    //                string filename = Path.GetFileNameWithoutExtension(file);
+    //                string extenssion = System.IO.Path.GetExtension(file);
+    //                extenssion = extenssion.Trim('.');
+
+    //	var extension = objvalid.GetFileExtType(Filecontrol.FileBytes).ToUpper();
+    //	var allowedExtensionsStr = "PDF";
+    //	var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //	if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //	{
+    //		if (extenssion.ToLower() == "pdf")
+    //		{
+    //			DateTime dt = DateTime.Now;
+    //			string fname = filename + "_" + dt.ToString().Replace("/", "");
+    //			fname = fname.ToString().Replace(":", "");
+    //			fname = fname.ToString().Replace(" ", "");
+    //			file = fname + "_" + extenssion + "." + extenssion;
+    //			string s_path = Server.MapPath("~/writereaddata") + "\\";
+    //			fpath = s_path + file;
+    //			Filecontrol.PostedFile.SaveAs(fpath);
+    //			var HasXssPayload = HasXssPayloadInRawPdf(fpath);
+    //			if (HasXssPayload)
+    //			{
+    //				if (File.Exists(fpath))
+    //					File.Delete(fpath); // delete infected file
+    //				return "2"; // malware detected
+    //			}
+    //			else
+    //			{
+    //				return file;
+    //			}
+    //			//return file;
+    //		}
+    //		else
+    //		{
+    //			return "2";
+    //		}
+    //	}
+    //            }
+    //        }
+    //        else
+    //        {
+    //            return "3";
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        vendor.ErrorLog(ex.Message, ex.StackTrace);
+    //    }
+    //    return "";
+    //}
 
     private string getfile(FileUpload Filecontrol)
     {
         try
         {
-            string file = "";
-            string fpath = "";
-            file = Filecontrol.PostedFile.FileName;
-            if (Filecontrol.PostedFile.ContentLength < 4194304)
-            {
-                file = Path.GetFileName(file);
-                if (!file.Equals(""))
-                {
-                    string filename = Path.GetFileNameWithoutExtension(file);
-                    string extenssion = System.IO.Path.GetExtension(file);
-                    extenssion = extenssion.Trim('.');
+            if (Filecontrol == null || !Filecontrol.HasFile)
+                return "";
 
-					var extension = objvalid.GetFileExtType(Filecontrol.FileBytes).ToUpper();
-					var allowedExtensionsStr = "PDF";
-					var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-					if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-					{
-						if (extenssion.ToLower() == "pdf")
-						{
-							DateTime dt = DateTime.Now;
-							string fname = filename + "_" + dt.ToString().Replace("/", "");
-							fname = fname.ToString().Replace(":", "");
-							fname = fname.ToString().Replace(" ", "");
-							file = fname + "_" + extenssion + "." + extenssion;
-							string s_path = Server.MapPath("~/writereaddata") + "\\";
-							fpath = s_path + file;
-							Filecontrol.PostedFile.SaveAs(fpath);
-							var HasXssPayload = HasXssPayloadInRawPdf(fpath);
-							if (HasXssPayload)
-							{
-								if (File.Exists(fpath))
-									File.Delete(fpath); // delete infected file
-								return "2"; // malware detected
-							}
-							else
-							{
-								return file;
-							}
-							//return file;
-						}
-						else
-						{
-							return "2";
-						}
-					}
-                }
-            }
-            else
-            {
-                return "3";
-            }
+            string savePath = Server.MapPath("~/writereaddata/");
+
+            string savedFileName = SecureUploadHelper.SaveFile(
+                Filecontrol.PostedFile,
+                savePath,
+                new[] { ".pdf" },
+                4096 // 4 MB
+            );
+
+            return savedFileName;
         }
         catch (Exception ex)
         {
             vendor.ErrorLog(ex.Message, ex.StackTrace);
+
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "UploadError",
+                "alert('" + ex.Message.Replace("'", "\\'") + "');",
+                true
+            );
+
+            // keep your legacy return codes
+            if (ex.Message.Contains("size"))
+                return "3";
+
+            return "2";
         }
-        return "";
     }
+
+
 
 
     public string Remove_files(string file_type)

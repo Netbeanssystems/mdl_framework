@@ -83,60 +83,102 @@ public partial class control_ExEmployeeCareerAdd : Session
     int count = 0;
     public string InsertFileJobs()
     {
-      
+
+        //try
+        //{
+        //    if (fileuploadJobs.FileName != "")
+        //    {
+        //        var extension = objvalid.GetFileExtType(fileuploadJobs.FileBytes).ToUpper();
+        //        //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
+
+        //        var allowedExtensionsStr = "PDF";
+
+        //        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+        //        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+        //        //  if (extension !="EXE")
+        //        {
+        //            string filepath = Server.MapPath("~/writereaddata/ex-employees/");
+        //            HttpFileCollection UploadFiles = Request.Files;
+
+        //            for (int i = 0; i < UploadFiles.Count; i++)
+        //            {
+        //                if (UploadFiles.GetKey(i).Contains("fileuploadJobs"))
+        //                {
+        //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+
+        //                    if (UserPostedFile.ContentLength > 0)
+        //                    {
+        //                        FileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName);
+        //                        string extenssion = Path.GetExtension(UserPostedFile.FileName);
+        //                        DateTime dt = DateTime.Now;
+        //                        string date = dt.ToString().Replace("/", "");
+        //                        date = date.ToString().Replace(":", "");
+        //                        date = date.ToString().Replace(" ", "");
+        //                        FileName = FileName.Replace(" ", "_") + "_" + date + extenssion;
+
+        //                        UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        else
+        //        {
+        //            count++;
+        //            ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
+
+        //        }
+
+        //    }
+
+
+        //}
+        //catch (Exception ex)
+        //{
+        //    showError(ex.ToString());
+        //}
+        //return FileName;
+
         try
         {
-            if (fileuploadJobs.FileName != "")
+            if (!fileuploadJobs.HasFile)
             {
-                var extension = objvalid.GetFileExtType(fileuploadJobs.FileBytes).ToUpper();
-                //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
-
-                var allowedExtensionsStr = "PDF";
-
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                //  if (extension !="EXE")
-                {
-                    string filepath = Server.MapPath("~/writereaddata/ex-employees/");
-                    HttpFileCollection UploadFiles = Request.Files;
-
-                    for (int i = 0; i < UploadFiles.Count; i++)
-                    {
-                        if (UploadFiles.GetKey(i).Contains("fileuploadJobs"))
-                        {
-                            HttpPostedFile UserPostedFile = UploadFiles[i];
-
-                            if (UserPostedFile.ContentLength > 0)
-                            {
-                                FileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName);
-                                string extenssion = Path.GetExtension(UserPostedFile.FileName);
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = FileName.Replace(" ", "_") + "_" + date + extenssion;
-
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    count++;
-                    ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
-
-                }
-
+                ScriptManager.RegisterStartupScript(
+                    this,
+                    GetType(),
+                    "NoExEmpFile",
+                    "alert('Please select a PDF file.');",
+                    true
+                );
+                return "";
             }
 
-          
+            // 🔒 Upload path (UNCHANGED)
+            string filepath = Server.MapPath("~/writereaddata/ex-employees/");
+
+            // 🔒 COMMON METHOD CALL
+            FileName = SecureUploadHelper.SaveFile(
+                fileuploadJobs.PostedFile,
+                filepath,
+                new[] { ".pdf" },   // allowed extensions
+                1024                // size in KB
+            );
         }
         catch (Exception ex)
         {
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "InvalidExEmpPdf",
+                "alert('Invalid or corrupted PDF file.');",
+                true
+            );
+
             showError(ex.ToString());
+            return "";
         }
+
         return FileName;
+
     }
 
     protected void rbtnFile_Link_SelectedIndexChanged(object sender, EventArgs e)
@@ -165,7 +207,7 @@ public partial class control_ExEmployeeCareerAdd : Session
         try
         {
             InsertFileJobs();
-            if(count == 0)
+            if (count == 0)
             {
 
                 if (!string.IsNullOrEmpty(SecureQueryString.PrimaryId.ToString()))

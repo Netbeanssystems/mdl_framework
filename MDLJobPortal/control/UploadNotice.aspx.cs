@@ -144,7 +144,7 @@ public partial class MDLJobPortal2016_control_UploadNotice : JobPortalAdminSessi
                 insertdata[5] = DBNull.Value;
             }
 
-            if (chkNew.Checked==true)
+            if (chkNew.Checked == true)
             {
 
                 insertdata[6] = "1";
@@ -239,7 +239,7 @@ public partial class MDLJobPortal2016_control_UploadNotice : JobPortalAdminSessi
             if (!string.IsNullOrEmpty(Ds.Tables[0].Rows[0]["NoticeFor"].ToString()))
             {
                 ddlNoticefor.Items.FindByValue(Ds.Tables[0].Rows[0]["NoticeFor"].ToString()).Selected = true;
-            } 
+            }
             if (!string.IsNullOrEmpty(Ds.Tables[0].Rows[0]["NoticeContent"].ToString()))
             {
                 txtNoticeContent.Text = Ds.Tables[0].Rows[0]["NoticeContent"].ToString();
@@ -261,7 +261,7 @@ public partial class MDLJobPortal2016_control_UploadNotice : JobPortalAdminSessi
             }
             if (!string.IsNullOrEmpty(Ds.Tables[0].Rows[0]["IsNew"].ToString()))
             {
-                if (Ds.Tables[0].Rows[0]["IsNew"].ToString()=="1")
+                if (Ds.Tables[0].Rows[0]["IsNew"].ToString() == "1")
                 {
                     chkNew.Checked = true;
                 }
@@ -277,67 +277,108 @@ public partial class MDLJobPortal2016_control_UploadNotice : JobPortalAdminSessi
         }
     }
 
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
+    //        {
+    //            string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/UploadNotice/");
+    //            HttpFileCollection UploadFiles = Request.Files;
+
+    //            for (int i = 0; i < UploadFiles.Count; i++)
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                {
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                    if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+    //                        Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+    //                        Extension == ".BMP" || Extension == ".bmp" ||
+    //                        Extension == ".PDF" || Extension == ".pdf")
+    //                    {
+    //                        //if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
+    //                        //{
+    //                        DateTime dt = DateTime.Now;
+    //                        string date = dt.ToString();
+    //                        date = date.ToString().Replace("/", "");
+    //                        date = date.ToString().Replace(":", "");
+    //                        date = date.ToString().Replace(" ", "");
+    //                        FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                        UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                        string imgUrl = "~/MDLJobPortal/writereaddata/UploadNotice/" + FileName.ToString();
+
+    //                        //}
+    //                        //else
+    //                        //{
+    //                        //    //flagPhoto = "true";
+    //                        //    //lbl_ErrorMsg.Visible = true;
+    //                        //    //lbl_ErrorMsg.Text = "Photo Upload File Size Limit Exceeds 700 KB";
+    //                        //}
+    //                    }
+    //                    else
+    //                    {
+    //                        //flagPhoto = "true";
+    //                        //lbl_ErrorMsg.Visible = true;
+    //                        //lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
+    //                    }
+
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            //FileName = hfPhoto.Value;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
     public string InsertFile()
     {
-        string FileName = "";
         try
         {
-            if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
-            {
-                string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/UploadNotice/");
-                HttpFileCollection UploadFiles = Request.Files;
+            if (!fu_UploadFile.HasFile)
+                return "";
 
-                for (int i = 0; i < UploadFiles.Count; i++)
+            string savePath = Server.MapPath("~/MDLJobPortal/writereaddata/UploadNotice/");
+
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
+
+            string storedFileName = SecureUploadHelper.SaveFile(
+                fu_UploadFile.PostedFile,
+                savePath,
+                new string[]
                 {
-                    if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+                ".jpg", ".jpeg", ".png", ".bmp", ".pdf"
+                },
+                5120 // 5 MB (adjust if needed)
+            );
 
-                        if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
-                            Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
-                            Extension == ".BMP" || Extension == ".bmp" ||
-                            Extension == ".PDF" || Extension == ".pdf")
-                        {
-                            //if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
-                            //{
-                            DateTime dt = DateTime.Now;
-                            string date = dt.ToString();
-                            date = date.ToString().Replace("/", "");
-                            date = date.ToString().Replace(":", "");
-                            date = date.ToString().Replace(" ", "");
-                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                            string imgUrl = "~/MDLJobPortal/writereaddata/UploadNotice/" + FileName.ToString();
-
-                            //}
-                            //else
-                            //{
-                            //    //flagPhoto = "true";
-                            //    //lbl_ErrorMsg.Visible = true;
-                            //    //lbl_ErrorMsg.Text = "Photo Upload File Size Limit Exceeds 700 KB";
-                            //}
-                        }
-                        else
-                        {
-                            //flagPhoto = "true";
-                            //lbl_ErrorMsg.Visible = true;
-                            //lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
-                        }
-
-                    }
-                }
-            }
-            else
-            {
-                //FileName = hfPhoto.Value;
-            }
+            return storedFileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "UploadError",
+                "alert('Invalid or unsafe file. Upload blocked.');",
+                true
+            );
+
+            return "";
         }
-        return FileName;
     }
-     
+
+
 }

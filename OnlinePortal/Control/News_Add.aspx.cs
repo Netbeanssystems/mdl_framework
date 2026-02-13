@@ -287,76 +287,119 @@ public partial class OnlinePortal_Control_News_Add : OnlinePortalAdminSession
         }
     }
 
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        string fileName = fu_UploadFile.FileName;  //Akash
+    //        string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //        if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //        {
+    //            if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
+    //            {
+    //                var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+
+    //                var allowedExtensionsStr = "JPG,JPEG,PNG,BMP,PDF";
+
+    //                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                {
+    //                    string filepath = Server.MapPath(ConfigurationManager.AppSettings["RetiredExecutiveUploadNotice"].ToString());
+    //                    HttpFileCollection UploadFiles = Request.Files;
+
+    //                    for (int i = 0; i < UploadFiles.Count; i++)
+    //                    {
+    //                        if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                        {
+    //                            HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                            string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                            if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+    //                                Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+    //                                Extension == ".BMP" || Extension == ".bmp" ||
+    //                                Extension == ".PDF" || Extension == ".pdf")
+    //                            {
+    //                                DateTime dt = DateTime.Now;
+    //                                string date = dt.ToString();
+    //                                date = date.ToString().Replace("/", "");
+    //                                date = date.ToString().Replace(":", "");
+    //                                date = date.ToString().Replace(" ", "");
+    //                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                                string imgUrl = ConfigurationManager.AppSettings["RetiredExecutiveUploadNotice"].ToString() + FileName.ToString();
+    //                            }
+    //                            else
+    //                            {
+    //                                //flagPhoto = "true";
+    //                                //lbl_ErrorMsg.Visible = true;
+    //                                //lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
+    //                            }
+    //                        }
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    //FileName = hfPhoto.Value;
+    //                }
+    //            }
+    //            else
+    //            {
+    //                //FileName = hfPhoto.Value;
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
     public string InsertFile()
     {
-        string FileName = "";
         try
         {
-            string fileName = fu_UploadFile.FileName;  //Akash
-            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+            if (!fu_UploadFile.HasFile)
+                return "";
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
-            {
-                if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
+            string savePath = Server.MapPath(
+                ConfigurationManager.AppSettings["RetiredExecutiveUploadNotice"].ToString()
+            );
+
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
+
+            string storedFileName = SecureUploadHelper.SaveFile(
+                fu_UploadFile.PostedFile,
+                savePath,
+                new string[]
                 {
-                    var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+                ".jpg", ".jpeg", ".png", ".bmp", ".pdf"
+                },
+                5120 // 5 MB (adjust if needed)
+            );
 
-                    var allowedExtensionsStr = "JPG,JPEG,PNG,BMP,PDF";
-
-                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                    {
-                        string filepath = Server.MapPath(ConfigurationManager.AppSettings["RetiredExecutiveUploadNotice"].ToString());
-                        HttpFileCollection UploadFiles = Request.Files;
-
-                        for (int i = 0; i < UploadFiles.Count; i++)
-                        {
-                            if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                            {
-                                HttpPostedFile UserPostedFile = UploadFiles[i];
-                                string Extension = Path.GetExtension(UserPostedFile.FileName);
-
-                                if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
-                                    Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
-                                    Extension == ".BMP" || Extension == ".bmp" ||
-                                    Extension == ".PDF" || Extension == ".pdf")
-                                {
-                                    DateTime dt = DateTime.Now;
-                                    string date = dt.ToString();
-                                    date = date.ToString().Replace("/", "");
-                                    date = date.ToString().Replace(":", "");
-                                    date = date.ToString().Replace(" ", "");
-                                    FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                    UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                    string imgUrl = ConfigurationManager.AppSettings["RetiredExecutiveUploadNotice"].ToString() + FileName.ToString();
-                                }
-                                else
-                                {
-                                    //flagPhoto = "true";
-                                    //lbl_ErrorMsg.Visible = true;
-                                    //lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
-                                }
-                            }
-                        }
-                    }
-                    else
-                    {
-                        //FileName = hfPhoto.Value;
-                    }
-                }
-                else
-                {
-                    //FileName = hfPhoto.Value;
-                }
-            }
+            return storedFileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "UploadError",
+                "alert('Invalid or unsafe file. Upload blocked.');",
+                true
+            );
+
+            return "";
         }
-        return FileName;
     }
+
     public string xssFilter(string str)
     {
         return Encoder.HtmlEncode(str);

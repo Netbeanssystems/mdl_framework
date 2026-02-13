@@ -1,18 +1,19 @@
 ﻿using Com.MDL.Services;
+using DataProvider;
+using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.Security.Application;
 using ServiceProvider;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Configuration;
-using System.IO;
-using DataProvider;
-using System.Drawing;
-using DocumentFormat.OpenXml.Wordprocessing;
 
 public partial class OnlinePortal_Control_Form16_Update : System.Web.UI.Page
 {
@@ -79,27 +80,82 @@ public partial class OnlinePortal_Control_Form16_Update : System.Web.UI.Page
                 string fileExtension = Path.GetExtension(fileName).ToLower();
                 string contentType = uploadfile.ContentType;
 
+                //// ================= ONLY PDF VALIDATION =================
+                //if (fileExtension != ".pdf" || contentType != "application/pdf")
+                //{
+                //    incorrectfile += fileName + ",";
+                //    continue;
+                //}
+
+                //byte[] fileData;
+                //using (var binaryReader = new BinaryReader(uploadfile.InputStream))
+                //{
+                //    fileData = binaryReader.ReadBytes(uploadfile.ContentLength);
+                //}
+
+                //// PDF signature check (%PDF)
+                //string pdfHeader = System.Text.Encoding.ASCII.GetString(fileData.Take(4).ToArray());
+                //if (pdfHeader != "%PDF")
+                //{
+                //    incorrectfile += fileName + ",";
+                //    continue;
+                //}
+                //// =======================================================
+                ///
                 // ================= ONLY PDF VALIDATION =================
-                if (fileExtension != ".pdf" || contentType != "application/pdf")
+
+                // Extension check
+                if (fileExtension != ".pdf")
                 {
                     incorrectfile += fileName + ",";
                     continue;
                 }
 
+                // Double-extension block
+                if (fileName.Count(c => c == '.') > 1)
+                {
+                    incorrectfile += fileName + ",";
+                    continue;
+                }
+
+                // Read file bytes
                 byte[] fileData;
                 using (var binaryReader = new BinaryReader(uploadfile.InputStream))
                 {
                     fileData = binaryReader.ReadBytes(uploadfile.ContentLength);
                 }
 
-                // PDF signature check (%PDF)
-                string pdfHeader = System.Text.Encoding.ASCII.GetString(fileData.Take(4).ToArray());
-                if (pdfHeader != "%PDF")
+                // Magic-byte validation (%PDF-)
+                string pdfHeader = Encoding.ASCII.GetString(fileData.Take(5).ToArray());
+                if (!pdfHeader.StartsWith("%PDF-"))
                 {
                     incorrectfile += fileName + ",";
                     continue;
                 }
+
+                // Block PDF JavaScript payloads
+                string pdfText = Encoding.ASCII.GetString(fileData);
+                string[] dangerousKeywords =
+                {
+                    "/JavaScript",
+                    "/JS",
+                    "/OpenAction",
+                    "/AA",
+                    "/Launch",
+                    "/SubmitForm",
+                    "/GoToR"
+                };
+
+                if (dangerousKeywords.Any(k =>
+                    pdfText.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    incorrectfile += fileName + ",";
+                    continue;
+                }
+
                 // =======================================================
+
+
 
                 // ---------------- YOUR EXISTING LOGIC ------------------
 

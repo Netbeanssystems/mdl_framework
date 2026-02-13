@@ -110,77 +110,122 @@ public partial class OnlinePortal_Upload_LC : OnlinePortalUserSession
             showError(ex.ToString());
         }
     }
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        string fileName = fu_UploadFile.FileName;  //Akash
+    //        string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //        if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //        {
+
+    //            if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
+    //            {
+    //                var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+
+    //                var allowedExtensionsStr = "PDF,JPEG,JPG";
+
+    //                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                {
+    //                    string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["Life_Certificate"].ToString() + DateTime.Now.Year.ToString() + "");
+    //                    if (!Directory.Exists(pathString))
+    //                    {
+    //                        Directory.CreateDirectory(pathString);
+    //                    }
+    //                    string filepath = Server.MapPath(ConfigurationManager.AppSettings["Life_Certificate"].ToString()) + DateTime.Now.Year.ToString();
+    //                    HttpFileCollection UploadFiles = Request.Files;
+    //                    for (int i = 0; i < UploadFiles.Count; i++)
+    //                    {
+    //                        if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                        {
+    //                            HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                            string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                            if (Extension == ".pdf" || Extension == ".PDF" || Extension == ".JPG" || Extension == ".jpg" || Extension == ".JPEG" || Extension == ".jpeg")
+    //                            {
+    //                                DateTime dt = DateTime.Now;
+    //                                string date = dt.ToString();
+    //                                date = date.ToString().Replace("/", "");
+    //                                date = date.ToString().Replace(":", "");
+    //                                date = date.ToString().Replace(" ", "");
+    //                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                            }
+    //                            else
+    //                            {
+    //                                //lblMessage.Visible = true;
+    //                                //lblMessage.Text = "Select Valid file.";
+    //                            }
+
+    //                        }
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    FileName = string.Empty;
+    //                }
+    //            }
+    //            else
+    //            {
+    //                FileName = string.Empty;
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
     public string InsertFile()
     {
-        string FileName = "";
         try
         {
-            string fileName = fu_UploadFile.FileName;  //Akash
-            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+            if (!fu_UploadFile.HasFile)
+                return string.Empty;
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
-            {
+            // Base path from config (unchanged behavior)
+            string basePath = ConfigurationManager.AppSettings["Life_Certificate"].ToString();
+            string yearFolder = DateTime.Now.Year.ToString();
 
-                if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
-                {
-                    var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+            string fullPath = Server.MapPath(basePath + yearFolder + "/");
 
-                    var allowedExtensionsStr = "PDF,JPEG,JPG";
+            if (!Directory.Exists(fullPath))
+                Directory.CreateDirectory(fullPath);
 
-                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+            // 🔐 CENTRALIZED SECURE UPLOAD
+            string savedFileName = SecureUploadHelper.SaveFile(
+                fu_UploadFile.PostedFile,
+                fullPath,
+                new string[] { ".pdf", ".jpg", ".jpeg" }, // allowed
+                700 // KB
+            );
 
-                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                    {
-                        string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["Life_Certificate"].ToString() + DateTime.Now.Year.ToString() + "");
-                        if (!Directory.Exists(pathString))
-                        {
-                            Directory.CreateDirectory(pathString);
-                        }
-                        string filepath = Server.MapPath(ConfigurationManager.AppSettings["Life_Certificate"].ToString()) + DateTime.Now.Year.ToString();
-                        HttpFileCollection UploadFiles = Request.Files;
-                        for (int i = 0; i < UploadFiles.Count; i++)
-                        {
-                            if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                            {
-                                HttpPostedFile UserPostedFile = UploadFiles[i];
-                                string Extension = Path.GetExtension(UserPostedFile.FileName);
-
-                                if (Extension == ".pdf" || Extension == ".PDF" || Extension == ".JPG" || Extension == ".jpg" || Extension == ".JPEG" || Extension == ".jpeg")
-                                {
-                                    DateTime dt = DateTime.Now;
-                                    string date = dt.ToString();
-                                    date = date.ToString().Replace("/", "");
-                                    date = date.ToString().Replace(":", "");
-                                    date = date.ToString().Replace(" ", "");
-                                    FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                    UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                }
-                                else
-                                {
-                                    //lblMessage.Visible = true;
-                                    //lblMessage.Text = "Select Valid file.";
-                                }
-
-                            }
-                        }
-                    }
-                    else
-                    {
-                        FileName = string.Empty;
-                    }
-                }
-                else
-                {
-                    FileName = string.Empty;
-                }
-            }
+            return savedFileName;
         }
         catch (Exception ex)
         {
+            // Internal logging
             showError(ex.ToString());
+
+            // Safe user message
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "UploadError",
+                "alert('Invalid or unsafe file. Upload blocked.');",
+                true
+            );
+
+            return string.Empty;
         }
-        return FileName;
     }
+
     public string IpAddress()
     {
         string strIpAddress;

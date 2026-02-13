@@ -56,7 +56,7 @@ public partial class EmployeePortal_Control_PF_Add : EmployeePortalAdminSession
                     Response.Redirect("Logout.aspx", false);
                 }
             }
-            
+
         }
         catch (Exception ex)
         {
@@ -66,30 +66,123 @@ public partial class EmployeePortal_Control_PF_Add : EmployeePortalAdminSession
     #endregion
 
     #region Button Click Events
+    //protected void btn_upload_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string Year = ddlYearList.SelectedItem.Text;
+    //        string Month = "";
+    //        string filepath = Server.MapPath(ConfigurationManager.AppSettings["Employee_PF_Uploadfiles"].ToString());
+    //        if (string.IsNullOrEmpty(filepath))
+    //        {
+    //            throw new Exception("File Path Not Found.");
+    //        }
+    //        if (!Directory.Exists(filepath))
+    //        {
+    //            Directory.CreateDirectory(filepath);
+    //        }
+
+    //        if (!Directory.Exists(filepath + "\\" + Year + "\\" + Month))
+    //        {
+    //            Directory.CreateDirectory(filepath + "\\" + Year + "\\" + Month);
+    //        }
+
+    //        HttpFileCollection UploadFiles = Request.Files;
+
+    //        // Create DataTable
+    //        DataTable dtPFFile = new DataTable();
+    //        dtPFFile.Columns.Add("Emp_PNO", typeof(string));
+    //        dtPFFile.Columns.Add("PF_File_Name", typeof(string));
+    //        dtPFFile.Columns.Add("Month", typeof(string));
+    //        dtPFFile.Columns.Add("Year", typeof(string));
+    //        dtPFFile.Columns.Add("Added_on", typeof(DateTime));
+    //        dtPFFile.Columns.Add("Mod_on", typeof(DateTime));
+    //        dtPFFile.Columns.Add("Added_Ip", typeof(string));
+    //        dtPFFile.Columns.Add("Mod_Ip", typeof(string));
+    //        dtPFFile.Columns.Add("Del_sts", typeof(string));
+    //        dtPFFile.Columns.Add("Status", typeof(string));
+    //        dtPFFile.Columns.Add("Error", typeof(Int16));
+    //        dtPFFile.Columns.Add("Message", typeof(string));
+
+    //        fileUploadCount = 0;    
+    //        for (int i = 0; i < UploadFiles.Count; i++)
+    //        {
+    //            string fileName = fu_UploadFile.FileName;  //Akash
+    //            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                {
+    //                    fileUploadCount += 1;
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+    //                    string FileName = Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                    string newFileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                    string UploadedFileName = newFileName + "_" + Year + "_" + "PF.pdf";
+    //                    var allowedExtensionsStr = "PDF";
+    //                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                    {
+    //                        try
+    //                        {
+    //                            UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
+    //                            dtPFFile.Rows.Add(newFileName, UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
+    //                        }
+    //                        catch (Exception ex)
+    //                        {
+    //                            dtPFFile.Rows.Add("", UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        // dtPFFile.Rows.Add("", UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, "Please select only pdf file.");
+    //                        lblMessage.Visible = true;
+    //                        lblMessage.Text = "Please upload a valid file";
+    //                        return;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        string strMsg = objEmp.EmployeePFInsertUpdate(dtPFFile);
+    //        if (strMsg == "1")
+    //        {
+    //            Bindgrid();
+    //            lblMessage.Visible = true;
+    //            lblMessage.Text = "PF uploaded successfully";
+    //        }
+    //        else
+    //        {
+    //            throw new Exception("Something went wrong");
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        lblMessage.Visible = true;
+    //        lblMessage.Text = ex.Message;
+    //    }
+    //}
+
     protected void btn_upload_Click(object sender, EventArgs e)
     {
         try
         {
             string Year = ddlYearList.SelectedItem.Text;
-            string Month = "";
-            string filepath = Server.MapPath(ConfigurationManager.AppSettings["Employee_PF_Uploadfiles"].ToString());
-            if (string.IsNullOrEmpty(filepath))
-            {
-                throw new Exception("File Path Not Found.");
-            }
-            if (!Directory.Exists(filepath))
-            {
-                Directory.CreateDirectory(filepath);
-            }
+            string Month = ""; // as per your logic
 
-            if (!Directory.Exists(filepath + "\\" + Year + "\\" + Month))
-            {
-                Directory.CreateDirectory(filepath + "\\" + Year + "\\" + Month);
-            }
+            string basePath = Server.MapPath(
+                ConfigurationManager.AppSettings["Employee_PF_Uploadfiles"].ToString()
+            );
 
-            HttpFileCollection UploadFiles = Request.Files;
+            if (string.IsNullOrEmpty(basePath))
+                throw new Exception("File path not configured.");
 
-            // Create DataTable
+            string uploadPath = Path.Combine(basePath, Year, Month);
+
+            if (!Directory.Exists(uploadPath))
+                Directory.CreateDirectory(uploadPath);
+
+            //  Prepare DataTable
             DataTable dtPFFile = new DataTable();
             dtPFFile.Columns.Add("Emp_PNO", typeof(string));
             dtPFFile.Columns.Add("PF_File_Name", typeof(string));
@@ -101,51 +194,81 @@ public partial class EmployeePortal_Control_PF_Add : EmployeePortalAdminSession
             dtPFFile.Columns.Add("Mod_Ip", typeof(string));
             dtPFFile.Columns.Add("Del_sts", typeof(string));
             dtPFFile.Columns.Add("Status", typeof(string));
-            dtPFFile.Columns.Add("Error", typeof(Int16));
+            dtPFFile.Columns.Add("Error", typeof(short));
             dtPFFile.Columns.Add("Message", typeof(string));
 
-            fileUploadCount = 0;    
-            for (int i = 0; i < UploadFiles.Count; i++)
-            {
-                string fileName = fu_UploadFile.FileName;  //Akash
-                string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+            HttpFileCollection files = Request.Files;
+            fileUploadCount = 0;
 
-                if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+            for (int i = 0; i < files.Count; i++)
+            {
+                if (!files.GetKey(i).Contains("fu_UploadFile"))
+                    continue;
+
+                HttpPostedFile postedFile = files[i];
+                if (postedFile == null || postedFile.ContentLength == 0)
+                    continue;
+
+                fileUploadCount++;
+
+                string originalName = Path.GetFileName(postedFile.FileName);
+                string empPNO = Path.GetFileNameWithoutExtension(originalName);
+                string finalFileName = empPNO + "_" + Year + "_PF.pdf";
+
+                try
                 {
-                    if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                    {
-                        fileUploadCount += 1;
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
-                        string FileName = Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                        string newFileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                        string UploadedFileName = newFileName + "_" + Year + "_" + "PF.pdf";
-                        var allowedExtensionsStr = "PDF";
-                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                        {
-                            try
-                            {
-                                UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
-                                dtPFFile.Rows.Add(newFileName, UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
-                            }
-                            catch (Exception ex)
-                            {
-                                dtPFFile.Rows.Add("", UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
-                            }
-                        }
-                        else
-                        {
-                            // dtPFFile.Rows.Add("", UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, "Please select only pdf file.");
-                            lblMessage.Visible = true;
-                            lblMessage.Text = "Please upload a valid file";
-                            return;
-                        }
-                    }
+                    // 🔐 CENTRAL SECURE VALIDATION & SAVE
+                    string tempFileName = SecureUploadHelper.SaveFile(
+                        postedFile,
+                        uploadPath,
+                        new string[] { ".pdf" },
+                        2048 // 2 MB
+                    );
+
+                    // Rename to business filename
+                    string finalPath = Path.Combine(uploadPath, finalFileName);
+                    File.Move(
+                        Path.Combine(uploadPath, tempFileName),
+                        finalPath
+                    );
+
+                    dtPFFile.Rows.Add(
+                        empPNO,
+                        finalFileName,
+                        Month,
+                        Year,
+                        DateTime.Now,
+                        DateTime.Now,
+                        IpAddress(),
+                        IpAddress(),
+                        "N",
+                        "APP",
+                        0,
+                        ""
+                    );
+                }
+                catch (Exception ex)
+                {
+                    dtPFFile.Rows.Add(
+                        empPNO,
+                        finalFileName,
+                        Month,
+                        Year,
+                        DateTime.Now,
+                        DateTime.Now,
+                        IpAddress(),
+                        IpAddress(),
+                        "Y",
+                        "APP",
+                        1,
+                        ex.Message
+                    );
                 }
             }
-            string strMsg = objEmp.EmployeePFInsertUpdate(dtPFFile);
-            if (strMsg == "1")
+
+            string result = objEmp.EmployeePFInsertUpdate(dtPFFile);
+
+            if (result == "1")
             {
                 Bindgrid();
                 lblMessage.Visible = true;
@@ -153,15 +276,17 @@ public partial class EmployeePortal_Control_PF_Add : EmployeePortalAdminSession
             }
             else
             {
-                throw new Exception("Something went wrong");
+                throw new Exception("Database insert failed");
             }
         }
         catch (Exception ex)
         {
+            showError(ex.ToString());
             lblMessage.Visible = true;
-            lblMessage.Text = ex.Message;
+            lblMessage.Text = "Invalid or unsafe PDF file. Upload blocked.";
         }
     }
+
     #endregion
 
     #region Common Functions

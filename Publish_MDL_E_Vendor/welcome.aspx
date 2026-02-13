@@ -6,7 +6,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Online Vendor Registration | Mazagon Dock Shipbuilders Ltd.</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<%--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">--%>
+     <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         :root {

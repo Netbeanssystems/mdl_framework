@@ -29,8 +29,8 @@ public partial class control_AddJobs : Session
             if (!IsPostBack)
             {
 
-                
-               
+
+
                 LoadCareerCategory();
                 if (!string.IsNullOrEmpty(SecureQueryString.PrimaryId.ToString()))
                 {
@@ -152,7 +152,7 @@ public partial class control_AddJobs : Session
     {
         try
         {
-            if (rbtnFile_Link.SelectedValue=="File")
+            if (rbtnFile_Link.SelectedValue == "File")
             {
                 liFileUpload.Visible = true;
                 lilink.Visible = false;
@@ -171,61 +171,103 @@ public partial class control_AddJobs : Session
     string FileName = "";
     public string InsertFileJobs()
     {
-       
+
+        //try
+        //{
+
+        //    var extension = objvalid.GetFileExtType(fileuploadJobs.FileBytes).ToUpper();
+        //    //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
+
+        //    var allowedExtensionsStr = "PDF";
+
+        //    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+        //    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+        //      //  if (extension !="EXE")
+        //    {
+        //        string filepath = Server.MapPath("~/writereaddata/career/");
+        //        HttpFileCollection UploadFiles = Request.Files;
+
+        //        for (int i = 0; i < UploadFiles.Count; i++)
+        //        {
+        //            if (UploadFiles.GetKey(i).Contains("fileuploadJobs"))
+        //            {
+        //                HttpPostedFile UserPostedFile = UploadFiles[i];
+
+        //                if (UserPostedFile.ContentLength > 0)
+        //                {
+        //                    FileName = System.IO.Path.GetFileNameWithoutExtension(UserPostedFile.FileName);
+        //                    string extenssion = System.IO.Path.GetExtension(UserPostedFile.FileName);
+        //                    DateTime dt = DateTime.Now;
+        //                    string date = dt.ToString().Replace("/", "");
+        //                    date = date.ToString().Replace(":", "");
+        //                    date = date.ToString().Replace(" ", "");
+        //                    FileName = FileName.Replace(" ", "_") + "_" + date + extenssion;
+
+        //                    UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+        //                }
+        //            }
+        //        }
+
+
+        //    }
+        //    else
+        //    {
+        //        //     fileuploadJobs.Controls.Clear();
+        //        ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
+
+        //    }
+
+
+
+
+        //}
+        //catch (Exception ex)
+        //{
+        //    showError(ex.ToString());
+        //}
+        //return FileName;
+
         try
         {
-
-            var extension = objvalid.GetFileExtType(fileuploadJobs.FileBytes).ToUpper();
-            //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
-
-            var allowedExtensionsStr = "PDF";
-
-            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-              //  if (extension !="EXE")
+            if (!fileuploadJobs.HasFile)
             {
-                string filepath = Server.MapPath("~/writereaddata/career/");
-                HttpFileCollection UploadFiles = Request.Files;
-
-                for (int i = 0; i < UploadFiles.Count; i++)
-                {
-                    if (UploadFiles.GetKey(i).Contains("fileuploadJobs"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-
-                        if (UserPostedFile.ContentLength > 0)
-                        {
-                            FileName = System.IO.Path.GetFileNameWithoutExtension(UserPostedFile.FileName);
-                            string extenssion = System.IO.Path.GetExtension(UserPostedFile.FileName);
-                            DateTime dt = DateTime.Now;
-                            string date = dt.ToString().Replace("/", "");
-                            date = date.ToString().Replace(":", "");
-                            date = date.ToString().Replace(" ", "");
-                            FileName = FileName.Replace(" ", "_") + "_" + date + extenssion;
-
-                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                        }
-                    }
-                }
-
-
-            }
-            else
-            {
-                //     fileuploadJobs.Controls.Clear();
-                ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
-
+                ScriptManager.RegisterStartupScript(
+                    this,
+                    GetType(),
+                    "NoJobFile",
+                    "alert('Please select a PDF file.');",
+                    true
+                );
+                return "";
             }
 
+            // 🔒 Upload path (UNCHANGED)
+            string filepath = Server.MapPath("~/writereaddata/career/");
 
-
-
+            // 🔒 COMMON METHOD CALL
+            FileName = SecureUploadHelper.SaveFile(
+                fileuploadJobs.PostedFile,
+                filepath,
+                new[] { ".pdf" },   // allowed extensions
+                1024                // size in KB
+            );
         }
         catch (Exception ex)
         {
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "InvalidJobPdf",
+                "alert('Invalid or corrupted PDF file.');",
+                true
+            );
+
             showError(ex.ToString());
+            return "";
         }
+
         return FileName;
+
     }
 
     protected void btnSubmit_Click(object sender, EventArgs e)
@@ -234,9 +276,9 @@ public partial class control_AddJobs : Session
 
         {
             InsertFileJobs();
-           // {
+            // {
 
-            
+
             if (!string.IsNullOrEmpty(SecureQueryString.PrimaryId.ToString()))
             {
                 object[] UpdateData = new object[15];
@@ -251,11 +293,11 @@ public partial class control_AddJobs : Session
                 {
                     UpdateData[6] = FileName;
                 }
-                else 
+                else
                 {
                     UpdateData[6] = lblFileLink.Text.ToString();
                 }
-                
+
                 UpdateData[7] = IpAddress();
                 UpdateData[8] = txtLink.Text.ToString();
                 UpdateData[9] = txtarchivedate.Text.ToString(); //Akash
@@ -291,7 +333,7 @@ public partial class control_AddJobs : Session
                 InsertData[3] = txtPost.Value.ToString();
                 InsertData[4] = txtDetails.Value.ToString();
                 InsertData[5] = FileName;
-               // InsertData[5] = fileuploadJobs.ToString();
+                // InsertData[5] = fileuploadJobs.ToString();
                 InsertData[6] = IpAddress();
                 InsertData[7] = txtLink.Text.ToString();
                 InsertData[8] = txtarchivedate.Text.ToString(); //Akash
@@ -300,7 +342,7 @@ public partial class control_AddJobs : Session
                 InsertData[11] = txtposthindi.Value.ToString();
                 InsertData[12] = txtadvrefhindi.Value.ToString();//Akash
 
-                
+
                 string Status = objCareer.InsertJobDetails(InsertData);
                 int i = Convert.ToInt32(Status);
 
@@ -318,8 +360,8 @@ public partial class control_AddJobs : Session
                     divSuccess.Visible = false;
                 }
             }
-          //  }
-            
+            //  }
+
         }
         catch (Exception ex)
         {
@@ -332,7 +374,7 @@ public partial class control_AddJobs : Session
         try
         {
             string str = objCareer.DeleteCareerFileByCareer_Job_ID(SecureQueryString.PrimaryId.ToString());
-            if (str=="1")
+            if (str == "1")
             {
                 divSuccess.InnerHtml = "File Deleted successfully.";
                 divSuccess.Visible = true;
@@ -389,6 +431,6 @@ public partial class control_AddJobs : Session
 
     protected void btnCategory_Click(object sender, EventArgs e)
     {
-        ddl_Category_SelectedIndexChanged(sender ,e );
+        ddl_Category_SelectedIndexChanged(sender, e);
     }
 }

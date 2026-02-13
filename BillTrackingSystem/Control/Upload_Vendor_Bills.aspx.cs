@@ -674,55 +674,92 @@ public partial class BillTrackingSystem_Control_Upload_Vendor_Bills : System.Web
     }
 
     #endregion
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_file.FileName))
+    //        {
+    //            string filepath = Server.MapPath(ConfigurationManager.AppSettings["BTS_Uploadfiles"].ToString());
+    //            HttpFileCollection UploadFiles = Request.Files;
+
+    //            for (int i = 0; i < UploadFiles.Count; i++)
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_file"))
+    //                {
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                    if (Extension == ".xlsx" || Extension == ".XLSX" || Extension == ".xls" || Extension == ".XLS")
+    //                    {
+    //                        DateTime dt = DateTime.Now;
+    //                        string date = dt.ToString();
+    //                        date = date.ToString().Replace("/", "");
+    //                        date = date.ToString().Replace(":", "");
+    //                        date = date.ToString().Replace(" ", "");
+    //                        FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                        UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                    }
+    //                    else
+    //                    {
+    //                        flagXls = "true";
+    //                        lblMessage.Visible = true;
+    //                        lblMessage.Text = "Please select only xlsx file.";
+    //                    }
+
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+
+    //            FileName = hfflagXls.Value;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
     public string InsertFile()
     {
-        string FileName = "";
         try
         {
-            if (!string.IsNullOrEmpty(fu_file.FileName))
-            {
-                string filepath = Server.MapPath(ConfigurationManager.AppSettings["BTS_Uploadfiles"].ToString());
-                HttpFileCollection UploadFiles = Request.Files;
+            if (!fu_file.HasFile)
+                return hfflagXls.Value;
 
-                for (int i = 0; i < UploadFiles.Count; i++)
-                {
-                    if (UploadFiles.GetKey(i).Contains("fu_file"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+            string savePath = Server.MapPath(
+                ConfigurationManager.AppSettings["BTS_Uploadfiles"].ToString()
+            );
 
-                        if (Extension == ".xlsx" || Extension == ".XLSX" || Extension == ".xls" || Extension == ".XLS")
-                        {
-                            DateTime dt = DateTime.Now;
-                            string date = dt.ToString();
-                            date = date.ToString().Replace("/", "");
-                            date = date.ToString().Replace(":", "");
-                            date = date.ToString().Replace(" ", "");
-                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                        }
-                        else
-                        {
-                            flagXls = "true";
-                            lblMessage.Visible = true;
-                            lblMessage.Text = "Please select only xlsx file.";
-                        }
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
 
-                    }
-                }
-            }
-            else
-            {
+            //  CENTRALIZED SECURE UPLOAD
+            string storedFileName = SecureUploadHelper.SaveFile(
+                fu_file.PostedFile,
+                savePath,
+                new string[] { ".xls", ".xlsx" }, // Excel only
+                2048
+            );
 
-                FileName = hfflagXls.Value;
-            }
+            return storedFileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            flagXls = "true";
+            lblMessage.Visible = true;
+            lblMessage.Text = "Invalid or unsafe Excel file. Upload blocked.";
+
+            return hfflagXls.Value;
         }
-        return FileName;
     }
+
     protected void btnSearch_Click(object sender, EventArgs e)
     {
         try

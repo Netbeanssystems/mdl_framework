@@ -39,7 +39,7 @@ public partial class MDLJobPortal_Photograph_SignatureNE : JobPortalUserSession
                 return;
             }
             ISFormCompleted();
-			AddAriaRolesToValidators(Page); //Added for IAAP
+            AddAriaRolesToValidators(Page); //Added for IAAP
 
 
             if (!IsPostBack)
@@ -53,7 +53,7 @@ public partial class MDLJobPortal_Photograph_SignatureNE : JobPortalUserSession
                 Session["id1"] = objdal.Decode(Request.QueryString["id"]);
                 bindTabs();
                 bindJobTitle();
-				AddAriaRolesToValidators(Page); //Added for IAAP
+                AddAriaRolesToValidators(Page); //Added for IAAP
             }
         }
         catch (Exception ex)
@@ -61,9 +61,9 @@ public partial class MDLJobPortal_Photograph_SignatureNE : JobPortalUserSession
             showError(ex.ToString());
         }
     }
-	
-	private void AddAriaRolesToValidators(Control parent)
-	{
+
+    private void AddAriaRolesToValidators(Control parent)
+    {
         foreach (Control ctrl in parent.Controls)
         {
             // Cast to BaseValidator (ALL validators inherit from this)
@@ -76,12 +76,13 @@ public partial class MDLJobPortal_Photograph_SignatureNE : JobPortalUserSession
             if (ctrl.HasControls())
                 AddAriaRolesToValidators(ctrl);
         }
-	}
-	
-	 protected override void OnLoad(EventArgs e){
-		Page.Title="Photograph and Signature Upload - NE :: Job Application :: MDL Job Portal :: Mazagon Dock Limited";
-		base.OnLoad(e);
-	}
+    }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        Page.Title = "Photograph and Signature Upload - NE :: Job Application :: MDL Job Portal :: Mazagon Dock Limited";
+        base.OnLoad(e);
+    }
 
     protected void bindTabs()
     {
@@ -157,14 +158,14 @@ public partial class MDLJobPortal_Photograph_SignatureNE : JobPortalUserSession
                 Session["id1"] = objdal.Decode(Request.QueryString["id"]);
                 object[] insertdata = new object[5];
                 insertdata[0] = val.OnlyValid(Session["reg_id"].ToString());
-              //  insertdata[1] = val.OnlyValid(InsertPhoto());  
-				insertdata[1] = InsertPhoto();
+                //  insertdata[1] = val.OnlyValid(InsertPhoto());  
+                insertdata[1] = InsertPhoto();
                 if (flagPhoto == "true")
                 {
                     return;
                 }
-              //  insertdata[2] = val.OnlyValid(InsertSignature());
-			   insertdata[2] = InsertSignature();
+                //  insertdata[2] = val.OnlyValid(InsertSignature());
+                insertdata[2] = InsertSignature();
                 if (flagSignature == "true")
                 {
                     return;
@@ -197,131 +198,239 @@ public partial class MDLJobPortal_Photograph_SignatureNE : JobPortalUserSession
         }
     }
 
+    //public string InsertPhoto()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_photo.FileName))
+    //        {
+    //            string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/Photo/ ");
+    //            HttpFileCollection UploadFiles = Request.Files;
+
+    //            for (int i = 0; i < UploadFiles.Count; i++)
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_photo"))
+    //                {
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                    if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+    //                        Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+    //                        Extension == ".BMP" || Extension == ".bmp")
+    //                    {
+    //                        if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                            string imgUrl = "~/MDLJobPortal/writereaddata/Photo/" + FileName.ToString();
+    //                            img_Photo.Visible = true;
+    //                            img_Photo.ImageUrl = imgUrl;
+    //                        }
+    //                        else
+    //                        {
+    //                            flagPhoto = "true";
+    //                            lbl_ErrorMsg.Visible = true;
+    //                            lbl_ErrorMsg.Text = "Photo Upload File Size Limit Exceeds 700 KB";
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        flagPhoto = "true";
+    //                        lbl_ErrorMsg.Visible = true;
+    //                        lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
+    //                    }
+
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = hfPhoto.Value;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+    //public string InsertSignature()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_signature.FileName))
+    //        {
+    //            string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/signature/");
+    //            HttpFileCollection UploadFiles = Request.Files;
+
+    //            for (int i = 0; i < UploadFiles.Count; i++)
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_signature"))
+    //                {
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                    if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+    //                        Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+    //                        Extension == ".BMP" || Extension == ".bmp")
+    //                    {
+    //                        if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                            string imgUrl = "~/MDLJobPortal/writereaddata/signature/" + FileName.ToString();
+    //                            img_Signature.Visible = true;
+    //                            img_Signature.ImageUrl = imgUrl;
+    //                        }
+    //                        else
+    //                        {
+    //                            flagSignature = "true";
+    //                            lbl_ErrorMsg.Visible = true;
+    //                            lbl_ErrorMsg.Text = "Signiture Upload File Size Limit Exceeds 700 KB";
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        flagSignature = "true";
+    //                        lbl_ErrorMsg.Visible = true;
+    //                        lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = hfSignature.Value;
+
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+
     public string InsertPhoto()
     {
         string FileName = "";
+
         try
         {
-            if (!string.IsNullOrEmpty(fu_photo.FileName))
+            if (!fu_photo.HasFile)
+                return hfPhoto.Value; // keep existing photo
+
+            HttpPostedFile postedFile = fu_photo.PostedFile;
+            string Extension = Path.GetExtension(postedFile.FileName);
+
+            // ✅ KEEP EXISTING EXTENSION CHECK (as requested)
+            if (!(Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+                  Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+                  Extension == ".BMP" || Extension == ".bmp"))
             {
-                string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/Photo/ ");
-                HttpFileCollection UploadFiles = Request.Files;
-
-                for (int i = 0; i < UploadFiles.Count; i++)
-                {
-                    if (UploadFiles.GetKey(i).Contains("fu_photo"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
-
-                        if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
-                            Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
-                            Extension == ".BMP" || Extension == ".bmp")
-                        {
-                            if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                string imgUrl = "~/MDLJobPortal/writereaddata/Photo/" + FileName.ToString();
-                                img_Photo.Visible = true;
-                                img_Photo.ImageUrl = imgUrl;
-                            }
-                            else
-                            {
-                                flagPhoto = "true";
-                                lbl_ErrorMsg.Visible = true;
-                                lbl_ErrorMsg.Text = "Photo Upload File Size Limit Exceeds 700 KB";
-                            }
-                        }
-                        else
-                        {
-                            flagPhoto = "true";
-                            lbl_ErrorMsg.Visible = true;
-                            lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
-                        }
-
-                    }
-                }
+                flagPhoto = "true";
+                lbl_ErrorMsg.Visible = true;
+                lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp or png file.";
+                return "";
             }
-            else
-            {
-                FileName = hfPhoto.Value;
-            }
+
+            // 🔒 SECURE PATH (no trailing space!)
+            string savePath = Server.MapPath("~/MDLJobPortal/writereaddata/Photo/");
+
+            // 🔒 CENTRAL SECURITY CALL
+            FileName = SecureUploadHelper.SaveFile(
+                postedFile,
+                savePath,
+                new[] { ".jpg", ".jpeg", ".png", ".bmp" },
+                700 // KB
+            );
+
+            // UI preview (UNCHANGED)
+            img_Photo.Visible = true;
+            img_Photo.ImageUrl =
+                "~/MDLJobPortal/writereaddata/Photo/" + FileName;
+
+            return FileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            flagPhoto = "true";
+            lbl_ErrorMsg.Visible = true;
+            lbl_ErrorMsg.Text = ex.Message; // safe controlled error
+
+            return "";
         }
-        return FileName;
     }
 
     public string InsertSignature()
     {
         string FileName = "";
+
         try
         {
-            if (!string.IsNullOrEmpty(fu_signature.FileName))
+            if (!fu_signature.HasFile)
+                return hfSignature.Value; // keep existing signature
+
+            HttpPostedFile postedFile = fu_signature.PostedFile;
+            string Extension = Path.GetExtension(postedFile.FileName);
+
+            // ✅ KEEP EXISTING EXTENSION CHECK (unchanged logic)
+            if (!(Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+                  Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+                  Extension == ".BMP" || Extension == ".bmp"))
             {
-                string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/signature/");
-                HttpFileCollection UploadFiles = Request.Files;
-
-                for (int i = 0; i < UploadFiles.Count; i++)
-                {
-                    if (UploadFiles.GetKey(i).Contains("fu_signature"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
-
-                        if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
-                            Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
-                            Extension == ".BMP" || Extension == ".bmp")
-                        {
-                            if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                string imgUrl = "~/MDLJobPortal/writereaddata/signature/" + FileName.ToString();
-                                img_Signature.Visible = true;
-                                img_Signature.ImageUrl = imgUrl;
-                            }
-                            else
-                            {
-                                flagSignature = "true";
-                                lbl_ErrorMsg.Visible = true;
-                                lbl_ErrorMsg.Text = "Signiture Upload File Size Limit Exceeds 700 KB";
-                            }
-                        }
-                        else
-                        {
-                            flagSignature = "true";
-                            lbl_ErrorMsg.Visible = true;
-                            lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
-                        }
-                    }
-                }
+                flagSignature = "true";
+                lbl_ErrorMsg.Visible = true;
+                lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp or png file.";
+                return "";
             }
-            else
-            {
-                FileName = hfSignature.Value;
 
-            }
+            // 🔒 SECURE PATH
+            string savePath = Server.MapPath("~/MDLJobPortal/writereaddata/signature/");
+
+            // 🔒 CENTRALIZED SECURITY (NO DUPLICATION)
+            FileName = SecureUploadHelper.SaveFile(
+                postedFile,
+                savePath,
+                new[] { ".jpg", ".jpeg", ".png", ".bmp" },
+                700 // KB
+            );
+
+            // UI preview (UNCHANGED BEHAVIOR)
+            img_Signature.Visible = true;
+            img_Signature.ImageUrl =
+                "~/MDLJobPortal/writereaddata/signature/" + FileName;
+
+            return FileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            flagSignature = "true";
+            lbl_ErrorMsg.Visible = true;
+            lbl_ErrorMsg.Text = ex.Message; // safe message
+
+            return "";
         }
-        return FileName;
     }
+
 
     public void showError(string error)
     {

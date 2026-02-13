@@ -213,8 +213,13 @@
                                     <label for="txt_pan_no">PAN No</label>
                                     <span class="star">*</span>
                                 </td>
-                                <td width="79%" align="left" valign="middle">
-                                    <asp:TextBox ID="txt_pan_no" runat="server" CssClass="width320" aria-describedby=" RequiredFieldValidator2 rev_txt_pan_no" MaxLength="10" onkeyup="ValidateInput(this);"></asp:TextBox>
+                                <td width="79%" align="left" valign="middle" style="margin-bottom:12px !important">
+                                    <asp:TextBox ID="txt_pan_no" runat="server" CssClass="width320" width="39%"  TextMode="Password"  aria-describedby=" RequiredFieldValidator2 rev_txt_pan_no" MaxLength="10" onkeyup="ValidateInput(this);"></asp:TextBox>
+                                   <button type="button" onclick="togglePAN()" 
+                                            style="border:none;background:none;cursor:pointer;">
+                                        👁
+                                   </button>
+                                    
                                     <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterType="Numbers, UppercaseLetters, LowercaseLetters"
                                         TargetControlID="txt_pan_no" />
                                     <asp:RequiredFieldValidator ControlToValidate="txt_pan_no" ID="RequiredFieldValidator2"
@@ -752,5 +757,22 @@
         </div>
     </form>
     <!--#include file="inc/footer.asp" -->
+
+   
+
 </body>
+
+t>
+
 </html>
+ <script>
+ function togglePAN() {
+        var panInput = document.getElementById('<%= txt_pan_no.ClientID %>');
+
+     if (panInput.type === "password") {
+         panInput.type = "text";
+     } else {
+         panInput.type = "password";
+     }
+ }
+ </script>

@@ -54,7 +54,7 @@ public partial class control_AddNotification : Session
             {
                 ddlCategory.Items.FindByValue(ds.Tables[0].Rows[0]["Category_id"].ToString()).Selected = true;
                 txtTenderNo.Value = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Tender_No"].ToString());
-				  txttentdernohindi.Value = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Tender_No_Hindi"].ToString());
+                txttentdernohindi.Value = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Tender_No_Hindi"].ToString());
                 txtTenderMoreInfo.Value = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["TenderNumberMoreInfo"].ToString());
                 txtWorkDescription.Value = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Work_Description"].ToString());
                 txtworkdescriptionhindi.Value = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["work_desc_hindi"].ToString());
@@ -63,9 +63,9 @@ public partial class control_AddNotification : Session
                 txtarchivedate.Text = Convert.ToDateTime(ds.Tables[0].Rows[0]["Archive"].ToString()).ToString("dd/MM/yyyy");
                 txtTenderFee.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Tender_Fee"].ToString());
                 txtEMD.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["EMD"].ToString());
-				 txtemdhindi.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["EmdHindi"].ToString());
+                txtemdhindi.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["EmdHindi"].ToString());
                 txtTenderClosingTime.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["TenderClosingTime"].ToString());
-               txttenderclosingtimeHindi.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["TenderClosingTimeHindi"].ToString());
+                txttenderclosingtimeHindi.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["TenderClosingTimeHindi"].ToString());
                 txtLinkName.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["LinkName"].ToString());
                 txtLinkURL.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["LinkURL"].ToString());
 
@@ -173,6 +173,19 @@ public partial class control_AddNotification : Session
             {
                 var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
                 var allowedExtensionsStr = "PDF";
+
+                if (!fuTitleFile.HasFile)
+                {
+                    ScriptManager.RegisterStartupScript(
+                        this,
+                        GetType(),
+                        "NoFile",
+                        "alert('Please select a PDF file.');",
+                        true
+                    );
+                    return;
+                }
+
                 var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
 
                 if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
@@ -183,17 +196,47 @@ public partial class control_AddNotification : Session
                         //   FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
                         if (fuTitleFile.HasFile)
                         {
-                            string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
-                            DateTime dt = DateTime.Now;
-                            int mil = dt.Millisecond;
-                            string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                            fname += dt.ToString().Replace("/", "");
-                            fname = fname.ToString().Replace(":", "");
-                            fname = fname.ToString().Replace(" ", "");
-                            fname = fname + act_file.Replace(" ", "");
-                            fname = fname.Replace("&", "and");
-                            PDF_XML += "<pdf Document_Name='" + RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() + "' Document_PDF='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                            fuTitleFile.SaveAs(Server.MapPath("../writereaddata/tenders\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+                            //string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
+                            //DateTime dt = DateTime.Now;
+                            //int mil = dt.Millisecond;
+                            //string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+                            //fname += dt.ToString().Replace("/", "");
+                            //fname = fname.ToString().Replace(":", "");
+                            //fname = fname.ToString().Replace(" ", "");
+                            //fname = fname + act_file.Replace(" ", "");
+                            //fname = fname.Replace("&", "and");
+                            //PDF_XML += "<pdf Document_Name='" + RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() + "' Document_PDF='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+                            //fuTitleFile.SaveAs(Server.MapPath("../writereaddata/tenders\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+
+                            try
+                            {
+                                string uploadPath = Server.MapPath("../writereaddata/tenders/");
+
+                                string safeFileName = SecureUploadHelper.SaveFile(
+                                    fuTitleFile.PostedFile,
+                                    uploadPath,
+                                    new[] { ".pdf" },
+                                    1024 // 1 MB
+                                );
+
+                                PDF_XML += "<pdf Document_Name='" +
+                                    RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() +
+                                    "' Document_PDF='" +
+                                    safeFileName +
+                                    "'></pdf>";
+                            }
+                            catch (Exception ex)
+                            {
+                                ScriptManager.RegisterStartupScript(
+                                    this,
+                                    GetType(),
+                                    "UploadError",
+                                    "alert('Invalid or corrupted PDF file.');",
+                                    true
+                                );
+                                return;
+                            }
+
                         }
                         else
                         {
@@ -223,13 +266,13 @@ public partial class control_AddNotification : Session
 
                 // Func<string, string> parseAndFormatDate = inputDate =>
                 // {
-                    // const string expectedFormat = "yyyy/MM/dd";
-                    // CultureInfo culture = CultureInfo.InvariantCulture;
-                    // DateTime parsedDate;
+                // const string expectedFormat = "yyyy/MM/dd";
+                // CultureInfo culture = CultureInfo.InvariantCulture;
+                // DateTime parsedDate;
 
-                    // return DateTime.TryParseExact(inputDate, expectedFormat, culture, DateTimeStyles.None, out parsedDate)
-                        // ? parsedDate.ToString(expectedFormat, culture)
-                        // : string.Empty;
+                // return DateTime.TryParseExact(inputDate, expectedFormat, culture, DateTimeStyles.None, out parsedDate)
+                // ? parsedDate.ToString(expectedFormat, culture)
+                // : string.Empty;
                 // };
                 //DateTime datetender = DateTime.ParseExact(txtTenderDateTime.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture);
                 //DateTime dateclose = DateTime.ParseExact(txt_Closing_date.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture);
@@ -293,11 +336,11 @@ public partial class control_AddNotification : Session
                     insertdata[12] = DBNull.Value;
                 }
                 insertdata[18] = txtworkdescriptionhindi.Value.ToString(); //Akash
-                //insertdata[19] = txtarchivedate.Text.Trim().ToString();
-   insertdata[20] = txttenderclosingtimeHindi.Text.ToString();
+                                                                           //insertdata[19] = txtarchivedate.Text.Trim().ToString();
+                insertdata[20] = txttenderclosingtimeHindi.Text.ToString();
                 insertdata[24] = txtemdhindi.Text.ToString();
                 insertdata[21] = txttentdernohindi.Value.ToString();
-                insertdata[19] =DateTime.ParseExact(txtarchivedate.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture);  //Akash
+                insertdata[19] = DateTime.ParseExact(txtarchivedate.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture);  //Akash
                 string id = "";
                 if (!string.IsNullOrEmpty(SecureQueryString.PrimaryId.ToString()))
                 {
@@ -306,8 +349,8 @@ public partial class control_AddNotification : Session
                     insertdata[15] = SecureQueryString.PrimaryId.ToString();
                     insertdata[16] = txtworkdescriptionhindi.Value.ToString(); //Akash
 
-                    insertdata[17] =DateTime.ParseExact(txtarchivedate.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture); 
-                   insertdata[22] = txttenderclosingtimeHindi.Text.ToString();
+                    insertdata[17] = DateTime.ParseExact(txtarchivedate.Text.Trim(), "dd/MM/yyyy", CultureInfo.InvariantCulture);
+                    insertdata[22] = txttenderclosingtimeHindi.Text.ToString();
                     insertdata[23] = txttentdernohindi.Value.ToString();
                     insertdata[25] = txtemdhindi.Text.ToString();
                     id = objnotification.UpdateNotification(insertdata);

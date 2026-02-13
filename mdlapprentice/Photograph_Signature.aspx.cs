@@ -45,10 +45,10 @@ public partial class MDLJobPortal2016_Photograph_Signature : ApprenticePortalUse
                     LoadData();
                 }
 
-                string reg_id = objdal.Decode(Request.QueryString["reg_id"].ToString()); 
+                string reg_id = objdal.Decode(Request.QueryString["reg_id"].ToString());
                 Session["id1"] = objdal.Decode(Request.QueryString["id"]);
                 bindTabs();
-                bindJobTitle(); 
+                bindJobTitle();
             }
         }
         catch (Exception ex)
@@ -148,7 +148,7 @@ public partial class MDLJobPortal2016_Photograph_Signature : ApprenticePortalUse
                     else
                     {
                         int StageUpdate = objdal.ExecNonQuery("UPDATE [dbo_mdl].[tbl_App_Job_Applicants] SET Stage=4 WHERE Id=" + job_id + " and reg_Id=" + reg_id + " ");
-                    } 
+                    }
 
                     Response.Redirect("DocumentUpload.aspx?reg_id=" + Request.QueryString["reg_id"].ToString() + "&id=" + Request.QueryString["id"], false);
                 }
@@ -159,139 +159,200 @@ public partial class MDLJobPortal2016_Photograph_Signature : ApprenticePortalUse
             showError(ex.ToString());
         }
     }
-    
+
+    //public string InsertPhoto()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_photo.FileName))
+    //        {
+    //            string filepath = Server.MapPath("~/MDLApprentice/writereaddata/Photo/ ");
+    //            HttpFileCollection UploadFiles = Request.Files;
+
+    //            for (int i = 0; i < UploadFiles.Count; i++)
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_photo"))
+    //                {
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                    if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+    //                        Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+    //                        Extension == ".BMP" || Extension == ".bmp")
+    //                    {
+    //                        if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                            string imgUrl = "~/MDLApprentice/writereaddata/Photo/" + FileName.ToString();
+    //                            img_Photo.Visible = true;
+    //                            img_Photo.ImageUrl = imgUrl;
+    //                        }
+    //                        else
+    //                        {
+    //                            flagPhoto = "true";
+    //                            lbl_ErrorMsg.Visible = true;
+    //                            lbl_ErrorMsg.Text = "Photo Upload File Size Limit Exceeds 700 KB";
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        flagPhoto = "true";
+    //                        lbl_ErrorMsg.Visible = true;
+    //                        lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
+    //                    }
+
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = hfPhoto.Value;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+    //public string InsertSignature()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_signature.FileName))
+    //        {
+    //            string filepath = Server.MapPath("~/MDLApprentice/writereaddata/signature/");
+    //            HttpFileCollection UploadFiles = Request.Files;
+
+    //            for (int i = 0; i < UploadFiles.Count; i++)
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_signature"))
+    //                {
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                    if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
+    //                        Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
+    //                        Extension == ".BMP" || Extension == ".bmp")
+    //                    {
+    //                        if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                            string imgUrl = "~/MDLApprentice/writereaddata/signature/" + FileName.ToString();
+    //                            img_Signature.Visible = true;
+    //                            img_Signature.ImageUrl = imgUrl;
+    //                        }
+    //                        else
+    //                        {
+    //                            flagSignature = "true";
+    //                            lbl_ErrorMsg.Visible = true;
+    //                            lbl_ErrorMsg.Text = "Signiture Upload File Size Limit Exceeds 700 KB";
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        flagSignature = "true";
+    //                        lbl_ErrorMsg.Visible = true;
+    //                        lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = hfSignature.Value;
+
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+
     public string InsertPhoto()
     {
-        string FileName = "";
         try
         {
-            if (!string.IsNullOrEmpty(fu_photo.FileName))
-            {
-                string filepath = Server.MapPath("~/MDLApprentice/writereaddata/Photo/ ");
-                HttpFileCollection UploadFiles = Request.Files;
+            if (!fu_photo.HasFile)
+                return hfPhoto.Value;
 
-                for (int i = 0; i < UploadFiles.Count; i++)
-                {
-                    if (UploadFiles.GetKey(i).Contains("fu_photo"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+            string filePath = Server.MapPath("~/MDLApprentice/writereaddata/Photo/");
 
-                        if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
-                            Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
-                            Extension == ".BMP" || Extension == ".bmp")
-                        {
-                            if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                string imgUrl = "~/MDLApprentice/writereaddata/Photo/" + FileName.ToString();
-                                img_Photo.Visible = true;
-                                img_Photo.ImageUrl = imgUrl;
-                            }
-                            else
-                            {
-                                flagPhoto = "true";
-                                lbl_ErrorMsg.Visible = true;
-                                lbl_ErrorMsg.Text = "Photo Upload File Size Limit Exceeds 700 KB";
-                            }
-                        }
-                        else
-                        {
-                            flagPhoto = "true";
-                            lbl_ErrorMsg.Visible = true;
-                            lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
-                        }
+            string fileName = SecureUploadHelper.SaveImage(
+                fu_photo.PostedFile,
+                filePath,
+                700 // KB
+            );
 
-                    }
-                }
-            }
-            else
-            {
-                FileName = hfPhoto.Value;
-            }
+            img_Photo.Visible = true;
+            img_Photo.ImageUrl = "~/MDLApprentice/writereaddata/Photo/" + fileName;
+
+            return fileName;
         }
         catch (Exception ex)
         {
+            flagPhoto = "true";
+            lbl_ErrorMsg.Visible = true;
+            lbl_ErrorMsg.Text = ex.Message;
             showError(ex.ToString());
+            return "";
         }
-        return FileName;
     }
-    
+
     public string InsertSignature()
     {
-        string FileName = "";
         try
         {
-            if (!string.IsNullOrEmpty(fu_signature.FileName))
-            {
-                string filepath = Server.MapPath("~/MDLApprentice/writereaddata/signature/");
-                HttpFileCollection UploadFiles = Request.Files;
+            if (!fu_signature.HasFile)
+                return hfSignature.Value;
 
-                for (int i = 0; i < UploadFiles.Count; i++)
-                {
-                    if (UploadFiles.GetKey(i).Contains("fu_signature"))
-                    {
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+            string filePath = Server.MapPath("~/MDLApprentice/writereaddata/signature/");
 
-                        if (Extension == ".jpg" || Extension == ".jpeg" || Extension == ".JPG" ||
-                            Extension == ".JPEG" || Extension == ".PNG" || Extension == ".png" ||
-                            Extension == ".BMP" || Extension == ".bmp")
-                        {
-                            if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                string imgUrl = "~/MDLApprentice/writereaddata/signature/" + FileName.ToString();
-                                img_Signature.Visible = true;
-                                img_Signature.ImageUrl = imgUrl;
-                            }
-                            else
-                            {
-                                flagSignature = "true";
-                                lbl_ErrorMsg.Visible = true;
-                                lbl_ErrorMsg.Text = "Signiture Upload File Size Limit Exceeds 700 KB";
-                            }
-                        }
-                        else
-                        {
-                            flagSignature = "true";
-                            lbl_ErrorMsg.Visible = true;
-                            lbl_ErrorMsg.Text = "Please select only jpg, jpeg, bmp, png, gif and pdf file.";
-                        }
-                    }
-                }
-            }
-            else
-            {
-                FileName = hfSignature.Value;
+            string fileName = SecureUploadHelper.SaveImage(
+                fu_signature.PostedFile,
+                filePath,
+                700 // KB
+            );
 
-            }
+            img_Signature.Visible = true;
+            img_Signature.ImageUrl = "~/MDLApprentice/writereaddata/signature/" + fileName;
+
+            return fileName;
         }
         catch (Exception ex)
         {
+            flagSignature = "true";
+            lbl_ErrorMsg.Visible = true;
+            lbl_ErrorMsg.Text = ex.Message;
             showError(ex.ToString());
+            return "";
         }
-        return FileName;
     }
-    
+
     public void showError(string error)
     {
         //Response.Write(error.ToString());
         jobportal.writeLog(error, Server.MapPath("~") + "/" + Page.ToString(), Server.MapPath("~/writedata") + "/error_log.txt");
     }
-    
+
     public string IpAddress()
     {
         string strIpAddress;

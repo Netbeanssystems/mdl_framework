@@ -116,7 +116,7 @@ public partial class control_vendor_gst_info : Session
             }
 
 
-              if(FileName != "")
+            if (FileName != "")
             {
 
                 object[] insertdata = new object[4];
@@ -165,101 +165,129 @@ public partial class control_vendor_gst_info : Session
     }
     string FileName = "";
 
+    // New Docs validation 
     public string InsertGSTFile()
     {
-   
         try
         {
-            if(fileupGST.FileName != "")
-            {
-
-                if (!IsValidPdf(fileupGST.FileBytes))
-                {
-                    error.Visible = true;
-                    lbl_error.Text = "Invalid or corrupted PDF file.";
-                    return "1";
-                }
-                var extension = objvalid.GetFileExtType(fileupGST.FileBytes).ToUpper();
-                //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
-
-                var allowedExtensionsStr = "PDF";
-
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                {
+            if (!fileupGST.HasFile)
+                return "";
 
 
 
-                    string filepath = Server.MapPath("~/writereaddata/VenderGST/");
-                    HttpFileCollection UploadFiles = Request.Files;
+            //  Upload path (UNCHANGED)
+            string filepath = Server.MapPath("~/writereaddata/VenderGST/");
 
-                    for (int i = 0; i < UploadFiles.Count; i++)
-                    {
-                        if (UploadFiles.GetKey(i).Contains("fileupGST"))
-                        {
-                            HttpPostedFile UserPostedFile = UploadFiles[i];
-                            string Extension = Path.GetExtension(UserPostedFile.FileName);
+            //  CALL COMMON METHOD (KEY POINT)
+            FileName = SecureUploadHelper.SaveFile(
+                fileupGST.PostedFile,
+                filepath,
+                new string[] { ".pdf" }, // allowed extensions
+                700                      // size in KB
+            );
 
-                            string extenssion1 = Extension.Trim('.');
-                            if (extenssion1.ToLower() != "pdf")
-                            {
-                                return "1";
-                            }
-                            if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("-", "");
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                            }
-                            else
-                            {
-                                flagGSTFile = "true";
-                                error.Visible = true;
-                                lbl_error.Text = "Photo Upload File Size Limit Exceeds 700 KB";
-                            }
-                        }
-                    }
-
-                }
-
-
-                else
-                {
-                    ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
-
-                }
-            }
-
-
+            return FileName;
         }
         catch (Exception ex)
         {
+            // Log full error internally
             showError(ex.ToString());
+
+            // Show safe message to user
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "UploadError",
+                "alert('Invalid or unsafe PDF file. Upload blocked.');",
+                true
+            );
+
+            return "1";
         }
-        return FileName;
     }
+
+    //public string InsertGSTFile()
+    //{
+
+    //    try
+    //    {
+    //        if(fileupGST.FileName != "")
+    //        {
+
+    //            if (!IsValidPdf(fileupGST.FileBytes))
+    //            {
+    //                error.Visible = true;
+    //                lbl_error.Text = "Invalid or corrupted PDF file.";
+    //                return "1";
+    //            }
+    //            var extension = objvalid.GetFileExtType(fileupGST.FileBytes).ToUpper();
+    //            //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
+
+    //            var allowedExtensionsStr = "PDF";
+
+    //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //            {
+
+
+
+    //                string filepath = Server.MapPath("~/writereaddata/VenderGST/");
+    //                HttpFileCollection UploadFiles = Request.Files;
+
+    //                for (int i = 0; i < UploadFiles.Count; i++)
+    //                {
+    //                    if (UploadFiles.GetKey(i).Contains("fileupGST"))
+    //                    {
+    //                        HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                        string extenssion1 = Extension.Trim('.');
+    //                        if (extenssion1.ToLower() != "pdf")
+    //                        {
+    //                            return "1";
+    //                        }
+    //                        if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 700000)
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("-", "");
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                        }
+    //                        else
+    //                        {
+    //                            flagGSTFile = "true";
+    //                            error.Visible = true;
+    //                            lbl_error.Text = "Photo Upload File Size Limit Exceeds 700 KB";
+    //                        }
+    //                    }
+    //                }
+
+    //            }
+
+
+    //            else
+    //            {
+    //                ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
+
+    //            }
+    //        }
+
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
 
     public void showError(string error)
     {
         DAL.writeLog(error, Server.MapPath("~") + "/" + Page.ToString(), Server.MapPath("~/writedata") + "/error_log.txt");
-    }
-
-
-    private bool IsValidPdf(byte[] fileBytes)
-    {
-        // PDF must start with "%PDF-"
-        if (fileBytes == null || fileBytes.Length < 5)
-            return false;
-
-        string header = System.Text.Encoding.ASCII
-            .GetString(fileBytes.Take(5).ToArray());
-
-        return header == "%PDF-";
     }
 
 }

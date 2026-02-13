@@ -98,59 +98,101 @@ public partial class OnlinePortal_Grievance : System.Web.UI.Page
     #endregion
 
     #region upload Grievance file
+    //private string getfile(FileUpload Filecontrol)
+    //{
+    //    try
+    //    {
+
+    //            string file = "";
+    //            string fpath = "";
+    //            file = Filecontrol.PostedFile.FileName;
+    //            file = Path.GetFileName(file);
+
+    //            if (!string.IsNullOrEmpty(Filecontrol.FileName))
+    //            {
+    //                var extension = objvalid.GetFileExtType(Filecontrol.FileBytes).ToUpper();
+
+    //                var allowedExtensionsStr = "PDF,JPG,JPEG,PNG";
+
+    //                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                {
+    //                    if (!file.Equals(""))
+    //                    {
+    //                        string filename = Path.GetFileNameWithoutExtension(file);
+    //                        string extenssion = Path.GetExtension(file);
+    //                        DateTime dt = DateTime.Now;
+    //                        string fname = dt.ToString().Replace("/", "");
+    //                        fname = fname.ToString().Replace(":", "");
+    //                        fname = fname.ToString().Replace(" ", "");
+    //                        file = fname + filename + extenssion;
+    //                        string s_path = Server.MapPath("writereaddata/Grievance/");
+    //                        fpath = s_path + file;
+    //                        Filecontrol.PostedFile.SaveAs(fpath);
+    //                        return file;
+    //                    }
+    //                    else
+    //                    {
+    //                        return "";
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    return "";
+    //                }
+    //            }
+    //            return "";
+    //       // }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return "";
+    //}
+
     private string getfile(FileUpload Filecontrol)
     {
         try
         {
-           
-                string file = "";
-                string fpath = "";
-                file = Filecontrol.PostedFile.FileName;
-                file = Path.GetFileName(file);
+            if (Filecontrol == null || !Filecontrol.HasFile)
+                return string.Empty;
 
-                if (!string.IsNullOrEmpty(Filecontrol.FileName))
-                {
-                    var extension = objvalid.GetFileExtType(Filecontrol.FileBytes).ToUpper();
+            string savePath = Server.MapPath("~/writereaddata/Grievance/");
 
-                    var allowedExtensionsStr = "PDF,JPG,JPEG,PNG";
+            // Ensure directory exists
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
 
-                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+            // 🔒 CENTRALIZED SECURE UPLOAD
+            string savedFileName = SecureUploadHelper.SaveFile(
+                Filecontrol.PostedFile,
+                savePath,
+                new string[] { ".pdf", ".jpg", ".jpeg", ".png" }, // allowed types
+                700 // size limit in KB
+            );
 
-                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                    {
-                        if (!file.Equals(""))
-                        {
-                            string filename = Path.GetFileNameWithoutExtension(file);
-                            string extenssion = Path.GetExtension(file);
-                            DateTime dt = DateTime.Now;
-                            string fname = dt.ToString().Replace("/", "");
-                            fname = fname.ToString().Replace(":", "");
-                            fname = fname.ToString().Replace(" ", "");
-                            file = fname + filename + extenssion;
-                            string s_path = Server.MapPath("writereaddata/Grievance/");
-                            fpath = s_path + file;
-                            Filecontrol.PostedFile.SaveAs(fpath);
-                            return file;
-                        }
-                        else
-                        {
-                            return "";
-                        }
-                    }
-                    else
-                    {
-                        return "";
-                    }
-                }
-                return "";
-           // }
+            return savedFileName;
         }
         catch (Exception ex)
         {
+            // Internal logging
             showError(ex.ToString());
+
+            // User-safe alert
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "UploadError",
+                "alert('Invalid or unsafe file. Upload blocked.');",
+                true
+            );
+
+            return string.Empty;
         }
-        return "";
     }
+
 
     #endregion
 

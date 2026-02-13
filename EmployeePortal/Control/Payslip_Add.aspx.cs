@@ -65,6 +65,105 @@ public partial class EmployeePortal_Control_Payslip_Add : EmployeePortalAdminSes
     }
     #endregion
 
+    //#region Button Click Events
+    //protected void btn_upload_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        string Year = ddlYearList.SelectedItem.Text;
+    //        string Month = ddlMonthList.SelectedItem.Text;
+    //        string filepath = Server.MapPath(ConfigurationManager.AppSettings["Employee_Payslip_Uploadfiles"].ToString());
+    //        if (string.IsNullOrEmpty(filepath))
+    //        {
+    //            throw new Exception("File Path Not Found.");
+    //        }
+    //        if (!Directory.Exists(filepath))
+    //        {
+    //            Directory.CreateDirectory(filepath);
+    //        }
+
+    //        if (!Directory.Exists(filepath + "\\" + Year + "\\" + Month))
+    //        {
+    //            Directory.CreateDirectory(filepath + "\\" + Year + "\\" + Month);
+    //        }
+
+    //        HttpFileCollection UploadFiles = Request.Files;
+
+    //        // Create DataTable
+    //        DataTable dtPayslipFile = new DataTable();
+    //        dtPayslipFile.Columns.Add("Emp_PNO", typeof(string));
+    //        dtPayslipFile.Columns.Add("Payslip_File_Name", typeof(string));
+    //        dtPayslipFile.Columns.Add("Month", typeof(string));
+    //        dtPayslipFile.Columns.Add("Year", typeof(int));
+    //        dtPayslipFile.Columns.Add("Added_on", typeof(DateTime));
+    //        dtPayslipFile.Columns.Add("Mod_on", typeof(DateTime));
+    //        dtPayslipFile.Columns.Add("Added_Ip", typeof(string));
+    //        dtPayslipFile.Columns.Add("Mod_Ip", typeof(string));
+    //        dtPayslipFile.Columns.Add("Del_sts", typeof(string));
+    //        dtPayslipFile.Columns.Add("Status", typeof(string));
+    //        dtPayslipFile.Columns.Add("Error", typeof(Int16));
+    //        dtPayslipFile.Columns.Add("Message", typeof(string));
+
+    //        fileUploadCount = 0;
+    //        for (int i = 0; i < UploadFiles.Count; i++)
+    //        {
+    //            string fileName = fu_UploadFile.FileName;  //Akash
+    //            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                {
+    //                    fileUploadCount += 1;
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string Extension = Path.GetExtension(UserPostedFile.FileName);
+    //                    var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+    //                    string FileName = Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                    string newFileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                    string UploadedFileName = newFileName + "_" + Month + "_" + Year + "_" + "Payslip.pdf";
+    //                    var allowedExtensionsStr = "PDF";
+    //                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                    {
+    //                        try
+    //                        {
+    //                            UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + Month + "\\" + UploadedFileName);
+    //                            dtPayslipFile.Rows.Add(newFileName, UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
+    //                        }
+    //                        catch (Exception ex)
+    //                        {
+    //                            dtPayslipFile.Rows.Add("", UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        lblMessage.Visible = true;
+    //                        lblMessage.Text = "Please upload a valid file";
+    //                        return;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        string strMsg = objEmp.EmployeePayslipInsertUpdate(dtPayslipFile);
+    //        if (strMsg == "1")
+    //        {
+    //            Bindgrid();
+    //            lblMessage.Visible = true;
+    //            lblMessage.Text = "Payslip uploaded successfully";
+    //        }
+    //        else
+    //        {
+    //            throw new Exception("Something went wrong");
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        lblMessage.Visible = true;
+    //        lblMessage.Text = ex.Message;
+    //    }
+    //}
+    //#endregion
+
     #region Button Click Events
     protected void btn_upload_Click(object sender, EventArgs e)
     {
@@ -72,24 +171,20 @@ public partial class EmployeePortal_Control_Payslip_Add : EmployeePortalAdminSes
         {
             string Year = ddlYearList.SelectedItem.Text;
             string Month = ddlMonthList.SelectedItem.Text;
-            string filepath = Server.MapPath(ConfigurationManager.AppSettings["Employee_Payslip_Uploadfiles"].ToString());
-            if (string.IsNullOrEmpty(filepath))
-            {
-                throw new Exception("File Path Not Found.");
-            }
-            if (!Directory.Exists(filepath))
-            {
-                Directory.CreateDirectory(filepath);
-            }
 
-            if (!Directory.Exists(filepath + "\\" + Year + "\\" + Month))
-            {
-                Directory.CreateDirectory(filepath + "\\" + Year + "\\" + Month);
-            }
+            string basePath = Server.MapPath(
+                ConfigurationManager.AppSettings["Employee_Payslip_Uploadfiles"].ToString()
+            );
 
-            HttpFileCollection UploadFiles = Request.Files;
-            
-            // Create DataTable
+            if (string.IsNullOrEmpty(basePath))
+                throw new Exception("File path not configured.");
+
+            string uploadPath = Path.Combine(basePath, Year, Month);
+
+            if (!Directory.Exists(uploadPath))
+                Directory.CreateDirectory(uploadPath);
+
+            // 🔹 Prepare DataTable
             DataTable dtPayslipFile = new DataTable();
             dtPayslipFile.Columns.Add("Emp_PNO", typeof(string));
             dtPayslipFile.Columns.Add("Payslip_File_Name", typeof(string));
@@ -101,51 +196,84 @@ public partial class EmployeePortal_Control_Payslip_Add : EmployeePortalAdminSes
             dtPayslipFile.Columns.Add("Mod_Ip", typeof(string));
             dtPayslipFile.Columns.Add("Del_sts", typeof(string));
             dtPayslipFile.Columns.Add("Status", typeof(string));
-            dtPayslipFile.Columns.Add("Error", typeof(Int16));
+            dtPayslipFile.Columns.Add("Error", typeof(short));
             dtPayslipFile.Columns.Add("Message", typeof(string));
 
+            HttpFileCollection files = Request.Files;
             fileUploadCount = 0;
-            for (int i = 0; i < UploadFiles.Count; i++)
-            {
-                string fileName = fu_UploadFile.FileName;  //Akash
-                string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
 
-                if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+            for (int i = 0; i < files.Count; i++)
+            {
+                if (!files.GetKey(i).Contains("fu_UploadFile"))
+                    continue;
+
+                HttpPostedFile postedFile = files[i];
+
+                if (postedFile == null || postedFile.ContentLength == 0)
+                    continue;
+
+                fileUploadCount++;
+
+                string originalName = Path.GetFileName(postedFile.FileName);
+                string empPNO = Path.GetFileNameWithoutExtension(originalName);
+
+                string finalFileName =
+                    empPNO + "_" + Month + "_" + Year + "_Payslip.pdf";
+
+                try
                 {
-                    if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                    {
-                        fileUploadCount += 1;
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string Extension = Path.GetExtension(UserPostedFile.FileName);
-                        var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
-                        string FileName = Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                        string newFileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                        string UploadedFileName = newFileName + "_" + Month + "_" + Year + "_" + "Payslip.pdf";
-                        var allowedExtensionsStr = "PDF";
-                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                        {
-                            try
-                            {
-                                UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + Month + "\\" + UploadedFileName);
-                                dtPayslipFile.Rows.Add(newFileName, UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
-                            }
-                            catch (Exception ex)
-                            {
-                                dtPayslipFile.Rows.Add("", UploadedFileName, Month, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
-                            }
-                        }
-                        else
-                        {
-                            lblMessage.Visible = true;
-                            lblMessage.Text = "Please upload a valid file";
-                            return;
-                        }
-                    }
+                    // 🔐 CENTRAL SECURE UPLOAD
+                    string storedFile = SecureUploadHelper.SaveFile(
+                        postedFile,
+                        uploadPath,
+                        new string[] { ".pdf" },
+                        2048 // 2 MB
+                    );
+
+                    // Rename to business filename
+                    string finalPath = Path.Combine(uploadPath, finalFileName);
+                    File.Move(
+                        Path.Combine(uploadPath, storedFile),
+                        finalPath
+                    );
+
+                    dtPayslipFile.Rows.Add(
+                        empPNO,
+                        finalFileName,
+                        Month,
+                        Convert.ToInt32(Year),
+                        DateTime.Now,
+                        DateTime.Now,
+                        IpAddress(),
+                        IpAddress(),
+                        "N",
+                        "APP",
+                        0,
+                        ""
+                    );
+                }
+                catch (Exception ex)
+                {
+                    dtPayslipFile.Rows.Add(
+                        empPNO,
+                        finalFileName,
+                        Month,
+                        Convert.ToInt32(Year),
+                        DateTime.Now,
+                        DateTime.Now,
+                        IpAddress(),
+                        IpAddress(),
+                        "Y",
+                        "APP",
+                        1,
+                        ex.Message
+                    );
                 }
             }
-            string strMsg = objEmp.EmployeePayslipInsertUpdate(dtPayslipFile);
-            if (strMsg == "1")
+
+            string result = objEmp.EmployeePayslipInsertUpdate(dtPayslipFile);
+
+            if (result == "1")
             {
                 Bindgrid();
                 lblMessage.Visible = true;
@@ -153,16 +281,18 @@ public partial class EmployeePortal_Control_Payslip_Add : EmployeePortalAdminSes
             }
             else
             {
-                throw new Exception("Something went wrong");
+                throw new Exception("Database insert failed.");
             }
         }
         catch (Exception ex)
         {
+            showError(ex.ToString());
             lblMessage.Visible = true;
-            lblMessage.Text = ex.Message;
+            lblMessage.Text = "Invalid or unsafe PDF file. Upload blocked.";
         }
     }
     #endregion
+
 
     #region Common Functions
     private void GetYearsList()

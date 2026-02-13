@@ -56,7 +56,7 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
     private void BindData()
     {
         try
-        {                   
+        {
             DataSet ds = new DataSet();
             ds = objEmp.GetEmployeePensionDetailsByWhereClause(Search());
             if (ds.Tables[0].Rows.Count > 0)
@@ -64,7 +64,7 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
                 lbltitle.Text = "Edit Pension Details";
                 txtEmployeeId.Enabled = false;
                 txtEmployeeId.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Emp_PNO"].ToString());
-                txt_Policy.Text= CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Policy_number"].ToString());
+                txt_Policy.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Policy_number"].ToString());
                 txt_customer.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["CustromerId"].ToString());
                 txt_opening_balance.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["OpeningBalance"].ToString());
                 txt_Contribution.Text = CheckTStringIsNullOrEmptyFunction(ds.Tables[0].Rows[0]["Contribution"].ToString());
@@ -106,7 +106,7 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
             if (!string.IsNullOrEmpty(SecureQueryString.PrimaryId.ToString()))
             {
                 where += "  dbo_mdl.tbl_Employee_PensionDetails.Id = " + SecureQueryString.PrimaryId.ToString() + " AND ";
-            }  
+            }
             where += " dbo_mdl.tbl_Employee_PensionDetails.Del_Sts='N' ";
         }
         catch (Exception ex)
@@ -139,10 +139,10 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
         ds = objEmp.Employee_Bind_PensionAgencyList();
         ddl_Agency.Items.Clear();
         ddl_Agency.Items.Add(new ListItem("Select", "Select"));
-        for (int i = 0; i < ds.Tables[0].Rows.Count;i++)
+        for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
         {
-            ddl_Agency.Items.Add(new ListItem(ds.Tables[0].Rows[i]["Agency_name"].ToString(), ds.Tables[0].Rows[i]["Id"].ToString()));           
-        }       
+            ddl_Agency.Items.Add(new ListItem(ds.Tables[0].Rows[i]["Agency_name"].ToString(), ds.Tables[0].Rows[i]["Id"].ToString()));
+        }
     }
     #endregion
 
@@ -150,131 +150,187 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
     protected void btn_bulk_upload_Click(object sender, EventArgs e)
     {
         fileName = InsertFile();
-        if (flagXls == "true")
-        {
+
+        if (flagXls == "true" || string.IsNullOrEmpty(fileName))
             return;
-        }
+
         ImportData();
     }
+
+
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_file.FileName))
+    //        {
+    //            string fileName = fu_file.FileName;  //Akash
+    //            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //            {
+    //                string filepath = Server.MapPath(ConfigurationManager.AppSettings["EmployeePortal_Upload_Pension"].ToString());
+    //                HttpFileCollection UploadFiles = Request.Files;
+    //                for (int i = 0; i < UploadFiles.Count; i++)
+    //                {
+    //                    if (UploadFiles.GetKey(i).Contains("fu_file"))
+    //                    {
+    //                        HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                        var extension = objvalid.GetFileExtType(fu_file.FileBytes).ToUpper();
+    //                        var allowedExtensionsStr = "XLSX,XLS";
+    //                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                        }
+    //                        else
+    //                        {
+    //                            flagXls = "true";
+    //                            lblMessage.Visible = true;
+    //                            lblMessage.Text = "Please select only xlsx file.";
+    //                        }
+
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = hfflagXls.Value;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
 
     public string InsertFile()
     {
         string FileName = "";
+
         try
         {
-            if (!string.IsNullOrEmpty(fu_file.FileName))
+            if (fu_file == null || !fu_file.HasFile)
+                return hfflagXls.Value;
+
+            // 🔒 Block double extensions
+            if (System.Text.RegularExpressions.Regex.IsMatch(fu_file.FileName, @".*\..*\..*"))
             {
-                string fileName = fu_file.FileName;  //Akash
-                string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
-
-                if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
-                {
-                    string filepath = Server.MapPath(ConfigurationManager.AppSettings["EmployeePortal_Upload_Pension"].ToString());
-                    HttpFileCollection UploadFiles = Request.Files;
-                    for (int i = 0; i < UploadFiles.Count; i++)
-                    {
-                        if (UploadFiles.GetKey(i).Contains("fu_file"))
-                        {
-                            HttpPostedFile UserPostedFile = UploadFiles[i];
-                            var extension = objvalid.GetFileExtType(fu_file.FileBytes).ToUpper();
-                            var allowedExtensionsStr = "XLSX,XLS";
-                            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                            }
-                            else
-                            {
-                                flagXls = "true";
-                                lblMessage.Visible = true;
-                                lblMessage.Text = "Please select only xlsx file.";
-                            }
-
-                        }
-                    }
-                }
+                flagXls = "true";
+                lblMessage.Visible = true;
+                lblMessage.Text = "Invalid file name.";
+                return "";
             }
-            else
+
+            string uploadPath = Server.MapPath(
+                ConfigurationManager.AppSettings["EmployeePortal_Upload_Pension"].ToString()
+            );
+
+            if (!Directory.Exists(uploadPath))
+                Directory.CreateDirectory(uploadPath);
+
+            try
             {
-                FileName = hfflagXls.Value;
+                // 🔒 CENTRAL SECURE VALIDATION
+                string savedFile = SecureUploadHelper.SaveFile(
+                    fu_file.PostedFile,
+                    uploadPath,
+                    new[] { ".xls", ".xlsx" },
+                    2048 // 2 MB
+                );
+
+                FileName = savedFile;
+            }
+            catch (Exception ex)
+            {
+                flagXls = "true";
+                lblMessage.Visible = true;
+                lblMessage.Text = "Invalid or unsafe Excel file.";
+                showError(ex.ToString());
+                return "";
             }
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
         }
+
         return FileName;
     }
 
+
     protected void ImportData()
-	{
-		DataSet ds = new DataSet();
-		try
-		{
-			string strNewPath = Server.MapPath(ConfigurationManager.AppSettings["EmployeePortal_Upload_Pension"].ToString()) + fileName;
-			XLWorkbook workBook = new XLWorkbook(strNewPath);
+    {
+        DataSet ds = new DataSet();
+        try
+        {
+            string strNewPath = Server.MapPath(ConfigurationManager.AppSettings["EmployeePortal_Upload_Pension"].ToString()) + fileName;
+            XLWorkbook workBook = new XLWorkbook(strNewPath);
 
-			int sheetIndex = 1; // Use this if you have multiple sheets and want to keep track
-			IXLWorksheet workSheet = workBook.Worksheet(1);
+            int sheetIndex = 1; // Use this if you have multiple sheets and want to keep track
+            IXLWorksheet workSheet = workBook.Worksheet(1);
 
-			DataTable dt = new DataTable("Sheet" + sheetIndex); // Create a new DataTable for each worksheet
-			bool firstRow = true;
+            DataTable dt = new DataTable("Sheet" + sheetIndex); // Create a new DataTable for each worksheet
+            bool firstRow = true;
 
-			foreach (IXLRow row in workSheet.Rows())
-			{
-				if (firstRow)
-				{
-					foreach (IXLCell cell in row.Cells())
-					{
-						dt.Columns.Add(cell.Value.ToString());
-					}
-					firstRow = false;
-				}
-				else
-				{
-					DataRow dataRow = dt.NewRow(); // Create a new DataRow
-					int i = 0;
-					foreach (IXLCell cell in row.Cells())
-					{
-						if (cell.Value.ToString() != "")
-						{
-							dataRow[i] = cell.Value.ToString(); // Assign cell values to the DataRow
-						}
-						i++;
-					}
-					dt.Rows.Add(dataRow); // Add the DataRow to the DataTable
-				}
-			}
+            foreach (IXLRow row in workSheet.Rows())
+            {
+                if (firstRow)
+                {
+                    foreach (IXLCell cell in row.Cells())
+                    {
+                        dt.Columns.Add(cell.Value.ToString());
+                    }
+                    firstRow = false;
+                }
+                else
+                {
+                    DataRow dataRow = dt.NewRow(); // Create a new DataRow
+                    int i = 0;
+                    foreach (IXLCell cell in row.Cells())
+                    {
+                        if (cell.Value.ToString() != "")
+                        {
+                            dataRow[i] = cell.Value.ToString(); // Assign cell values to the DataRow
+                        }
+                        i++;
+                    }
+                    dt.Rows.Add(dataRow); // Add the DataRow to the DataTable
+                }
+            }
 
-			ds.Tables.Add(dt); // Add the DataTable to the DataSet
+            ds.Tables.Add(dt); // Add the DataTable to the DataSet
 
-			if (ds.Tables.Count > 0)
-			{
-				if (ds.Tables[0].Rows.Count > 0)
-				{
-					BulkInsert(ds.Tables[0]);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			showError(ex.ToString());
-			lblMessage.Text = ex.Message.ToString();
-			lblMessage.ForeColor = Color.Red;
-			lblMessage.Visible = true;
-		}
-		finally
-		{
-			ds.Dispose();
-			ds = null;
-		}
-	}
+            if (ds.Tables.Count > 0)
+            {
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    BulkInsert(ds.Tables[0]);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
+            lblMessage.Text = ex.Message.ToString();
+            lblMessage.ForeColor = Color.Red;
+            lblMessage.Visible = true;
+        }
+        finally
+        {
+            ds.Dispose();
+            ds = null;
+        }
+    }
 
     private void BulkInsert(DataTable dt)
     {
@@ -283,8 +339,8 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
             string IsvalidFormat = "0";
             for (int j = 0; j < dt.Rows.Count; j++)
             {
-                if (dt.Rows[j][0].ToString() == "" || dt.Rows[j][1].ToString() == "" || dt.Rows[j][2].ToString() == "" || dt.Rows[j][3].ToString() == "" || dt.Rows[j][4].ToString() == ""|| dt.Rows[j][5].ToString() == ""||dt.Rows[j][6].ToString() == ""|| dt.Rows[j][7].ToString() == ""||dt.Rows[j][8].ToString() == ""|| dt.Rows[j][9].ToString() == "" || dt.Rows[j][10].ToString() == ""
-                    || dt.Rows[j][11].ToString() == "" )
+                if (dt.Rows[j][0].ToString() == "" || dt.Rows[j][1].ToString() == "" || dt.Rows[j][2].ToString() == "" || dt.Rows[j][3].ToString() == "" || dt.Rows[j][4].ToString() == "" || dt.Rows[j][5].ToString() == "" || dt.Rows[j][6].ToString() == "" || dt.Rows[j][7].ToString() == "" || dt.Rows[j][8].ToString() == "" || dt.Rows[j][9].ToString() == "" || dt.Rows[j][10].ToString() == ""
+                    || dt.Rows[j][11].ToString() == "")
                 {
                     IsvalidFormat = "1";
                     break;
@@ -314,8 +370,8 @@ public partial class EmployeePortal_Control_PensionDetails : EmployeePortalAdmin
                 inserdata[5] = dt.Rows[j][5].ToString();
                 inserdata[6] = dt.Rows[j][6].ToString();
                 inserdata[7] = dt.Rows[j][7].ToString();
-                inserdata[8] = dt.Rows[j][8].ToString();                
-                inserdata[9] = dt.Rows[j][9].ToString();                
+                inserdata[8] = dt.Rows[j][8].ToString();
+                inserdata[9] = dt.Rows[j][9].ToString();
                 inserdata[10] = dt.Rows[j][10].ToString();
                 inserdata[11] = dt.Rows[j][11].ToString();
                 inserdata[12] = IpAddress();

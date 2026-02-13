@@ -7,7 +7,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, shrink-to-fit=no"/>
 	<link rel="shortcut icon" href="assets/images/favicon.png"/>
 	<title>MDL : Procurement - Work Service Contracts</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous"/>
+<%--	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous"/>--%>
+	 <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
+
 	<link rel="stylesheet" href="../assets/css/owl.carousel.min.css"/>
 	<link rel="stylesheet" href="../assets/css/font-awesome.min.css"/>
 	<link rel="stylesheet" href="../assets/css/lightgallery.min.css"/>

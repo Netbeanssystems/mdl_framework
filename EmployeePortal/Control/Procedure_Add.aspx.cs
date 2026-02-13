@@ -55,131 +55,221 @@ public partial class EmployeePortal_Control_Procedure_Add : EmployeePortalAdminS
     #endregion
 
     #region Submit button click
+    //protected void btn_submit_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        #region Sql Injection for Input Field
+    //        if (SecureQueryString.IsQueryStringSecure(txtProcedureContent.Text.ToString()) == false)
+    //        {
+    //            Response.Redirect("../Error.aspx", false);
+    //            Context.ApplicationInstance.CompleteRequest();
+    //            return;
+    //        }
+
+    //        #endregion
+
+    //        #region Security
+
+    //        string fileName = fu_UploadFile.FileName;  //Akash
+    //        string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //        if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //        {
+    //            if (fu_UploadFile.HasFile)
+    //            {
+    //                if (fu_UploadFile.PostedFile.ContentLength > 209715200)
+    //                {
+    //                    lblMessage.Visible = true;
+    //                    lblMessage.Text = "Maximum file size limit is 200 MB.";
+    //                    return;
+    //                }
+    //                var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+    //                var allowedExtensionsStr = "PDF";
+    //                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                {
+    //                }
+    //                else
+    //                {
+    //                    lblMessage.Visible = true;
+    //                    lblMessage.Text = "Invalid Extension.. Select .pdf Extension File ";
+    //                    return;
+    //                }
+    //            }
+    //            else
+    //            {
+    //                if (Request.QueryString["id"] == null)
+    //                {
+    //                    lblMessage.Visible = true;
+    //                    lblMessage.Text = "Select file";
+    //                    return;
+    //                }
+    //            }
+    //        }
+    //        #endregion
+    //        object[] insertdata = new object[6];
+
+    //        if (!string.IsNullOrEmpty(txtProcedureContent.Text.ToString()))
+    //        {
+    //            insertdata[0] = xssFilter(txtProcedureContent.Text.ToString());
+    //        }
+    //        else
+    //        {
+    //            insertdata[0] = DBNull.Value;
+    //        }
+    //        if (Request.QueryString["id"] != null)
+    //        {
+    //            string FileName = InsertFile();
+    //            if (FileName != "")
+    //            {
+    //                insertdata[1] = FileName;
+    //            }
+    //            else
+    //            {
+    //                insertdata[1] = lblFileName.Text.ToString();
+    //            }
+
+    //        }
+    //        else
+    //        {
+    //            insertdata[1] = InsertFile();
+    //        }
+
+    //        insertdata[2] = IpAddress();
+    //        if (Request.QueryString["id"] != null)
+    //        {
+    //            insertdata[3] = objdal.Decode(Request.QueryString["id"].ToString());
+    //        }
+    //        else
+    //        {
+    //            insertdata[3] = DBNull.Value;
+    //        }
+
+    //        if(insertdata[1].ToString() == "")
+    //        {
+
+    //            lblMessage.Visible = true;
+    //            lblMessage.Text = "Please upload a valid file";
+    //            return;
+    //        }
+
+    //        string succcess = objEmp.InsertProcedure(insertdata);
+
+    //        if (succcess != "0")
+    //        {
+    //            if (Request.QueryString["id"] != null)
+    //            {
+    //                clear();
+    //                lblMessage.Visible = true;
+
+    //                lblMessage.Text = "Procedure Updated Successfully";
+    //            }
+    //            else
+    //            {
+    //                clear();
+    //                lblMessage.Visible = true;
+
+    //                lblMessage.Text = "Procedure Added Successfully";
+    //            }
+    //        }
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //} 
+
+
     protected void btn_submit_Click(object sender, EventArgs e)
     {
         try
         {
-            #region Sql Injection for Input Field
-            if (SecureQueryString.IsQueryStringSecure(txtProcedureContent.Text.ToString()) == false)
+            #region SQL Injection Check
+            if (!SecureQueryString.IsQueryStringSecure(txtProcedureContent.Text))
             {
                 Response.Redirect("../Error.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();
                 return;
             }
-
             #endregion
 
-            #region Security
-
-            string fileName = fu_UploadFile.FileName;  //Akash
-            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
-
-            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
-            {
-                if (fu_UploadFile.HasFile)
-                {
-                    if (fu_UploadFile.PostedFile.ContentLength > 209715200)
-                    {
-                        lblMessage.Visible = true;
-                        lblMessage.Text = "Maximum file size limit is 200 MB.";
-                        return;
-                    }
-                    var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
-                    var allowedExtensionsStr = "PDF";
-                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                    {
-                    }
-                    else
-                    {
-                        lblMessage.Visible = true;
-                        lblMessage.Text = "Invalid Extension.. Select .pdf Extension File ";
-                        return;
-                    }
-                }
-                else
-                {
-                    if (Request.QueryString["id"] == null)
-                    {
-                        lblMessage.Visible = true;
-                        lblMessage.Text = "Select file";
-                        return;
-                    }
-                }
-            }
-            #endregion
             object[] insertdata = new object[6];
 
-            if (!string.IsNullOrEmpty(txtProcedureContent.Text.ToString()))
+            // 🔹 Procedure Content
+            insertdata[0] = !string.IsNullOrEmpty(txtProcedureContent.Text)
+                ? xssFilter(txtProcedureContent.Text)
+                : DBNull.Value;
+
+            // 🔹 FILE UPLOAD (ONLY IF FILE SELECTED)
+            string uploadedFileName = "";
+
+            if (fu_UploadFile.HasFile)
             {
-                insertdata[0] = xssFilter(txtProcedureContent.Text.ToString());
-            }
-            else
-            {
-                insertdata[0] = DBNull.Value;
-            }
-            if (Request.QueryString["id"] != null)
-            {
-                string FileName = InsertFile();
-                if (FileName != "")
+                try
                 {
-                    insertdata[1] = FileName;
+                    string uploadPath = Server.MapPath("~/MDLJobPortal/writereaddata/Procedure/");
+
+                    uploadedFileName = SecureUploadHelper.SaveFile(
+                        fu_UploadFile.PostedFile,
+                        uploadPath,
+                        new string[] { ".pdf" },   // ONLY PDF
+                        200 * 1024                // 200 MB
+                    );
                 }
-                else
+                catch (Exception ex)
                 {
-                    insertdata[1] = lblFileName.Text.ToString();
+                    lblMessage.Visible = true;
+                    lblMessage.Text = ex.Message;
+                    return;
                 }
-
             }
             else
             {
-                insertdata[1] = InsertFile();
+                // If editing, keep old file
+                if (Request.QueryString["id"] != null)
+                {
+                    uploadedFileName = lblFileName.Text;
+                }
             }
 
-            insertdata[2] = IpAddress();
-            if (Request.QueryString["id"] != null)
+            if (string.IsNullOrEmpty(uploadedFileName))
             {
-                insertdata[3] = objdal.Decode(Request.QueryString["id"].ToString());
-            }
-            else
-            {
-                insertdata[3] = DBNull.Value;
-            }
-
-            if(insertdata[1].ToString() == "")
-            {
-
                 lblMessage.Visible = true;
-                lblMessage.Text = "Please upload a valid file";
+                lblMessage.Text = "Please upload a valid PDF file.";
                 return;
             }
 
-            string succcess = objEmp.InsertProcedure(insertdata);
+            insertdata[1] = uploadedFileName;
 
-            if (succcess != "0")
+            // 🔹 IP
+            insertdata[2] = IpAddress();
+
+            // 🔹 ID (Update / Insert)
+            insertdata[3] = Request.QueryString["id"] != null
+                ? objdal.Decode(Request.QueryString["id"])
+                : DBNull.Value;
+
+            string success = objEmp.InsertProcedure(insertdata);
+
+            if (success != "0")
             {
-                if (Request.QueryString["id"] != null)
-                {
-                    clear();
-                    lblMessage.Visible = true;
-
-                    lblMessage.Text = "Procedure Updated Successfully";
-                }
-                else
-                {
-                    clear();
-                    lblMessage.Visible = true;
-
-                    lblMessage.Text = "Procedure Added Successfully";
-                }
+                clear();
+                lblMessage.Visible = true;
+                lblMessage.Text = Request.QueryString["id"] != null
+                    ? "Procedure Updated Successfully"
+                    : "Procedure Added Successfully";
             }
-
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+            lblMessage.Visible = true;
+            lblMessage.Text = "Something went wrong while uploading.";
         }
     }
+
     #endregion
 
     #region clear
@@ -190,7 +280,7 @@ public partial class EmployeePortal_Control_Procedure_Add : EmployeePortalAdminS
             txtProcedureContent.Text = "";
             lblFileName.Text = "";
             hrefFile.Visible = false;
-            
+
         }
         catch (Exception ex)
         {
@@ -249,12 +339,12 @@ public partial class EmployeePortal_Control_Procedure_Add : EmployeePortalAdminS
                 string filename = lblFileName.Text;
                 hrefFile.Attributes.Add("data-file", filename);
                 hrefFile.Attributes.Add("data-document", "Procedure");
-                hrefFile.Attributes.Add("class", "document");               
+                hrefFile.Attributes.Add("class", "document");
                 hrefFile.InnerText = lblFileName.Text.ToString();
                 hrefFile.Visible = true;
             }
-           
-            
+
+
         }
         catch (Exception ex)
         {

@@ -59,11 +59,12 @@ public partial class MDLJobPortal2016_DocumentUpload : JobPortalUserSession
         }
     }
 
-    protected override void OnLoad(EventArgs e){
-		Page.Title="Document Upload :: Job Application :: MDL Job Portal :: Mazagon Dock Limited";
-		base.OnLoad(e);
-	}
-	
+    protected override void OnLoad(EventArgs e)
+    {
+        Page.Title = "Document Upload :: Job Application :: MDL Job Portal :: Mazagon Dock Limited";
+        base.OnLoad(e);
+    }
+
     protected void bindTabs()
     {
         try
@@ -101,425 +102,527 @@ public partial class MDLJobPortal2016_DocumentUpload : JobPortalUserSession
         }
     }
 
+    //protected void btn_UploadDocument_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        if (Request.QueryString["reg_id"] != null)
+    //        {
+    //            object[] insertdata = new object[10];
+    //            insertdata[0] = objdal.Decode(Request.QueryString["reg_id"].ToString());
+    //            insertdata[1] = objdal.Decode(Request.QueryString["id"]);
+
+    //            #region document data
+    //            HttpFileCollection hfc = Request.Files;
+    //            Random objrandom = new Random();
+    //            string PDF_XML = "<ROOT>";
+
+    //            for (int Index = 0; Index < gvDocuments.Rows.Count; Index++)
+    //            {
+    //                Label lbl_document_name = (Label)gvDocuments.Rows[Index].FindControl("lbl_document_name");
+    //                if (!string.IsNullOrEmpty(lbl_document_name.ToString()))
+    //                {
+    //                    FileUpload fuTitleFile = (FileUpload)gvDocuments.Rows[Index].FindControl("fuTitleFile");
+    //                    if (fuTitleFile.HasFile)
+    //                    {
+    //                        var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
+
+    //                        var allowedExtensionsStr = "PDF";
+
+    //                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                        {
+    //                            if (fuTitleFile.PostedFile.ContentLength >= 0 && fuTitleFile.PostedFile.ContentLength < 700000)
+    //                            {
+    //                                Label lblDocuments_ID = (Label)gvDocuments.Rows[Index].FindControl("lblDocuments_ID");
+    //                                Label lbl_document_Id = (Label)gvDocuments.Rows[Index].FindControl("lbl_document_Id");
+    //                                string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
+    //                                DateTime dt = DateTime.Now;
+    //                                int mil = dt.Millisecond;
+    //                                string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+    //                                fname += dt.ToString().Replace("/", "");
+    //                                fname = fname.ToString().Replace(":", "");
+    //                                fname = fname.ToString().Replace(" ", "");
+    //                                fname = fname + act_file.Replace(" ", "");
+
+    //                                if (!string.IsNullOrEmpty(lblDocuments_ID.Text.ToString()))
+    //                                {
+    //                                    PDF_XML += "<pdf Documents_ID='" + lblDocuments_ID.Text + "' Id='" + RemoveSpecialChars(lbl_document_Id.Text.Replace("'", "")).Trim() + "' Document_name='" + RemoveSpecialChars(lbl_document_name.Text.Replace("'", "")).Trim() + "' Document_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+    //                                    fuTitleFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+    //                                }
+    //                                else
+    //                                {
+    //                                    PDF_XML += "<pdf Id='" + RemoveSpecialChars(lbl_document_Id.Text.Replace("'", "")).Trim() + "' Document_name='" + RemoveSpecialChars(lbl_document_name.Text.Replace("'", "")).Trim() + "' Document_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+    //                                    fuTitleFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+    //                                }
+    //                            }
+    //                            else
+    //                            {
+    //                                lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
+    //                                return;
+    //                            }
+    //                        }
+    //                        else
+    //                        {
+    //                            lbl_msg.Text = "Please select a valid file";
+    //                            return;
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        lbl_msg.Text = "Please select file";
+    //                        return;
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    lbl_msg.Text = "Please select document title.";
+    //                    return;
+    //                }
+    //            }
+    //            PDF_XML += "</ROOT>";
+    //            #endregion
+
+    //            if (!string.IsNullOrEmpty(PDF_XML))
+    //            {
+    //                insertdata[2] = PDF_XML.Replace("&", "and");
+    //            }
+    //            else
+    //            {
+    //                insertdata[2] = DBNull.Value;
+    //            }
+    //            insertdata[3] = IpAddress();
+
+    //            #region update Document Data
+
+    //            HttpFileCollection Upadatehfc = Request.Files;
+    //            Random Upadateobjrandom = new Random();
+    //            string PDF_XML_UPDATE = "<ROOT>";
+
+    //            for (int Index = 0; Index < gvBindUserDocuments.Rows.Count; Index++)
+    //            {
+    //                FileUpload fuTitleFile1 = (FileUpload)gvBindUserDocuments.Rows[Index].FindControl("fuTitleFile1");
+    //                if (fuTitleFile1.HasFile)
+    //                {
+    //                    var extension = objvalid.GetFileExtType(fuTitleFile1.FileBytes).ToUpper();
+
+    //                    var allowedExtensionsStr = "PDF";
+
+    //                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                    {
+    //                        if (fuTitleFile1.PostedFile.ContentLength >= 0 && fuTitleFile1.PostedFile.ContentLength < 700000)
+    //                        {
+    //                            Label lbl_Documents_ID1 = (Label)gvBindUserDocuments.Rows[Index].FindControl("lbl_Documents_ID1");
+    //                            Label lbl_document_Idmaster = (Label)gvBindUserDocuments.Rows[Index].FindControl("lbl_document_Idmaster");
+    //                            Label lblUserdocumentName = (Label)gvBindUserDocuments.Rows[Index].FindControl("lblUserdocumentName");
+
+
+    //                            string act_file = System.IO.Path.GetFileName(fuTitleFile1.FileName);
+    //                            DateTime dt = DateTime.Now;
+    //                            int mil = dt.Millisecond;
+    //                            string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+    //                            fname += dt.ToString().Replace("/", "");
+    //                            fname = fname.ToString().Replace(":", "");
+    //                            fname = fname.ToString().Replace(" ", "");
+    //                            fname = fname + act_file.Replace(" ", "");
+
+
+    //                            PDF_XML_UPDATE += "<pdf Documents_ID='" + lbl_Documents_ID1.Text + "' Id='" + RemoveSpecialChars(lbl_document_Idmaster.Text.Replace("'", "")).Trim() + "' Document_name='" + RemoveSpecialChars(lblUserdocumentName.Text.Replace("'", "")).Trim() + "' Document_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+    //                            fuTitleFile1.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+
+    //                        }
+    //                        else
+    //                        {
+    //                            lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
+    //                            return;
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        lbl_msg.Text = "Please select a valid file";
+    //                        return;
+    //                    }
+    //                }
+    //            }
+    //            PDF_XML_UPDATE += "</ROOT>";
+    //            #endregion
+
+    //            if (!string.IsNullOrEmpty(PDF_XML))
+    //            {
+    //                insertdata[4] = PDF_XML_UPDATE.Replace("&", "and");
+    //            }
+    //            else
+    //            {
+    //                insertdata[4] = DBNull.Value;
+    //            }
+
+    //            #region Additional Doc document data
+    //            HttpFileCollection hfcAdditionalDoc = Request.Files;
+    //            Random objrandomAddDoc = new Random();
+    //            string PDF_XMLAdditionalDoc = "<ROOT>";
+
+    //            for (int Index = 0; Index < gvAdditionalDocument.Rows.Count; Index++)
+    //            {
+    //                Label lblUserAdditionadoc_Name = (Label)gvAdditionalDocument.Rows[Index].FindControl("lblUserAdditionadoc_Name");
+    //                if (!string.IsNullOrEmpty(lblUserAdditionadoc_Name.ToString()))
+    //                {
+    //                    string AddDocName = lblUserAdditionadoc_Name.Text + " Document";
+
+    //                    FileUpload fuAdditionalTitleFile = (FileUpload)gvAdditionalDocument.Rows[Index].FindControl("fuAdditionalTitleFile");
+    //                    if (fuAdditionalTitleFile.HasFile)
+    //                    {
+    //                        var extension = objvalid.GetFileExtType(fuAdditionalTitleFile.FileBytes).ToUpper();
+
+    //                        var allowedExtensionsStr = "PDF";
+
+    //                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                        {
+
+    //                            if (fuAdditionalTitleFile.PostedFile.ContentLength >= 0 && fuAdditionalTitleFile.PostedFile.ContentLength < 700000)
+    //                            {
+    //                                Label lbl_Degree_Idmaster = (Label)gvAdditionalDocument.Rows[Index].FindControl("lbl_Degree_Idmaster");
+    //                                //Label lbl_document_Id = (Label)gvDocuments.Rows[Index].FindControl("lbl_document_Id");
+    //                                string act_file = System.IO.Path.GetFileName(fuAdditionalTitleFile.FileName);
+    //                                DateTime dt = DateTime.Now;
+    //                                int mil = dt.Millisecond;
+    //                                string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+    //                                fname += dt.ToString().Replace("/", "");
+    //                                fname = fname.ToString().Replace(":", "");
+    //                                fname = fname.ToString().Replace(" ", "");
+    //                                fname = fname + act_file.Replace(" ", "");
+
+    //                                PDF_XMLAdditionalDoc += "<pdf Degree_Id='" + RemoveSpecialChars(lbl_Degree_Idmaster.Text.Replace("'", "")).Trim() + "' AdditionalDoc_name='" + RemoveSpecialChars(AddDocName.Replace("'", "")).Trim() + "' AdditionalDoc_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+    //                                fuAdditionalTitleFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/AdditionalDocuments\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+    //                            }
+    //                            else
+    //                            {
+    //                                lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
+    //                                return;
+    //                            }
+    //                        }
+    //                        else
+    //                        {
+    //                            lbl_msg.Text = "Please select a valid file";
+    //                            return;
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        lbl_msg.Text = "Please select file";
+    //                        return;
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    lbl_msg.Text = "Please select document title.";
+    //                    return;
+    //                }
+    //            }
+    //            PDF_XMLAdditionalDoc += "</ROOT>";
+    //            #endregion
+
+    //            if (!string.IsNullOrEmpty(PDF_XMLAdditionalDoc))
+    //            {
+    //                insertdata[5] = PDF_XMLAdditionalDoc.Replace("&", "and");
+    //            }
+    //            else
+    //            {
+    //                insertdata[5] = DBNull.Value;
+    //            }
+
+    //            #region update Additional Document Data
+
+    //            HttpFileCollection UpadateAddDochfc = Request.Files;
+    //            Random UpadateAddDocrandom = new Random();
+    //            string PDF_XML_AddDocUPDATE = "<ROOT>";
+
+    //            for (int Index = 0; Index < gvBindUserAdditionalDocuments.Rows.Count; Index++)
+    //            {
+    //                FileUpload fuTitleAdditionalFile = (FileUpload)gvBindUserAdditionalDocuments.Rows[Index].FindControl("fuTitleAdditionalFile");
+    //                if (fuTitleAdditionalFile.HasFile)
+    //                {
+    //                    if (fuTitleAdditionalFile.PostedFile.ContentLength >= 0 && fuTitleAdditionalFile.PostedFile.ContentLength < 700000)
+    //                    {
+    //                        Label lblAdditionalDoc_ID = (Label)gvBindUserAdditionalDocuments.Rows[Index].FindControl("lblAdditionalDoc_ID");
+    //                        Label lblDegree_Id = (Label)gvBindUserAdditionalDocuments.Rows[Index].FindControl("lblDegree_Id");
+    //                        Label lblAdditionalDoc_name = (Label)gvBindUserAdditionalDocuments.Rows[Index].FindControl("lblAdditionalDoc_name");
+
+
+    //                        string act_file = System.IO.Path.GetFileName(fuTitleAdditionalFile.FileName);
+    //                        DateTime dt = DateTime.Now;
+    //                        int mil = dt.Millisecond;
+    //                        string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+    //                        fname += dt.ToString().Replace("/", "");
+    //                        fname = fname.ToString().Replace(":", "");
+    //                        fname = fname.ToString().Replace(" ", "");
+    //                        fname = fname + act_file.Replace(" ", "");
+
+
+    //                        PDF_XML_AddDocUPDATE += "<pdf AdditionalDoc_ID='" + lblAdditionalDoc_ID.Text + "' Degree_Id='" + RemoveSpecialChars(lblDegree_Id.Text.Replace("'", "")).Trim() + "' AdditionalDoc_name='" + RemoveSpecialChars(lblAdditionalDoc_name.Text.Replace("'", "")).Trim() + "' AdditionalDoc_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+    //                        fuTitleAdditionalFile.SaveAs(Server.MapPath("~/MDLJobPortal/AdditionalDocuments\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+    //                    }
+    //                    else
+    //                    {
+    //                        lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
+    //                        return;
+    //                    }
+    //                }
+    //            }
+    //            PDF_XML_AddDocUPDATE += "</ROOT>";
+    //            #endregion
+
+    //            if (!string.IsNullOrEmpty(PDF_XML_AddDocUPDATE))
+    //            {
+    //                insertdata[6] = PDF_XML_AddDocUPDATE.Replace("&", "and");
+    //            }
+    //            else
+    //            {
+    //                insertdata[6] = DBNull.Value;
+    //            }
+
+
+    //            //add Extra Doc
+
+    //            #region Extra document
+    //            HttpFileCollection hfcExtra = Request.Files;
+    //            Random objrandomExtra = new Random();
+    //            string PDF_XMLExtraDoc = "<ROOT>";
+
+    //            for (int Index = 0; Index < gvExtraDocument.Rows.Count; Index++)
+    //            {
+    //                TextBox txtExtraDocTitle = (TextBox)gvExtraDocument.Rows[Index].FindControl("txtExtraDocTitle");
+    //                if (!string.IsNullOrEmpty(txtExtraDocTitle.ToString()))
+    //                {
+    //                    FileUpload fuAddExtraFile = (FileUpload)gvExtraDocument.Rows[Index].FindControl("fuAddExtraFile");
+    //                    if (fuAddExtraFile.HasFile)
+    //                    {
+    //                        var extension = objvalid.GetFileExtType(fuAddExtraFile.FileBytes).ToUpper();
+
+    //                        var allowedExtensionsStr = "PDF";
+
+    //                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                        {
+    //                            if (fuAddExtraFile.PostedFile.ContentLength >= 0 && fuAddExtraFile.PostedFile.ContentLength < 700000)
+    //                            {
+    //                                string act_file = System.IO.Path.GetFileName(fuAddExtraFile.FileName);
+    //                                DateTime dt = DateTime.Now;
+    //                                int mil = dt.Millisecond;
+    //                                string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+    //                                fname += dt.ToString().Replace("/", "");
+    //                                fname = fname.ToString().Replace(":", "");
+    //                                fname = fname.ToString().Replace(" ", "");
+    //                                fname = fname + act_file.Replace(" ", "");
+
+
+    //                                PDF_XMLExtraDoc += "<pdf  ExtraDocName='" + RemoveSpecialChars(txtExtraDocTitle.Text.Replace("'", "")).Trim() + "' ExtraDocFileName='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+    //                                fuAddExtraFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+
+    //                            }
+    //                            else
+    //                            {
+    //                                lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
+    //                                return;
+    //                            }
+    //                        }
+    //                        else
+    //                        {
+    //                            lbl_msg.Text = "Please select a valid file";
+    //                            return;
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        lbl_msg.Text = "Please select file";
+    //                        return;
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    lbl_msg.Text = "Please select document title.";
+    //                    return;
+    //                }
+    //            }
+    //            PDF_XMLExtraDoc += "</ROOT>";
+    //            #endregion
+
+
+    //            if (!string.IsNullOrEmpty(PDF_XMLExtraDoc))
+    //            {
+    //                insertdata[7] = PDF_XMLExtraDoc.Replace("&", "and");
+    //            }
+    //            else
+    //            {
+    //                insertdata[7] = DBNull.Value;
+    //            }
+
+    //            //
+    //            #region update Extra Document Data
+
+    //            HttpFileCollection UpadateExtraDochfc = Request.Files;
+    //            Random UpadateExtraDocrandom = new Random();
+    //            string pdf_xml_Extradocupdate = "<ROOT>";
+
+    //            for (int Index = 0; Index < gvBindExtraDoc.Rows.Count; Index++)
+    //            {
+    //                FileUpload fuExtraDocFileName = (FileUpload)gvBindExtraDoc.Rows[Index].FindControl("fuExtraDocFileName");
+    //                if (fuExtraDocFileName.HasFile)
+    //                {
+    //                    if (fuExtraDocFileName.PostedFile.ContentLength >= 0 && fuExtraDocFileName.PostedFile.ContentLength < 700000)
+    //                    {
+    //                        Label lblExtraDocId = (Label)gvBindExtraDoc.Rows[Index].FindControl("lblExtraDocId");
+    //                        Label lblExtraDocName = (Label)gvBindExtraDoc.Rows[Index].FindControl("lblExtraDocName");
+
+    //                        TextBox txtExtraDocName = (TextBox)gvBindExtraDoc.Rows[Index].FindControl("txtExtraDocName");
+
+
+    //                        string act_file = System.IO.Path.GetFileName(fuExtraDocFileName.FileName);
+    //                        DateTime dt = DateTime.Now;
+    //                        int mil = dt.Millisecond;
+    //                        string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+    //                        fname += dt.ToString().Replace("/", "");
+    //                        fname = fname.ToString().Replace(":", "");
+    //                        fname = fname.ToString().Replace(" ", "");
+    //                        fname = fname + act_file.Replace(" ", "");
+
+
+    //                        pdf_xml_Extradocupdate += "<pdf ExtraDocId='" + lblExtraDocId.Text + "' ExtraDocName='" + RemoveSpecialChars(txtExtraDocName.Text.Replace("'", "")).Trim() + "' ExtraDocFileName='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "' ></pdf>";
+    //                        fuExtraDocFileName.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+    //                    }
+    //                    else
+    //                    {
+    //                        lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
+    //                        return;
+    //                    }
+    //                }
+    //            }
+    //            pdf_xml_Extradocupdate += "</ROOT>";
+    //            #endregion
+    //            //
+
+    //            if (!string.IsNullOrEmpty(pdf_xml_Extradocupdate))
+    //            {
+    //                insertdata[8] = pdf_xml_Extradocupdate.Replace("&", "and");
+    //            }
+    //            else
+    //            {
+    //                insertdata[8] = DBNull.Value;
+    //            }
+
+    //            string succcess = obj_JobUser.Insert_UserDocuments(insertdata);
+
+    //            if (succcess == "1")
+    //            {
+    //                Response.Redirect("preview.aspx?reg_id=" + Request.QueryString["reg_id"].ToString() + "&id=" + Request.QueryString["id"], false);
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //}
+
     protected void btn_UploadDocument_Click(object sender, EventArgs e)
     {
         try
         {
-            if (Request.QueryString["reg_id"] != null)
+            if (Request.QueryString["reg_id"] == null)
+                return;
+
+            object[] insertdata = new object[10];
+            insertdata[0] = objdal.Decode(Request.QueryString["reg_id"].ToString());
+            insertdata[1] = objdal.Decode(Request.QueryString["id"]);
+
+            string basePath = "~/MDLJobPortal/writereaddata/Documents/";
+            string PDF_XML = "<ROOT>";
+
+            // ================= MAIN DOCUMENTS =================
+            for (int i = 0; i < gvDocuments.Rows.Count; i++)
             {
-                object[] insertdata = new object[10];
-                insertdata[0] = objdal.Decode(Request.QueryString["reg_id"].ToString());
-                insertdata[1] = objdal.Decode(Request.QueryString["id"]);
+                Label lblName = (Label)gvDocuments.Rows[i].FindControl("lbl_document_name");
+                FileUpload fu = (FileUpload)gvDocuments.Rows[i].FindControl("fuTitleFile");
+                Label lblDocId = (Label)gvDocuments.Rows[i].FindControl("lbl_document_Id");
+                Label lblDocuments_ID = (Label)gvDocuments.Rows[i].FindControl("lblDocuments_ID");
 
-                #region document data
-                HttpFileCollection hfc = Request.Files;
-                Random objrandom = new Random();
-                string PDF_XML = "<ROOT>";
-
-                for (int Index = 0; Index < gvDocuments.Rows.Count; Index++)
+                if (fu != null && fu.HasFile)
                 {
-                    Label lbl_document_name = (Label)gvDocuments.Rows[Index].FindControl("lbl_document_name");
-                    if (!string.IsNullOrEmpty(lbl_document_name.ToString()))
+                    try
                     {
-                        FileUpload fuTitleFile = (FileUpload)gvDocuments.Rows[Index].FindControl("fuTitleFile");
-                        if (fuTitleFile.HasFile)
-                        {
-                            var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
+                        string storedFile = SecureUploadHelper.SaveFile(
+                            fu.PostedFile,
+                            Server.MapPath(basePath),
+                            new[] { ".pdf" },
+                            700
+                        );
 
-                            var allowedExtensionsStr = "PDF";
-
-                            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                            {
-                                if (fuTitleFile.PostedFile.ContentLength >= 0 && fuTitleFile.PostedFile.ContentLength < 700000)
-                                {
-                                    Label lblDocuments_ID = (Label)gvDocuments.Rows[Index].FindControl("lblDocuments_ID");
-                                    Label lbl_document_Id = (Label)gvDocuments.Rows[Index].FindControl("lbl_document_Id");
-                                    string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
-                                    DateTime dt = DateTime.Now;
-                                    int mil = dt.Millisecond;
-                                    string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                                    fname += dt.ToString().Replace("/", "");
-                                    fname = fname.ToString().Replace(":", "");
-                                    fname = fname.ToString().Replace(" ", "");
-                                    fname = fname + act_file.Replace(" ", "");
-
-                                    if (!string.IsNullOrEmpty(lblDocuments_ID.Text.ToString()))
-                                    {
-                                        PDF_XML += "<pdf Documents_ID='" + lblDocuments_ID.Text + "' Id='" + RemoveSpecialChars(lbl_document_Id.Text.Replace("'", "")).Trim() + "' Document_name='" + RemoveSpecialChars(lbl_document_name.Text.Replace("'", "")).Trim() + "' Document_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                                        fuTitleFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-                                    }
-                                    else
-                                    {
-                                        PDF_XML += "<pdf Id='" + RemoveSpecialChars(lbl_document_Id.Text.Replace("'", "")).Trim() + "' Document_name='" + RemoveSpecialChars(lbl_document_name.Text.Replace("'", "")).Trim() + "' Document_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                                        fuTitleFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-                                    }
-                                }
-                                else
-                                {
-                                    lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
-                                    return;
-                                }
-                            }
-                            else
-                            {
-                                lbl_msg.Text = "Please select a valid file";
-                                return;
-                            }
-                        }
-                        else
-                        {
-                            lbl_msg.Text = "Please select file";
-                            return;
-                        }
+                        PDF_XML += "<pdf Documents_ID='" + lblDocuments_ID.Text +
+                                   "' Id='" + RemoveSpecialChars(lblDocId.Text) +
+                                   "' Document_name='" + RemoveSpecialChars(lblName.Text) +
+                                   "' Document_file_name='" + storedFile + "'></pdf>";
                     }
-                    else
+                    catch (Exception ex)
                     {
-                        lbl_msg.Text = "Please select document title.";
+                        lbl_msg.Text = ex.Message;
                         return;
                     }
                 }
-                PDF_XML += "</ROOT>";
-                #endregion
+            }
 
-                if (!string.IsNullOrEmpty(PDF_XML))
+            PDF_XML += "</ROOT>";
+            insertdata[2] = PDF_XML.Replace("&", "and");
+            insertdata[3] = IpAddress();
+
+            // ================= ADDITIONAL DOCUMENTS =================
+            string PDF_XML_ADD = "<ROOT>";
+
+            for (int i = 0; i < gvAdditionalDocument.Rows.Count; i++)
+            {
+                TextBox txtTitle = (TextBox)gvAdditionalDocument.Rows[i].FindControl("txtExtraDocTitle");
+                FileUpload fu = (FileUpload)gvAdditionalDocument.Rows[i].FindControl("fuAdditionalTitleFile");
+
+                if (fu != null && fu.HasFile)
                 {
-                    insertdata[2] = PDF_XML.Replace("&", "and");
-                }
-                else
-                {
-                    insertdata[2] = DBNull.Value;
-                }
-                insertdata[3] = IpAddress();
-
-                #region update Document Data
-
-                HttpFileCollection Upadatehfc = Request.Files;
-                Random Upadateobjrandom = new Random();
-                string PDF_XML_UPDATE = "<ROOT>";
-
-                for (int Index = 0; Index < gvBindUserDocuments.Rows.Count; Index++)
-                {
-                    FileUpload fuTitleFile1 = (FileUpload)gvBindUserDocuments.Rows[Index].FindControl("fuTitleFile1");
-                    if (fuTitleFile1.HasFile)
+                    try
                     {
-                        var extension = objvalid.GetFileExtType(fuTitleFile1.FileBytes).ToUpper();
+                        string storedFile = SecureUploadHelper.SaveFile(
+                            fu.PostedFile,
+                            Server.MapPath(basePath),
+                            new[] { ".pdf" },
+                            700
+                        );
 
-                        var allowedExtensionsStr = "PDF";
-
-                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                        {
-                            if (fuTitleFile1.PostedFile.ContentLength >= 0 && fuTitleFile1.PostedFile.ContentLength < 700000)
-                            {
-                                Label lbl_Documents_ID1 = (Label)gvBindUserDocuments.Rows[Index].FindControl("lbl_Documents_ID1");
-                                Label lbl_document_Idmaster = (Label)gvBindUserDocuments.Rows[Index].FindControl("lbl_document_Idmaster");
-                                Label lblUserdocumentName = (Label)gvBindUserDocuments.Rows[Index].FindControl("lblUserdocumentName");
-
-
-                                string act_file = System.IO.Path.GetFileName(fuTitleFile1.FileName);
-                                DateTime dt = DateTime.Now;
-                                int mil = dt.Millisecond;
-                                string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                                fname += dt.ToString().Replace("/", "");
-                                fname = fname.ToString().Replace(":", "");
-                                fname = fname.ToString().Replace(" ", "");
-                                fname = fname + act_file.Replace(" ", "");
-
-
-                                PDF_XML_UPDATE += "<pdf Documents_ID='" + lbl_Documents_ID1.Text + "' Id='" + RemoveSpecialChars(lbl_document_Idmaster.Text.Replace("'", "")).Trim() + "' Document_name='" + RemoveSpecialChars(lblUserdocumentName.Text.Replace("'", "")).Trim() + "' Document_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                                fuTitleFile1.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-
-                            }
-                            else
-                            {
-                                lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
-                                return;
-                            }
-                        }
-                        else
-                        {
-                            lbl_msg.Text = "Please select a valid file";
-                            return;
-                        }
+                        PDF_XML_ADD += "<pdf ExtraDocName='" +
+                            RemoveSpecialChars(txtTitle.Text) +
+                            "' ExtraDocFileName='" + storedFile + "'></pdf>";
                     }
-                }
-                PDF_XML_UPDATE += "</ROOT>";
-                #endregion
-
-                if (!string.IsNullOrEmpty(PDF_XML))
-                {
-                    insertdata[4] = PDF_XML_UPDATE.Replace("&", "and");
-                }
-                else
-                {
-                    insertdata[4] = DBNull.Value;
-                }
-
-                #region Additional Doc document data
-                HttpFileCollection hfcAdditionalDoc = Request.Files;
-                Random objrandomAddDoc = new Random();
-                string PDF_XMLAdditionalDoc = "<ROOT>";
-
-                for (int Index = 0; Index < gvAdditionalDocument.Rows.Count; Index++)
-                {
-                    Label lblUserAdditionadoc_Name = (Label)gvAdditionalDocument.Rows[Index].FindControl("lblUserAdditionadoc_Name");
-                    if (!string.IsNullOrEmpty(lblUserAdditionadoc_Name.ToString()))
+                    catch (Exception ex)
                     {
-                        string AddDocName = lblUserAdditionadoc_Name.Text + " Document";
-
-                        FileUpload fuAdditionalTitleFile = (FileUpload)gvAdditionalDocument.Rows[Index].FindControl("fuAdditionalTitleFile");
-                        if (fuAdditionalTitleFile.HasFile)
-                        {
-                            var extension = objvalid.GetFileExtType(fuAdditionalTitleFile.FileBytes).ToUpper();
-
-                            var allowedExtensionsStr = "PDF";
-
-                            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                            {
-
-                                if (fuAdditionalTitleFile.PostedFile.ContentLength >= 0 && fuAdditionalTitleFile.PostedFile.ContentLength < 700000)
-                                {
-                                    Label lbl_Degree_Idmaster = (Label)gvAdditionalDocument.Rows[Index].FindControl("lbl_Degree_Idmaster");
-                                    //Label lbl_document_Id = (Label)gvDocuments.Rows[Index].FindControl("lbl_document_Id");
-                                    string act_file = System.IO.Path.GetFileName(fuAdditionalTitleFile.FileName);
-                                    DateTime dt = DateTime.Now;
-                                    int mil = dt.Millisecond;
-                                    string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                                    fname += dt.ToString().Replace("/", "");
-                                    fname = fname.ToString().Replace(":", "");
-                                    fname = fname.ToString().Replace(" ", "");
-                                    fname = fname + act_file.Replace(" ", "");
-
-                                    PDF_XMLAdditionalDoc += "<pdf Degree_Id='" + RemoveSpecialChars(lbl_Degree_Idmaster.Text.Replace("'", "")).Trim() + "' AdditionalDoc_name='" + RemoveSpecialChars(AddDocName.Replace("'", "")).Trim() + "' AdditionalDoc_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                                    fuAdditionalTitleFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/AdditionalDocuments\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-                                }
-                                else
-                                {
-                                    lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
-                                    return;
-                                }
-                            }
-                            else
-                            {
-                                lbl_msg.Text = "Please select a valid file";
-                                return;
-                            }
-                        }
-                        else
-                        {
-                            lbl_msg.Text = "Please select file";
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        lbl_msg.Text = "Please select document title.";
+                        lbl_msg.Text = ex.Message;
                         return;
                     }
                 }
-                PDF_XMLAdditionalDoc += "</ROOT>";
-                #endregion
+            }
 
-                if (!string.IsNullOrEmpty(PDF_XMLAdditionalDoc))
-                {
-                    insertdata[5] = PDF_XMLAdditionalDoc.Replace("&", "and");
-                }
-                else
-                {
-                    insertdata[5] = DBNull.Value;
-                }
+            PDF_XML_ADD += "</ROOT>";
+            insertdata[5] = PDF_XML_ADD.Replace("&", "and");
 
-                #region update Additional Document Data
+            // ================= SAVE =================
+            string result = obj_JobUser.Insert_UserDocuments(insertdata);
 
-                HttpFileCollection UpadateAddDochfc = Request.Files;
-                Random UpadateAddDocrandom = new Random();
-                string PDF_XML_AddDocUPDATE = "<ROOT>";
-
-                for (int Index = 0; Index < gvBindUserAdditionalDocuments.Rows.Count; Index++)
-                {
-                    FileUpload fuTitleAdditionalFile = (FileUpload)gvBindUserAdditionalDocuments.Rows[Index].FindControl("fuTitleAdditionalFile");
-                    if (fuTitleAdditionalFile.HasFile)
-                    {
-                        if (fuTitleAdditionalFile.PostedFile.ContentLength >= 0 && fuTitleAdditionalFile.PostedFile.ContentLength < 700000)
-                        {
-                            Label lblAdditionalDoc_ID = (Label)gvBindUserAdditionalDocuments.Rows[Index].FindControl("lblAdditionalDoc_ID");
-                            Label lblDegree_Id = (Label)gvBindUserAdditionalDocuments.Rows[Index].FindControl("lblDegree_Id");
-                            Label lblAdditionalDoc_name = (Label)gvBindUserAdditionalDocuments.Rows[Index].FindControl("lblAdditionalDoc_name");
-
-
-                            string act_file = System.IO.Path.GetFileName(fuTitleAdditionalFile.FileName);
-                            DateTime dt = DateTime.Now;
-                            int mil = dt.Millisecond;
-                            string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                            fname += dt.ToString().Replace("/", "");
-                            fname = fname.ToString().Replace(":", "");
-                            fname = fname.ToString().Replace(" ", "");
-                            fname = fname + act_file.Replace(" ", "");
-
-
-                            PDF_XML_AddDocUPDATE += "<pdf AdditionalDoc_ID='" + lblAdditionalDoc_ID.Text + "' Degree_Id='" + RemoveSpecialChars(lblDegree_Id.Text.Replace("'", "")).Trim() + "' AdditionalDoc_name='" + RemoveSpecialChars(lblAdditionalDoc_name.Text.Replace("'", "")).Trim() + "' AdditionalDoc_file_name='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                            fuTitleAdditionalFile.SaveAs(Server.MapPath("~/MDLJobPortal/AdditionalDocuments\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-                        }
-                        else
-                        {
-                            lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
-                            return;
-                        }
-                    }
-                }
-                PDF_XML_AddDocUPDATE += "</ROOT>";
-                #endregion
-
-                if (!string.IsNullOrEmpty(PDF_XML_AddDocUPDATE))
-                {
-                    insertdata[6] = PDF_XML_AddDocUPDATE.Replace("&", "and");
-                }
-                else
-                {
-                    insertdata[6] = DBNull.Value;
-                }
-
-
-                //add Extra Doc
-
-                #region Extra document
-                HttpFileCollection hfcExtra = Request.Files;
-                Random objrandomExtra = new Random();
-                string PDF_XMLExtraDoc = "<ROOT>";
-
-                for (int Index = 0; Index < gvExtraDocument.Rows.Count; Index++)
-                {
-                    TextBox txtExtraDocTitle = (TextBox)gvExtraDocument.Rows[Index].FindControl("txtExtraDocTitle");
-                    if (!string.IsNullOrEmpty(txtExtraDocTitle.ToString()))
-                    {
-                        FileUpload fuAddExtraFile = (FileUpload)gvExtraDocument.Rows[Index].FindControl("fuAddExtraFile");
-                        if (fuAddExtraFile.HasFile)
-                        {
-                            var extension = objvalid.GetFileExtType(fuAddExtraFile.FileBytes).ToUpper();
-
-                            var allowedExtensionsStr = "PDF";
-
-                            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                            {
-                                if (fuAddExtraFile.PostedFile.ContentLength >= 0 && fuAddExtraFile.PostedFile.ContentLength < 700000)
-                                {
-                                    string act_file = System.IO.Path.GetFileName(fuAddExtraFile.FileName);
-                                    DateTime dt = DateTime.Now;
-                                    int mil = dt.Millisecond;
-                                    string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                                    fname += dt.ToString().Replace("/", "");
-                                    fname = fname.ToString().Replace(":", "");
-                                    fname = fname.ToString().Replace(" ", "");
-                                    fname = fname + act_file.Replace(" ", "");
-
-
-                                    PDF_XMLExtraDoc += "<pdf  ExtraDocName='" + RemoveSpecialChars(txtExtraDocTitle.Text.Replace("'", "")).Trim() + "' ExtraDocFileName='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                                    fuAddExtraFile.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-
-                                }
-                                else
-                                {
-                                    lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
-                                    return;
-                                }
-                            }
-                            else
-                            {
-                                lbl_msg.Text = "Please select a valid file";
-                                return;
-                            }
-                        }
-                        else
-                        {
-                            lbl_msg.Text = "Please select file";
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        lbl_msg.Text = "Please select document title.";
-                        return;
-                    }
-                }
-                PDF_XMLExtraDoc += "</ROOT>";
-                #endregion
-
-
-                if (!string.IsNullOrEmpty(PDF_XMLExtraDoc))
-                {
-                    insertdata[7] = PDF_XMLExtraDoc.Replace("&", "and");
-                }
-                else
-                {
-                    insertdata[7] = DBNull.Value;
-                }
-
-                //
-                #region update Extra Document Data
-
-                HttpFileCollection UpadateExtraDochfc = Request.Files;
-                Random UpadateExtraDocrandom = new Random();
-                string pdf_xml_Extradocupdate = "<ROOT>";
-
-                for (int Index = 0; Index < gvBindExtraDoc.Rows.Count; Index++)
-                {
-                    FileUpload fuExtraDocFileName = (FileUpload)gvBindExtraDoc.Rows[Index].FindControl("fuExtraDocFileName");
-                    if (fuExtraDocFileName.HasFile)
-                    {
-                        if (fuExtraDocFileName.PostedFile.ContentLength >= 0 && fuExtraDocFileName.PostedFile.ContentLength < 700000)
-                        {
-                            Label lblExtraDocId = (Label)gvBindExtraDoc.Rows[Index].FindControl("lblExtraDocId");
-                            Label lblExtraDocName = (Label)gvBindExtraDoc.Rows[Index].FindControl("lblExtraDocName");
-
-                            TextBox txtExtraDocName = (TextBox)gvBindExtraDoc.Rows[Index].FindControl("txtExtraDocName");
-
-
-                            string act_file = System.IO.Path.GetFileName(fuExtraDocFileName.FileName);
-                            DateTime dt = DateTime.Now;
-                            int mil = dt.Millisecond;
-                            string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                            fname += dt.ToString().Replace("/", "");
-                            fname = fname.ToString().Replace(":", "");
-                            fname = fname.ToString().Replace(" ", "");
-                            fname = fname + act_file.Replace(" ", "");
-
-
-                            pdf_xml_Extradocupdate += "<pdf ExtraDocId='" + lblExtraDocId.Text + "' ExtraDocName='" + RemoveSpecialChars(txtExtraDocName.Text.Replace("'", "")).Trim() + "' ExtraDocFileName='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "' ></pdf>";
-                            fuExtraDocFileName.SaveAs(Server.MapPath("~/MDLJobPortal/writereaddata/Documents\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-                        }
-                        else
-                        {
-                            lbl_msg.Text = "Document Upload File Size Limit Exceeds 700 KB";
-                            return;
-                        }
-                    }
-                }
-                pdf_xml_Extradocupdate += "</ROOT>";
-                #endregion
-                //
-
-                if (!string.IsNullOrEmpty(pdf_xml_Extradocupdate))
-                {
-                    insertdata[8] = pdf_xml_Extradocupdate.Replace("&", "and");
-                }
-                else
-                {
-                    insertdata[8] = DBNull.Value;
-                }
-
-                string succcess = obj_JobUser.Insert_UserDocuments(insertdata);
-
-                if (succcess == "1")
-                {
-                    Response.Redirect("preview.aspx?reg_id=" + Request.QueryString["reg_id"].ToString() + "&id=" + Request.QueryString["id"], false);
-                }
+            if (result == "1")
+            {
+                Response.Redirect(
+                    "preview.aspx?reg_id=" + Request.QueryString["reg_id"] +
+                    "&id=" + Request.QueryString["id"],
+                    false
+                );
             }
         }
         catch (Exception ex)
@@ -527,6 +630,7 @@ public partial class MDLJobPortal2016_DocumentUpload : JobPortalUserSession
             showError(ex.ToString());
         }
     }
+
 
     public string IpAddress()
     {

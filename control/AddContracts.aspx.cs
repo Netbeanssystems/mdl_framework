@@ -26,8 +26,8 @@ public partial class control_AddContracts : Session
                 {
                     BindCategory();
                     BindYear();
-                  //  ddlCategory.Enabled = false;
-                     BindData();
+                    //  ddlCategory.Enabled = false;
+                    BindData();
                 }
                 else
                 {
@@ -105,9 +105,9 @@ public partial class control_AddContracts : Session
 
     protected void ddlYear_SelectedIndexChanged(object sender, EventArgs e)
     {
-        lblNotesyear.Text =  ddlYear.SelectedItem.Text.ToString();
+        lblNotesyear.Text = ddlYear.SelectedItem.Text.ToString();
         lblContractsyear.Text = ddlYear.SelectedItem.Text.ToString();
-        lblContractsDocuments.Text =  ddlYear.SelectedItem.Text.ToString();
+        lblContractsDocuments.Text = ddlYear.SelectedItem.Text.ToString();
     }
 
 
@@ -216,54 +216,125 @@ public partial class control_AddContracts : Session
 
             for (int Index = 0; Index < GridView1.Rows.Count; Index++)
             {
-                FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
-                if(fuTitleFile != null)
+                //          FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
+                //          if(fuTitleFile != null)
+                //          {
+                //              var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
+                //              var allowedExtensionsStr = "PDF";
+                //              var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+                //              if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+                //              {
+
+                //                  TextBox txtTitle = (TextBox)GridView1.Rows[Index].FindControl("txtTitle");
+                //TextBox txttitlehindi = (TextBox)GridView1.Rows[Index].FindControl("txttitlehindi");
+                //                  if (!string.IsNullOrEmpty(txtTitle.Text.ToString()))
+                //                  {
+                //                      // FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
+                //                      if (fuTitleFile.HasFile)
+                //                      {
+                //                          string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
+                //                          DateTime dt = DateTime.Now;
+                //                          int mil = dt.Millisecond;
+                //                          string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+                //                          fname += dt.ToString().Replace("/", "");
+                //                          fname = fname.ToString().Replace(":", "");
+                //                          fname = fname.ToString().Replace(" ", "");
+                //                          fname = fname + act_file.Replace(" ", "");
+
+                //                         PDF_XML += "<pdf Document_Name='" + RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() + "' Document_PDF='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "' document_name_hindi='" +RemoveSpecialChars(txttitlehindi.Text.Replace("'", "")).Trim()+ "' ></pdf>";
+                //                          fuTitleFile.SaveAs(Server.MapPath("../writereaddata/contracts\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+                //                      }
+                //                      else
+                //                      {
+                //                          divError.InnerText = "Please select file";
+                //                      }
+                //                  }
+                //                  else
+                //                  {
+                //                      divError.InnerText = "Please select document title.";
+                //                  }
+                //              }
+                //              else
+                //              {
+                //                  uploadcount++;
+
+                //              }
+                //          }
+
+                FileUpload fuTitleFile =
+    (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
+
+                if (fuTitleFile != null)
                 {
-                    var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
-                    var allowedExtensionsStr = "PDF";
-                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+                    TextBox txtTitle =
+                        (TextBox)GridView1.Rows[Index].FindControl("txtTitle");
+
+                    TextBox txttitlehindi =
+                        (TextBox)GridView1.Rows[Index].FindControl("txttitlehindi");
+
+                    if (txtTitle == null || string.IsNullOrWhiteSpace(txtTitle.Text))
                     {
-
-                        TextBox txtTitle = (TextBox)GridView1.Rows[Index].FindControl("txtTitle");
-						TextBox txttitlehindi = (TextBox)GridView1.Rows[Index].FindControl("txttitlehindi");
-                        if (!string.IsNullOrEmpty(txtTitle.Text.ToString()))
-                        {
-                            // FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
-                            if (fuTitleFile.HasFile)
-                            {
-                                string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
-                                DateTime dt = DateTime.Now;
-                                int mil = dt.Millisecond;
-                                string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                                fname += dt.ToString().Replace("/", "");
-                                fname = fname.ToString().Replace(":", "");
-                                fname = fname.ToString().Replace(" ", "");
-                                fname = fname + act_file.Replace(" ", "");
-
-                               PDF_XML += "<pdf Document_Name='" + RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() + "' Document_PDF='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "' document_name_hindi='" +RemoveSpecialChars(txttitlehindi.Text.Replace("'", "")).Trim()+ "' ></pdf>";
-                                fuTitleFile.SaveAs(Server.MapPath("../writereaddata/contracts\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-                            }
-                            else
-                            {
-                                divError.InnerText = "Please select file";
-                            }
-                        }
-                        else
-                        {
-                            divError.InnerText = "Please select document title.";
-                        }
+                        ScriptManager.RegisterStartupScript(
+                            this,
+                            GetType(),
+                            "NoTitleContract",
+                            "alert('Please select document title.');",
+                            true
+                        );
+                        return;
                     }
-                    else
-                    {
-                        uploadcount++;
 
+                    if (!fuTitleFile.HasFile)
+                    {
+                        ScriptManager.RegisterStartupScript(
+                            this,
+                            GetType(),
+                            "NoFileContract",
+                            "alert('Please select PDF file.');",
+                            true
+                        );
+                        return;
+                    }
+
+                    try
+                    {
+                        // 🔒 Upload path (UNCHANGED)
+                        string uploadPath = Server.MapPath("../writereaddata/contracts/");
+
+                        // 🔒 COMMON METHOD CALL
+                        string safeFileName = SecureUploadHelper.SaveFile(
+                            fuTitleFile.PostedFile,
+                            uploadPath,
+                            new[] { ".pdf" },   // allowed extensions
+                            1024                // size in KB
+                        );
+
+                        // 🔒 XML uses SAFE filename only
+                        PDF_XML += "<pdf Document_Name='" +
+                                   RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() +
+                                   "' Document_PDF='" +
+                                   safeFileName +
+                                   "' document_name_hindi='" +
+                                   RemoveSpecialChars(txttitlehindi.Text.Replace("'", "")).Trim() +
+                                   "'></pdf>";
+                    }
+                    catch
+                    {
+                        ScriptManager.RegisterStartupScript(
+                            this,
+                            GetType(),
+                            "InvalidPdfContract",
+                            "alert('Invalid or corrupted PDF file.');",
+                            true
+                        );
+                        return;
                     }
                 }
+
             }
             PDF_XML += "</ROOT>";
-             
-            if(uploadcount == 0)
+
+            if (uploadcount == 0)
             {
 
                 object[] insertdata = new object[7];

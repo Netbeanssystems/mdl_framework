@@ -617,78 +617,107 @@ public partial class Publish_MDL_E_Vendor_Vendor_documents_ren : VendorPortalUse
             vendor.ErrorLog(ex.Message, ex.StackTrace);
         }
     }
-	
+
+
     private string getfile(FileUpload Filecontrol)
     {
         try
         {
-            string file = "";
-            string fpath = "";
-            file = Filecontrol.PostedFile.FileName;
-            if (Filecontrol.PostedFile.ContentLength < 4194304)
-            {
-                file = Path.GetFileName(file);
-                if (!file.Equals(""))
-                {
-                    string filename = Path.GetFileNameWithoutExtension(file);
-                    string extenssion = System.IO.Path.GetExtension(file);
-                    extenssion = extenssion.Trim('.');
-                    var extension = objvalid.GetFileExtType(Filecontrol.FileBytes).ToUpper();
-                    //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
+            if (Filecontrol == null || !Filecontrol.HasFile)
+                return "2";
 
-                    var allowedExtensionsStr = "PDF";
+            string fileName = SecureUploadHelper.SaveFile(
+                Filecontrol.PostedFile,
+                Server.MapPath("~/writereaddata"),
+                new string[] { ".pdf" },
+                4096
+            );
 
-                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                    {
-                        if (extenssion.ToLower() == "pdf")
-                        {
-                            DateTime dt = DateTime.Now;
-                            string fname = filename + "_" + dt.ToString().Replace("/", "");
-                            fname = fname.ToString().Replace(":", "");
-                            fname = fname.ToString().Replace(" ", "");
-                            file = fname + "_" + extenssion + "." + extenssion;
-                            string s_path = Server.MapPath("~/writereaddata") + "\\";
-                            fpath = s_path + file;
-                            Filecontrol.PostedFile.SaveAs(fpath);
-							var HasXssPayload = objvalid.HasXssPayloadInRawPdf(fpath);
-							if (HasXssPayload)
-							{
-								if (File.Exists(fpath))
-									File.Delete(fpath); // delete infected file
-								return "2"; // malware detected
-							}
-							else
-							{
-								return file;
-							}
-                            return file;
-                        }
-                        else
-                        {
-                            return "2";
-                        }
-                    }
-                    else
-                    {
-                        return "2";
-
-                    }
-                    
-                }
-            }
-            else
-            {
-                return "3";
-            }
+            return fileName;
         }
         catch (Exception ex)
         {
             vendor.ErrorLog(ex.Message, ex.StackTrace);
+
+            if (ex.Message.Contains("size"))
+                return "3"; // file size error
+
+            return "2"; // invalid file
         }
-        return "";
     }
+
+
+    //private string getfile(FileUpload Filecontrol)
+    //{
+    //    try
+    //    {
+    //        string file = "";
+    //        string fpath = "";
+    //        file = Filecontrol.PostedFile.FileName;
+    //        if (Filecontrol.PostedFile.ContentLength < 4194304)
+    //        {
+    //            file = Path.GetFileName(file);
+    //            if (!file.Equals(""))
+    //            {
+    //                string filename = Path.GetFileNameWithoutExtension(file);
+    //                string extenssion = System.IO.Path.GetExtension(file);
+    //                extenssion = extenssion.Trim('.');
+    //                var extension = objvalid.GetFileExtType(Filecontrol.FileBytes).ToUpper();
+    //                //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
+
+    //                var allowedExtensionsStr = "PDF";
+
+    //                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                {
+    //                    if (extenssion.ToLower() == "pdf")
+    //                    {
+    //                        DateTime dt = DateTime.Now;
+    //                        string fname = filename + "_" + dt.ToString().Replace("/", "");
+    //                        fname = fname.ToString().Replace(":", "");
+    //                        fname = fname.ToString().Replace(" ", "");
+    //                        file = fname + "_" + extenssion + "." + extenssion;
+    //                        string s_path = Server.MapPath("~/writereaddata") + "\\";
+    //                        fpath = s_path + file;
+    //                        Filecontrol.PostedFile.SaveAs(fpath);
+    //			var HasXssPayload = objvalid.HasXssPayloadInRawPdf(fpath);
+    //			if (HasXssPayload)
+    //			{
+    //				if (File.Exists(fpath))
+    //					File.Delete(fpath); // delete infected file
+    //				return "2"; // malware detected
+    //			}
+    //			else
+    //			{
+    //				return file;
+    //			}
+    //                        return file;
+    //                    }
+    //                    else
+    //                    {
+    //                        return "2";
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    return "2";
+
+    //                }
+
+    //            }
+    //        }
+    //        else
+    //        {
+    //            return "3";
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        vendor.ErrorLog(ex.Message, ex.StackTrace);
+    //    }
+    //    return "";
+    //}
 
 
     public string Remove_files(string file_type)

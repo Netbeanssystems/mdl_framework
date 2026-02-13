@@ -103,126 +103,291 @@ public partial class EmployeePortal_Control_Form16_Add : EmployeePortalAdminSess
 
     }
 
+    //protected void btn_upload_file_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        List<string> incorrectfile = new List<string>();
+    //        HttpFileCollection fileCollection = Request.Files;
+    //        for (int i = 0; i < fileCollection.Count; i++)
+    //        {
+    //            HttpPostedFile uploadfile = fileCollection[i];
+    //            string fileName = Path.GetFileName(uploadfile.FileName);
+    //            var extension = objvalid.GetFileExtType(file_upload.FileBytes).ToUpper();
+    //            var allowedExtensionsStr = "PDF";
+    //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //            { 
+    //                if (uploadfile.ContentLength > 0)
+    //                {
+
+    //                    if (fileName.ToLower().Contains("part_a.pdf"))
+    //                    {
+    //                        string employeeID = fileName.ToLower().Replace("_part_a.pdf", "");
+
+    //                        string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
+
+    //                        string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
+
+    //                        DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+    //                        if (result.Tables[0].Rows.Count == 0)
+    //                        {
+    //                            string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','A','" + employeeID + "',2) ";
+    //                            DAL.ExecNonQuery(s_query);
+    //                        }
+    //                        uploadfile.SaveAs(pathString);
+    //                    }
+    //                    else if (fileName.ToLower().Contains("salary_breakup.pdf"))
+    //                    {
+    //                        string employeeID = fileName.ToLower().Replace("_salary_breakup.pdf", "");
+
+    //                        string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
+
+    //                        string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
+
+    //                        DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+    //                        if (result.Tables[0].Rows.Count == 0)
+    //                        {
+    //                            string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','Salary Breakup','" + employeeID + "',5) ";
+    //                            DAL.ExecNonQuery(s_query);
+    //                        }
+    //                        uploadfile.SaveAs(pathString);
+    //                    }
+    //                    else if (fileName.ToLower().Contains("form_12ba.pdf"))
+    //                    {
+    //                        string employeeID = fileName.ToLower().Replace("_form_12ba.pdf", "");
+
+    //                        string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
+
+    //                        string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
+
+    //                        DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+    //                        if (result.Tables[0].Rows.Count == 0)
+    //                        {
+    //                            string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','Form 12BA','" + employeeID + "',4) ";
+    //                            DAL.ExecNonQuery(s_query);
+    //                        }
+    //                        uploadfile.SaveAs(pathString);
+    //                    }
+    //                    //
+    //                    else
+    //                    {
+    //                        string employeeID = fileName.ToLower().Replace(".pdf", "");
+
+    //                        string pathstring2 = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
+
+    //                        string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
+    //                        DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+    //                        if (result.Tables[0].Rows.Count == 0)
+    //                        {
+    //                            string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','B','" + employeeID + "',3) ";
+    //                            DAL.ExecNonQuery(s_query);
+    //                        }
+
+    //                        uploadfile.SaveAs(pathstring2);
+    //                    }
+    //                }
+    //            }
+    //            else
+    //            {
+    //                incorrectfile.Add(fileName.ToString());
+    //            }
+    //        }
+
+    //        string strmsg = "";
+    //        if (incorrectfile.Count()==0)
+    //        {
+    //            strmsg = "File Saved Successfully";
+    //            lblmsg1.ForeColor = Color.Green;
+    //        }
+    //        else
+    //        {
+    //            lblmsg1.ForeColor = Color.Red;
+    //            strmsg = "Invalid File";
+    //            //strmsg = "File Saved Successfully <br/> Except below file not saved <br/> " + string.Join(", ",incorrectfile);
+    //        }
+
+    //        ddl_FinancialYear.ClearSelection();
+    //        lblmsg1.Text = strmsg;
+    //        lblmsg1.Visible = true;
+
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        // throw ex;
+    //        showError(ex.ToString());
+    //    }
+    //}
+
     protected void btn_upload_file_Click(object sender, EventArgs e)
     {
         try
         {
             List<string> incorrectfile = new List<string>();
             HttpFileCollection fileCollection = Request.Files;
+
             for (int i = 0; i < fileCollection.Count; i++)
             {
                 HttpPostedFile uploadfile = fileCollection[i];
                 string fileName = Path.GetFileName(uploadfile.FileName);
-                var extension = objvalid.GetFileExtType(file_upload.FileBytes).ToUpper();
-                var allowedExtensionsStr = "PDF";
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                { 
-                    if (uploadfile.ContentLength > 0)
+
+                if (uploadfile == null || uploadfile.ContentLength == 0)
+                    continue;
+
+                // 🔒 ONLY VALIDATION (NO LOGIC CHANGE)
+                try
+                {
+                    SecureUploadHelper.SaveFile(
+                        uploadfile,
+                        Path.GetTempPath(),     // temp only, real SaveAs below
+                        new[] { ".pdf" },
+                        204800                 // 200 MB
+                    );
+                }
+                catch (Exception ex)
+                {
+                    incorrectfile.Add(fileName);
+                    continue;
+                }
+
+                // ===== EXISTING CODE (UNCHANGED) =====
+
+                if (fileName.ToLower().Contains("part_a.pdf"))
+                {
+                    string employeeID = fileName.ToLower().Replace("_part_a.pdf", "");
+                    string pathString = HttpContext.Current.Server.MapPath(
+                        ConfigurationManager.AppSettings["EmployeeForm16"].ToString() +
+                        ddl_FinancialYear.SelectedItem.Text + "/"
+                    ) + fileName;
+
+                    string CheckIfExist =
+                        "SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                        "WHERE File_Name='" + fileName + "' AND Form16_id=" +
+                        ddl_FinancialYear.SelectedValue;
+
+                    DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+                    if (result.Tables[0].Rows.Count == 0)
                     {
-
-                        if (fileName.ToLower().Contains("part_a.pdf"))
-                        {
-                            string employeeID = fileName.ToLower().Replace("_part_a.pdf", "");
-
-                            string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
-
-                            string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
-
-                            DataSet result = DAL.ExecDataSet(CheckIfExist);
-
-                            if (result.Tables[0].Rows.Count == 0)
-                            {
-                                string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','A','" + employeeID + "',2) ";
-                                DAL.ExecNonQuery(s_query);
-                            }
-                            uploadfile.SaveAs(pathString);
-                        }
-                        else if (fileName.ToLower().Contains("salary_breakup.pdf"))
-                        {
-                            string employeeID = fileName.ToLower().Replace("_salary_breakup.pdf", "");
-
-                            string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
-
-                            string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
-
-                            DataSet result = DAL.ExecDataSet(CheckIfExist);
-
-                            if (result.Tables[0].Rows.Count == 0)
-                            {
-                                string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','Salary Breakup','" + employeeID + "',5) ";
-                                DAL.ExecNonQuery(s_query);
-                            }
-                            uploadfile.SaveAs(pathString);
-                        }
-                        else if (fileName.ToLower().Contains("form_12ba.pdf"))
-                        {
-                            string employeeID = fileName.ToLower().Replace("_form_12ba.pdf", "");
-
-                            string pathString = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
-
-                            string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
-
-                            DataSet result = DAL.ExecDataSet(CheckIfExist);
-
-                            if (result.Tables[0].Rows.Count == 0)
-                            {
-                                string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','Form 12BA','" + employeeID + "',4) ";
-                                DAL.ExecNonQuery(s_query);
-                            }
-                            uploadfile.SaveAs(pathString);
-                        }
-                        //
-                        else
-                        {
-                            string employeeID = fileName.ToLower().Replace(".pdf", "");
-
-                            string pathstring2 = HttpContext.Current.Server.MapPath(ConfigurationManager.AppSettings["EmployeeForm16"].ToString() + ddl_FinancialYear.SelectedItem.Text.ToString() + "/") + fileName;
-
-                            string CheckIfExist = "  SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] where File_Name='" + fileName + "' and Form16_id = " + ddl_FinancialYear.SelectedValue.ToString() + " ";
-                            DataSet result = DAL.ExecDataSet(CheckIfExist);
-
-                            if (result.Tables[0].Rows.Count == 0)
-                            {
-                                string s_query = " INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details](Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" + ddl_FinancialYear.SelectedItem.Value.ToString() + ", '" + fileName + "', '" + IpAddress() + "','B','" + employeeID + "',3) ";
-                                DAL.ExecNonQuery(s_query);
-                            }
-
-                            uploadfile.SaveAs(pathstring2);
-                        }
+                        string s_query =
+                            "INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                            "(Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" +
+                            ddl_FinancialYear.SelectedItem.Value + ", '" + fileName + "', '" +
+                            IpAddress() + "','A','" + employeeID + "',2)";
+                        DAL.ExecNonQuery(s_query);
                     }
+
+                    uploadfile.SaveAs(pathString);
+                }
+                else if (fileName.ToLower().Contains("salary_breakup.pdf"))
+                {
+                    string employeeID = fileName.ToLower().Replace("_salary_breakup.pdf", "");
+                    string pathString = HttpContext.Current.Server.MapPath(
+                        ConfigurationManager.AppSettings["EmployeeForm16"].ToString() +
+                        ddl_FinancialYear.SelectedItem.Text + "/"
+                    ) + fileName;
+
+                    string CheckIfExist =
+                        "SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                        "WHERE File_Name='" + fileName + "' AND Form16_id=" +
+                        ddl_FinancialYear.SelectedValue;
+
+                    DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+                    if (result.Tables[0].Rows.Count == 0)
+                    {
+                        string s_query =
+                            "INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                            "(Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" +
+                            ddl_FinancialYear.SelectedItem.Value + ", '" + fileName + "', '" +
+                            IpAddress() + "','Salary Breakup','" + employeeID + "',5)";
+                        DAL.ExecNonQuery(s_query);
+                    }
+
+                    uploadfile.SaveAs(pathString);
+                }
+                else if (fileName.ToLower().Contains("form_12ba.pdf"))
+                {
+                    string employeeID = fileName.ToLower().Replace("_form_12ba.pdf", "");
+                    string pathString = HttpContext.Current.Server.MapPath(
+                        ConfigurationManager.AppSettings["EmployeeForm16"].ToString() +
+                        ddl_FinancialYear.SelectedItem.Text + "/"
+                    ) + fileName;
+
+                    string CheckIfExist =
+                        "SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                        "WHERE File_Name='" + fileName + "' AND Form16_id=" +
+                        ddl_FinancialYear.SelectedValue;
+
+                    DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+                    if (result.Tables[0].Rows.Count == 0)
+                    {
+                        string s_query =
+                            "INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                            "(Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" +
+                            ddl_FinancialYear.SelectedItem.Value + ", '" + fileName + "', '" +
+                            IpAddress() + "','Form 12BA','" + employeeID + "',4)";
+                        DAL.ExecNonQuery(s_query);
+                    }
+
+                    uploadfile.SaveAs(pathString);
                 }
                 else
                 {
-                    incorrectfile.Add(fileName.ToString());
+                    string employeeID = fileName.ToLower().Replace(".pdf", "");
+                    string pathstring2 = HttpContext.Current.Server.MapPath(
+                        ConfigurationManager.AppSettings["EmployeeForm16"].ToString() +
+                        ddl_FinancialYear.SelectedItem.Text + "/"
+                    ) + fileName;
+
+                    string CheckIfExist =
+                        "SELECT File_Id FROM [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                        "WHERE File_Name='" + fileName + "' AND Form16_id=" +
+                        ddl_FinancialYear.SelectedValue;
+
+                    DataSet result = DAL.ExecDataSet(CheckIfExist);
+
+                    if (result.Tables[0].Rows.Count == 0)
+                    {
+                        string s_query =
+                            "INSERT INTO [dbo_mdl].[tbl_Employee_Form_16_File_Details] " +
+                            "(Form16_id,File_Name,Added_Ip,PartType,Employee_id,Sequence) VALUES (" +
+                            ddl_FinancialYear.SelectedItem.Value + ", '" + fileName + "', '" +
+                            IpAddress() + "','B','" + employeeID + "',3)";
+                        DAL.ExecNonQuery(s_query);
+                    }
+
+                    uploadfile.SaveAs(pathstring2);
                 }
             }
-            
-            string strmsg = "";
-            if (incorrectfile.Count()==0)
+
+            // ===== EXISTING MESSAGE LOGIC =====
+            if (incorrectfile.Count == 0)
             {
-                strmsg = "File Saved Successfully";
                 lblmsg1.ForeColor = Color.Green;
+                lblmsg1.Text = "File Saved Successfully";
             }
             else
             {
                 lblmsg1.ForeColor = Color.Red;
-                strmsg = "Invalid File";
-                //strmsg = "File Saved Successfully <br/> Except below file not saved <br/> " + string.Join(", ",incorrectfile);
+                lblmsg1.Text = "Invalid File";
             }
 
             ddl_FinancialYear.ClearSelection();
-            lblmsg1.Text = strmsg;
             lblmsg1.Visible = true;
-
-
         }
         catch (Exception ex)
         {
-            // throw ex;
             showError(ex.ToString());
         }
     }
+
 
     public string IpAddress()
     {

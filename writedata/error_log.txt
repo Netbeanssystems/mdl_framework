@@ -245740,3 +245740,508 @@ System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo
 ClientConnectionId:46d0fb06-8847-4c3a-87d8-b90e340aa021
 Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE\/ASP.onlineportal_control_login_aspx Date : 06-02-2026 17:32:39
 =======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at MDLApprentice_control_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\mdlapprentice\Control\Login.aspx.cs:line 429
+ClientConnectionId:2895abff-691c-4f27-84ac-e3ab8a49ce9b
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.mdlapprentice_control_login_aspx Date : 2/7/2026 1:11:33 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at MDLApprentice_control_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\mdlapprentice\Control\Login.aspx.cs:line 429
+ClientConnectionId:03ccf664-9a7d-4f35-9df6-d99c5ad83432
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.mdlapprentice_control_login_aspx Date : 2/7/2026 1:40:42 PM
+=======================================================================================
+System.Threading.ThreadAbortException: Thread was being aborted.
+   at System.Threading.Thread.AbortInternal()
+   at System.Threading.Thread.Abort(Object stateInfo)
+   at System.Web.HttpResponse.AbortCurrentThread()
+   at System.Web.HttpResponse.Redirect(String url, Boolean endResponse, Boolean permanent)
+   at MDLApprentice_control_Apprentice_JobPost.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\mdlapprentice\Control\Apprentice_JobPost.aspx.cs:line 49 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.mdlapprentice_control_apprentice_jobpost_aspx Date : 2/7/2026 1:53:47 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at control_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\Login.aspx.cs:line 330
+ClientConnectionId:7e80116b-e5e4-48ea-81cf-5c3863e451d6
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_login_aspx Date : 2/7/2026 2:01:52 PM
+=======================================================================================
+System.FormatException: String was not recognized as a valid DateTime.
+   at System.DateTimeParse.Parse(String s, DateTimeFormatInfo dtfi, DateTimeStyles styles)
+   at System.Convert.ToDateTime(String value)
+   at control_AddNotification.BindData() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddNotification.aspx.cs:line 63 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addnotification_aspx Date : 2/7/2026 2:07:50 PM
+=======================================================================================
+System.FormatException: Input string was not in a correct format.
+   at System.Number.StringToNumber(String str, NumberStyles options, NumberBuffer& number, NumberFormatInfo info, Boolean parseDecimal)
+   at System.Number.ParseInt32(String s, NumberStyles style, NumberFormatInfo info)
+   at control_AddNotification.GenerateRows(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddNotification.aspx.cs:line 403 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addnotification_aspx Date : 2/7/2026 2:07:54 PM
+=======================================================================================
+System.FormatException: String was not recognized as a valid DateTime.
+   at System.DateTimeParse.Parse(String s, DateTimeFormatInfo dtfi, DateTimeStyles styles)
+   at System.Convert.ToDateTime(String value)
+   at control_AddNotification.BindData() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddNotification.aspx.cs:line 63 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addnotification_aspx Date : 2/7/2026 2:08:19 PM
+=======================================================================================
+System.FormatException: String was not recognized as a valid DateTime.
+   at System.DateTimeParse.Parse(String s, DateTimeFormatInfo dtfi, DateTimeStyles styles)
+   at System.Convert.ToDateTime(String value)
+   at control_AddNotification.BindData() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddNotification.aspx.cs:line 63 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addnotification_aspx Date : 2/7/2026 2:09:00 PM
+=======================================================================================
+System.ArgumentException: Column 'archivedate' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at control_AddJobs.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 55 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:18:16 PM
+=======================================================================================
+System.ArgumentException: Column 'archivedate' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at control_AddJobs.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 55 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:18:24 PM
+=======================================================================================
+System.ArgumentException: Column 'archivedate' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at control_AddJobs.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 55 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:18:32 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at MDLApprentice_control_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\mdlapprentice\Control\Login.aspx.cs:line 429
+ClientConnectionId:a51823b5-4d4a-48fc-826e-1d23ba882dfd
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.mdlapprentice_control_login_aspx Date : 2/7/2026 2:46:28 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at control_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\Login.aspx.cs:line 330
+ClientConnectionId:0ade10b3-e0af-4cb0-8a29-7b7dae7fe3d7
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_login_aspx Date : 2/7/2026 2:46:38 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_Upload_File.btnSubmit_Click(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\Upload_File.aspx.cs:line 36 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_upload_file_aspx Date : 2/7/2026 2:46:58 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_Upload_File.btnSubmit_Click(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\Upload_File.aspx.cs:line 36 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_upload_file_aspx Date : 2/7/2026 2:47:26 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_Upload_File.btnSubmit_Click(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\Upload_File.aspx.cs:line 36 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_upload_file_aspx Date : 2/7/2026 2:47:45 PM
+=======================================================================================
+System.ArgumentException: Column 'archivedate' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at control_AddJobs.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 55 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:47:58 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_AddJobs.InsertFileJobs() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 248 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:48:15 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_AddJobs.InsertFileJobs() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 248 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:49:34 PM
+=======================================================================================
+System.ArgumentException: Column 'archivedate' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at control_AddJobs.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\AddJobs.aspx.cs:line 55 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_addjobs_aspx Date : 2/7/2026 2:49:50 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\vendor-gst-info.aspx.cs:line 193 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/7/2026 3:03:23 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\vendor-gst-info.aspx.cs:line 193 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/7/2026 3:03:34 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\vendor-gst-info.aspx.cs:line 193 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/7/2026 3:03:53 PM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\Mazgaon\app LIVE\App_Code\SecureUploadHelper.cs:line 36
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\Mazgaon\app LIVE\control\vendor-gst-info.aspx.cs:line 193 PageName : C:\inetpub\wwwroot\Mazgaon\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/7/2026 3:05:13 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at control_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\control\Login.aspx.cs:line 330
+ClientConnectionId:850be27f-3573-4846-bbec-c49da2fee547
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE/ASP.control_login_aspx Date : 2/11/2026 4:23:28 AM
+=======================================================================================
+System.Exception: Malicious PDF detected (JavaScript not allowed)
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\SecureUploadHelper.cs:line 63
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\control\vendor-gst-info.aspx.cs:line 182 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/11/2026 4:27:46 AM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\SecureUploadHelper.cs:line 33
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\control\vendor-gst-info.aspx.cs:line 182 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/11/2026 4:29:28 AM
+=======================================================================================
+System.Exception: Malicious PDF detected (JavaScript not allowed)
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\SecureUploadHelper.cs:line 63
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\control\vendor-gst-info.aspx.cs:line 182 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/11/2026 4:33:50 AM
+=======================================================================================
+System.Exception: Invalid file name.
+   at SecureUploadHelper.SaveFile(HttpPostedFile file, String savePath, String[] allowedExtensions, Int32 maxSizeKB) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\SecureUploadHelper.cs:line 33
+   at control_vendor_gst_info.InsertGSTFile() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\control\vendor-gst-info.aspx.cs:line 182 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE/ASP.control_vendor_gst_info_aspx Date : 2/11/2026 4:44:00 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at EmployeePortal_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\employeeportal\Login.aspx.cs:line 432
+ClientConnectionId:9a5a70a6-be3d-49f8-ae0f-c7f063591200
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE/ASP.employeeportal_login_aspx Date : 2/11/2026 4:47:05 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at MDLJobPortal2016_Login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\Login.aspx.cs:line 532
+ClientConnectionId:55a40fa3-f51e-44e1-ba80-7fb37fc6ed04
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_login_aspx Date : 2/13/2026 11:55:05 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_notificationMaster.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\notificationMaster.master.cs:line 216
+   at MDLJobPortal2016_notificationMaster.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\notificationMaster.master.cs:line 200
+ClientConnectionId:045a9897-2830-4283-b21d-27a1a72da9e9
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_dashboard_aspx Date : 2/13/2026 11:55:49 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:08388088-5c2d-413c-a7bc-0ed260adaf64
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_contact_us_aspx Date : 2/13/2026 11:56:19 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:08388088-5c2d-413c-a7bc-0ed260adaf64
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_editprofile_aspx Date : 2/13/2026 11:56:23 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:045a9897-2830-4283-b21d-27a1a72da9e9
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_editprofile_aspx Date : 2/13/2026 11:56:38 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:ba5eeffa-196d-4d1e-9228-0cb2fd21da86
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_editprofile_aspx Date : 2/13/2026 11:56:51 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:55a40fa3-f51e-44e1-ba80-7fb37fc6ed04
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_editprofile_aspx Date : 2/13/2026 11:57:38 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:21faff01-6b62-4608-aa80-e1e144bb0fce
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_editprofile_aspx Date : 2/13/2026 11:57:39 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:b06fb7d7-ab7b-43ed-97a4-29b8e4cdb3f4
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_contact_us_aspx Date : 2/13/2026 11:57:42 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_notificationMaster.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\notificationMaster.master.cs:line 216
+   at MDLJobPortal2016_notificationMaster.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\notificationMaster.master.cs:line 200
+ClientConnectionId:b6172b24-582e-4ee6-acf1-1c2428df7198
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_dashboard_aspx Date : 2/13/2026 11:57:44 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_User.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 60
+   at MDLJobPortal2016_User.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\User.master.cs:line 45
+ClientConnectionId:a5efba54-9903-4708-ad56-fa6c4338bfab
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_editprofile_aspx Date : 2/13/2026 11:57:45 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataSet dataSet)
+   at Com.MDL.Services.jobportal.ExcuteDataSetProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1394
+   at LoginStatus.checkcookie(String browser, String key, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 100
+   at MDLJobPortal2016_notificationMaster.checkcookie() in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\notificationMaster.master.cs:line 216
+   at MDLJobPortal2016_notificationMaster.Page_Load(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\notificationMaster.master.cs:line 200
+ClientConnectionId:7cb4d239-ac3d-4890-9f2d-4f01b7077ee7
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_dashboard_aspx Date : 2/13/2026 11:57:47 AM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at MDLJobPortal2016_Logout.UpdateLoginStatuslogin(String loginId, String loginstatus, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\Logout.aspx.cs:line 45
+ClientConnectionId:b28ab23f-0e9b-49c3-be6f-416cf5d68291
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_logout_aspx Date : 2/13/2026 11:57:55 AM
+=======================================================================================
+System.IndexOutOfRangeException: There is no row at position 0.
+   at System.Data.RBTree`1.GetNodeByIndex(Int32 userIndex)
+   at System.Data.DataRowCollection.get_Item(Int32 index)
+   at MDLJobPortal2016_Login.btn_login_Click(Object sender, EventArgs e) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\Login.aspx.cs:line 225 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_login_aspx Date : 2/13/2026 12:16:10 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at control_login.UpdateLoginStatuslogin(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\control\login.aspx.cs:line 376
+ClientConnectionId:c2dcf437-3f99-48f5-afd5-800c189b9239
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_control_login_aspx Date : 2/13/2026 12:23:16 PM
+=======================================================================================
+System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'mdldb1.dbo.LoginStatus'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString, Boolean isInternal, Boolean forDescribeParameterEncryption, Boolean shouldCacheForAlwaysEncrypted)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, Boolean inRetry, SqlDataReader ds, Boolean describeParameterEncryptionRequest)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean& usedCache, Boolean asyncWrite, Boolean inRetry)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at Com.MDL.Services.jobportal.ExcuteNonQueryProcwithParam(Dictionary`2 paramlist, String ProcName) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\DataProvider\jobportal.cs:line 1329
+   at LoginStatus.User_checklogin_JobPortal(String loginId, String loginstatus, String keys, String browser, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\App_Code\ServiceProvider\LoginStatus.cs:line 48
+   at Control_logout.UpdateLoginStatuslogin(String loginId, String loginstatus, String portal) in C:\inetpub\wwwroot\MDL_CIRA\app LIVE\MDLJobPortal\control\logout.aspx.cs:line 64
+ClientConnectionId:7f6c5b5a-cd0e-45f1-a40b-bbdab5ea1333
+Error Number:208,State:1,Class:16 PageName : C:\inetpub\wwwroot\MDL_CIRA\app LIVE\/ASP.mdljobportal_control_logout_aspx Date : 2/13/2026 12:24:06 PM
+=======================================================================================

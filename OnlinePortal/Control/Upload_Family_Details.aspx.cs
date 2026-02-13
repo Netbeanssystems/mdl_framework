@@ -51,7 +51,7 @@ public partial class OnlinePortal_Control_Upload_Family_Details : System.Web.UI.
 
                 worksheet.Cell(1, 1).Value = "Employee Id";
                 worksheet.Cell(1, 2).Value = "Family Member Details";
-               
+
                 int iRowCnt = 2;
 
                 for (int j = 0; j < ds.Tables[0].Rows.Count; j++)
@@ -98,129 +98,169 @@ public partial class OnlinePortal_Control_Upload_Family_Details : System.Web.UI.
     #region File Import & Bulk Insert Code
 
     protected void ImportData()
-	{        
-		DataSet ds = new DataSet();
-		try
-		{
-			string strNewPath = Server.MapPath(ConfigurationManager.AppSettings["RetiredExecutivePension"].ToString()) + fileName;
-
-			XLWorkbook workBook = new XLWorkbook(strNewPath);
-
-			int sheetIndex = 1; // Use this if you have multiple sheets and want to keep track
-			IXLWorksheet workSheet = workBook.Worksheet(1);
-
-			DataTable dt = new DataTable("Sheet" + sheetIndex); // Create a new DataTable for each worksheet
-			bool firstRow = true;
-
-			foreach (IXLRow row in workSheet.Rows())
-			{
-				if (firstRow)
-				{
-					foreach (IXLCell cell in row.Cells())
-					{
-						dt.Columns.Add(cell.Value.ToString());
-					}
-					firstRow = false;
-				}
-				else
-				{
-					DataRow dataRow = dt.NewRow(); // Create a new DataRow
-					int i = 0;
-					foreach (IXLCell cell in row.Cells())
-					{
-						dataRow[i] = cell.Value.ToString(); // Assign cell values to the DataRow
-						i++;
-					}
-					dt.Rows.Add(dataRow); // Add the DataRow to the DataTable
-				}
-			}
-
-			ds.Tables.Add(dt); // Add the DataTable to the DataSet
-
-			if (ds.Tables.Count > 0)
-			{
-				if (ds.Tables[0].Rows.Count > 0)
-				{
-					string conString = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
-					BulkInsert(ds.Tables[0], conString);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			showError(ex.ToString());
-			lblMessage.Text = ex.Message.ToString();
-			lblMessage.ForeColor = Color.Red;
-			lblMessage.Visible = true;
-		}
-		finally
-		{
-			ds.Dispose();
-			ds = null;
-		}
-	}
-
-    public string InsertFile()
     {
-        string FileName = "";
+        DataSet ds = new DataSet();
         try
         {
-            if (!string.IsNullOrEmpty(fu_PensionDetails.FileName))
+            string strNewPath = Server.MapPath(ConfigurationManager.AppSettings["RetiredExecutivePension"].ToString()) + fileName;
+
+            XLWorkbook workBook = new XLWorkbook(strNewPath);
+
+            int sheetIndex = 1; // Use this if you have multiple sheets and want to keep track
+            IXLWorksheet workSheet = workBook.Worksheet(1);
+
+            DataTable dt = new DataTable("Sheet" + sheetIndex); // Create a new DataTable for each worksheet
+            bool firstRow = true;
+
+            foreach (IXLRow row in workSheet.Rows())
             {
-                var extension = objvalid.GetFileExtType(fu_PensionDetails.FileBytes).ToUpper();
-
-                var allowedExtensionsStr = "XLSX,XLS";
-
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+                if (firstRow)
                 {
-                    string filepath = Server.MapPath(ConfigurationManager.AppSettings["RetiredExecutivePension"].ToString());
-                    HttpFileCollection UploadFiles = Request.Files;
-
-                    for (int i = 0; i < UploadFiles.Count; i++)
+                    foreach (IXLCell cell in row.Cells())
                     {
-                        if (UploadFiles.GetKey(i).Contains("fu_PensionDetails"))
-                        {
-                            HttpPostedFile UserPostedFile = UploadFiles[i];
-                            string Extension = Path.GetExtension(UserPostedFile.FileName);
-
-                            if (Extension == ".xlsx" || Extension == ".XLSX")
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                            }
-                            else
-                            {
-                                flagXls = "true";
-                                lblMessage.Visible = true;
-                                lblMessage.Text = "Please select only xlsx file.";
-                            }
-                        }
+                        dt.Columns.Add(cell.Value.ToString());
                     }
+                    firstRow = false;
                 }
                 else
                 {
-                    flagXls = "true";
-                    lblMessage.Visible = true;
-                    lblMessage.Text = "Please select only xlsx file.";
+                    DataRow dataRow = dt.NewRow(); // Create a new DataRow
+                    int i = 0;
+                    foreach (IXLCell cell in row.Cells())
+                    {
+                        dataRow[i] = cell.Value.ToString(); // Assign cell values to the DataRow
+                        i++;
+                    }
+                    dt.Rows.Add(dataRow); // Add the DataRow to the DataTable
                 }
             }
-            else
+
+            ds.Tables.Add(dt); // Add the DataTable to the DataSet
+
+            if (ds.Tables.Count > 0)
             {
-                FileName = string.Empty;
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    string conString = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
+                    BulkInsert(ds.Tables[0], conString);
+                }
             }
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+            lblMessage.Text = ex.Message.ToString();
+            lblMessage.ForeColor = Color.Red;
+            lblMessage.Visible = true;
         }
-        return FileName;
+        finally
+        {
+            ds.Dispose();
+            ds = null;
+        }
+    }
+
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_PensionDetails.FileName))
+    //        {
+    //            var extension = objvalid.GetFileExtType(fu_PensionDetails.FileBytes).ToUpper();
+
+    //            var allowedExtensionsStr = "XLSX,XLS";
+
+    //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //            {
+    //                string filepath = Server.MapPath(ConfigurationManager.AppSettings["RetiredExecutivePension"].ToString());
+    //                HttpFileCollection UploadFiles = Request.Files;
+
+    //                for (int i = 0; i < UploadFiles.Count; i++)
+    //                {
+    //                    if (UploadFiles.GetKey(i).Contains("fu_PensionDetails"))
+    //                    {
+    //                        HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                        if (Extension == ".xlsx" || Extension == ".XLSX")
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                        }
+    //                        else
+    //                        {
+    //                            flagXls = "true";
+    //                            lblMessage.Visible = true;
+    //                            lblMessage.Text = "Please select only xlsx file.";
+    //                        }
+    //                    }
+    //                }
+    //            }
+    //            else
+    //            {
+    //                flagXls = "true";
+    //                lblMessage.Visible = true;
+    //                lblMessage.Text = "Please select only xlsx file.";
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = string.Empty;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+
+    public string InsertFile()
+    {
+        try
+        {
+            if (!fu_PensionDetails.HasFile)
+                return "";
+
+            string savePath = Server.MapPath(
+                ConfigurationManager.AppSettings["RetiredExecutivePension"].ToString()
+            );
+
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
+
+            string storedFileName = SecureUploadHelper.SaveFile(
+                fu_PensionDetails.PostedFile,
+                savePath,
+                new string[] { ".xls", ".xlsx" }, // allowed Excel types
+                5120 // 5 MB limit (adjust if needed)
+            );
+
+            return storedFileName;
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
+
+            ScriptManager.RegisterStartupScript(
+                this,
+                GetType(),
+                "ExcelUploadError",
+                "alert('Invalid or unsafe Excel file. Upload blocked.');",
+                true
+            );
+
+            return "";
+        }
     }
 
     private void BulkInsert(DataTable dt, string conString)
@@ -232,7 +272,7 @@ public partial class OnlinePortal_Control_Upload_Family_Details : System.Web.UI.
             {
                 foreach (DataRow r in dt.Rows)
                 {
-                    if (SecureQueryString.IsQueryStringSecure(r[0].ToString()) == false || SecureQueryString.IsQueryStringSecure(r[1].ToString()) == false )
+                    if (SecureQueryString.IsQueryStringSecure(r[0].ToString()) == false || SecureQueryString.IsQueryStringSecure(r[1].ToString()) == false)
                     {
                         Response.Redirect("../error.aspx", false);
                         Context.ApplicationInstance.CompleteRequest();

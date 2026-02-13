@@ -8,6 +8,7 @@
     <title>Login :: MDL Employee Portal :: Mazagon Dock Shipbuilders Limited</title>
     <%--Added by akash--%>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+
     <link rel="stylesheet" href="../assets/css/custom.css">
     <%--   End--%>
 
@@ -408,7 +409,7 @@
                                     <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                         <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/key.png" />
                                         <asp:TextBox ID="txtPassword" runat="server" Width="400px" Height="40px" class="form-control loginfirld" TextMode="Password" onkeypress="validateKeypressCustom();" TabIndex="2" ValidationGroup="login"
-                                            autocomplete="off" placeholder="Password" aria-describedby="RequiredFieldValidator2"></asp:TextBox>
+                                            autocomplete="off" placeholder="Password" aria-describedby="RequiredFieldValidator2" onpaste="return false;"></asp:TextBox>
                                         <asp:HiddenField ID="HDPassword" runat="server" />
                                         <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please Enter Password" ValidationGroup="login"
                                             ControlToValidate="txtPassword"></asp:RequiredFieldValidator>
@@ -555,7 +556,17 @@
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(msg);
     }
-</script>
+</script>t>
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+    var pwd = document.getElementById("<%= txtPassword.ClientID %>");
+
+    pwd.addEventListener("paste", function(e) { e.preventDefault(); });
+    pwd.addEventListener("copy", function(e) { e.preventDefault(); });
+    pwd.addEventListener("cut", function(e) { e.preventDefault(); });
+});
+    </script>
+
 </html>
 
 

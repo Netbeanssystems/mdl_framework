@@ -573,8 +573,7 @@ public partial class index : System.Web.UI.Page
         {
             vendor.ErrorLog(ex.Message, ex.StackTrace);
         }
-        Fill
-            ();
+        FillCaptcha();
         rand = sHA512Helper.RandomNumber(999999999, 3567532);
         Session["rand"] = rand;
 

@@ -46,7 +46,7 @@ public partial class EmployeePortal_Control_MyDocuments_Add : EmployeePortalAdmi
             {
                 if (Session["User_id"] != null || (Session["Login_cat"] != null))
                 {
-                    GetYearsList();                   
+                    GetYearsList();
                 }
                 else
                 {
@@ -68,31 +68,167 @@ public partial class EmployeePortal_Control_MyDocuments_Add : EmployeePortalAdmi
     #endregion
 
     #region Button Click Events
+    //protected void btn_upload_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+    //        int count = 0;
+
+    //        string Year = ddlYearList.SelectedItem.Text;            
+    //        string filepath = Server.MapPath(ConfigurationManager.AppSettings["Employee_MyDocuments_Uploadfiles"].ToString());
+    //        if (string.IsNullOrEmpty(filepath))
+    //        {
+    //            throw new Exception("File Path Not Found.");
+    //        }
+    //        if (!Directory.Exists(filepath))
+    //        {
+    //            Directory.CreateDirectory(filepath);
+    //        }
+
+    //        if (!Directory.Exists(filepath + "\\" + Year ))
+    //        {
+    //            Directory.CreateDirectory(filepath + "\\" + Year );
+    //        }
+
+    //        HttpFileCollection UploadFiles = Request.Files;
+
+    //        // Create DataTable
+    //        DataTable dtDocuments = new DataTable();
+    //        dtDocuments.Columns.Add("Emp_PNO", typeof(string));
+    //        dtDocuments.Columns.Add("File_Name", typeof(string));
+    //        dtDocuments.Columns.Add("Document_type", typeof(string));
+    //        dtDocuments.Columns.Add("Year", typeof(int));
+    //        dtDocuments.Columns.Add("Added_on", typeof(DateTime));
+    //        dtDocuments.Columns.Add("Mod_on", typeof(DateTime));
+    //        dtDocuments.Columns.Add("Added_Ip", typeof(string));
+    //        dtDocuments.Columns.Add("Mod_Ip", typeof(string));
+    //        dtDocuments.Columns.Add("Del_sts", typeof(string));
+    //        dtDocuments.Columns.Add("Status", typeof(string));
+    //        dtDocuments.Columns.Add("Error", typeof(Int16));
+    //        dtDocuments.Columns.Add("Message", typeof(string));
+
+    //        fileUploadCount = 0;
+    //        for (int i = 0; i < UploadFiles.Count; i++)
+    //        {
+    //            string fileName = fu_UploadFile.FileName;  //Akash
+    //            string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+
+    //            if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+    //            {
+    //                if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                {
+    //                    fileUploadCount += 1;
+    //                    HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                    string FileName = Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                    string newFileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                    string[] file = newFileName.Split('_');
+    //                    string EmployeeId = file[0].ToString();
+    //                    var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+    //                    var allowedExtensionsStr = "PDF";
+    //                    var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //                    if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //                    {
+    //                        string UploadedFileName = "";
+    //                        if (ddltype.SelectedItem.Value == "1")
+    //                        {
+    //                            UploadedFileName = EmployeeId + "_" + Year + "_" + "Confimration_letter.pdf";
+    //                            try
+    //                            {
+    //                                UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
+    //                                dtDocuments.Rows.Add(EmployeeId, UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
+    //                            }
+    //                            catch (Exception ex)
+    //                            {
+    //                                dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
+    //                            }
+    //                        }
+    //                        else if (ddltype.SelectedItem.Value == "2")
+    //                        {
+    //                            UploadedFileName = EmployeeId + "_" + Year + "_" + "Increment_letter.pdf";
+    //                            try
+    //                            {
+    //                                UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
+    //                                dtDocuments.Rows.Add(EmployeeId, UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
+    //                            }
+    //                            catch (Exception ex)
+    //                            {
+    //                                dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
+    //                            }
+    //                        }
+    //                        else if (ddltype.SelectedItem.Value == "3")
+    //                        {
+    //                            UploadedFileName = EmployeeId + "_" + Year + "_" + "Payrevision_letter.pdf";
+    //                            try
+    //                            {
+    //                                UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
+    //                                dtDocuments.Rows.Add(EmployeeId, UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
+    //                            }
+    //                            catch (Exception ex)
+    //                            {
+    //                                dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
+    //                            }
+    //                        }
+    //                        else
+    //                        {
+    //                            dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, "Please select only pdf file.");
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        count++;
+    //                    }
+    //                }
+    //            }
+    //        } 
+    //        if(count == 0) 
+    //        {
+    //            string strMsg = objEmp.EmployeemydocumentsInsertUpdate(dtDocuments);
+    //            if (strMsg == "1")
+    //            {
+    //                Bindgrid();
+    //                lblMessage.Visible = true;
+    //                lblMessage.Text = "Documets uploaded successfully";
+    //            }
+    //            else
+    //            {
+    //                throw new Exception("Something went wrong");
+    //            }
+    //        }
+    //        else
+    //        {
+    //            lblMessage.Visible = true;
+    //            lblMessage.Text = "Invalid File.";
+    //        }
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        lblMessage.Visible = true;
+    //        lblMessage.Text = ex.Message;
+    //    }
+    //}
+
     protected void btn_upload_Click(object sender, EventArgs e)
     {
         try
         {
             int count = 0;
 
-            string Year = ddlYearList.SelectedItem.Text;            
-            string filepath = Server.MapPath(ConfigurationManager.AppSettings["Employee_MyDocuments_Uploadfiles"].ToString());
-            if (string.IsNullOrEmpty(filepath))
-            {
+            string Year = ddlYearList.SelectedItem.Text;
+            string basePath = Server.MapPath(ConfigurationManager.AppSettings["Employee_MyDocuments_Uploadfiles"].ToString());
+
+            if (string.IsNullOrEmpty(basePath))
                 throw new Exception("File Path Not Found.");
-            }
-            if (!Directory.Exists(filepath))
-            {
-                Directory.CreateDirectory(filepath);
-            }
 
-            if (!Directory.Exists(filepath + "\\" + Year ))
-            {
-                Directory.CreateDirectory(filepath + "\\" + Year );
-            }
+            if (!Directory.Exists(basePath))
+                Directory.CreateDirectory(basePath);
 
-            HttpFileCollection UploadFiles = Request.Files;
+            string yearPath = Path.Combine(basePath, Year);
+            if (!Directory.Exists(yearPath))
+                Directory.CreateDirectory(yearPath);
 
-            // Create DataTable
+            HttpFileCollection uploadFiles = Request.Files;
+
             DataTable dtDocuments = new DataTable();
             dtDocuments.Columns.Add("Emp_PNO", typeof(string));
             dtDocuments.Columns.Add("File_Name", typeof(string));
@@ -107,106 +243,125 @@ public partial class EmployeePortal_Control_MyDocuments_Add : EmployeePortalAdmi
             dtDocuments.Columns.Add("Error", typeof(Int16));
             dtDocuments.Columns.Add("Message", typeof(string));
 
-            fileUploadCount = 0;
-            for (int i = 0; i < UploadFiles.Count; i++)
+            for (int i = 0; i < uploadFiles.Count; i++)
             {
-                string fileName = fu_UploadFile.FileName;  //Akash
-                string pattern = @".*\..*\..*"; //Akash, This pattern checks for two or more dots in the filename
+                if (!uploadFiles.GetKey(i).Contains("fu_UploadFile"))
+                    continue;
 
-                if (!System.Text.RegularExpressions.Regex.IsMatch(fileName, pattern)) //Akash
+                HttpPostedFile postedFile = uploadFiles[i];
+
+                // 🔒 Block double extension
+                if (System.Text.RegularExpressions.Regex.IsMatch(postedFile.FileName, @".*\..*\..*"))
                 {
-                    if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                    {
-                        fileUploadCount += 1;
-                        HttpPostedFile UserPostedFile = UploadFiles[i];
-                        string FileName = Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                        string newFileName = Path.GetFileNameWithoutExtension(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                        string[] file = newFileName.Split('_');
-                        string EmployeeId = file[0].ToString();
-                        var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
-                        var allowedExtensionsStr = "PDF";
-                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                        {
-                            string UploadedFileName = "";
-                            if (ddltype.SelectedItem.Value == "1")
-                            {
-                                UploadedFileName = EmployeeId + "_" + Year + "_" + "Confimration_letter.pdf";
-                                try
-                                {
-                                    UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
-                                    dtDocuments.Rows.Add(EmployeeId, UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
-                                }
-                                catch (Exception ex)
-                                {
-                                    dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
-                                }
-                            }
-                            else if (ddltype.SelectedItem.Value == "2")
-                            {
-                                UploadedFileName = EmployeeId + "_" + Year + "_" + "Increment_letter.pdf";
-                                try
-                                {
-                                    UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
-                                    dtDocuments.Rows.Add(EmployeeId, UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
-                                }
-                                catch (Exception ex)
-                                {
-                                    dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
-                                }
-                            }
-                            else if (ddltype.SelectedItem.Value == "3")
-                            {
-                                UploadedFileName = EmployeeId + "_" + Year + "_" + "Payrevision_letter.pdf";
-                                try
-                                {
-                                    UserPostedFile.SaveAs(filepath + "\\" + Year + "\\" + UploadedFileName);
-                                    dtDocuments.Rows.Add(EmployeeId, UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "N", "APP", 0, "");
-                                }
-                                catch (Exception ex)
-                                {
-                                    dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, ex.Message);
-                                }
-                            }
-                            else
-                            {
-                                dtDocuments.Rows.Add("", UploadedFileName, ddltype.SelectedItem.Text, Year, DateTime.Now, DateTime.Now, IpAddress(), IpAddress(), "Y", "APP", 1, "Please select only pdf file.");
-                            }
-                        }
-                        else
-                        {
-                            count++;
-                        }
-                    }
+                    count++;
+                    continue;
                 }
-            } 
-            if(count == 0) 
+
+                string originalName = Path.GetFileNameWithoutExtension(postedFile.FileName);
+                string[] parts = originalName.Split('_');
+
+                if (parts.Length == 0)
+                {
+                    count++;
+                    continue;
+                }
+
+                string employeeId = parts[0];
+                string documentType = ddltype.SelectedItem.Text;
+                string storedFileName = "";
+
+                try
+                {
+                    // 🔒 Central secure upload
+                    string tempFileName = SecureUploadHelper.SaveFile(
+                        postedFile,
+                        yearPath,
+                        new[] { ".pdf" },
+                        2048 // 2 MB
+                    );
+
+                    // Rename AFTER validation
+                    if (ddltype.SelectedItem.Value == "1")
+                        storedFileName = $"{employeeId}_{Year}_Confimration_letter.pdf";
+                    else if (ddltype.SelectedItem.Value == "2")
+                        storedFileName = $"{employeeId}_{Year}_Increment_letter.pdf";
+                    else if (ddltype.SelectedItem.Value == "3")
+                        storedFileName = $"{employeeId}_{Year}_Payrevision_letter.pdf";
+                    else
+                    {
+                        File.Delete(Path.Combine(yearPath, tempFileName));
+                        count++;
+                        continue;
+                    }
+
+                    File.Move(
+                        Path.Combine(yearPath, tempFileName),
+                        Path.Combine(yearPath, storedFileName)
+                    );
+
+                    dtDocuments.Rows.Add(
+                        employeeId,
+                        storedFileName,
+                        documentType,
+                        Convert.ToInt32(Year),
+                        DateTime.Now,
+                        DateTime.Now,
+                        IpAddress(),
+                        IpAddress(),
+                        "N",
+                        "APP",
+                        0,
+                        ""
+                    );
+                }
+                catch (Exception ex)
+                {
+                    dtDocuments.Rows.Add(
+                        "",
+                        "",
+                        documentType,
+                        Convert.ToInt32(Year),
+                        DateTime.Now,
+                        DateTime.Now,
+                        IpAddress(),
+                        IpAddress(),
+                        "Y",
+                        "APP",
+                        1,
+                        ex.Message
+                    );
+                    count++;
+                }
+            }
+
+            if (count == 0)
             {
-                string strMsg = objEmp.EmployeemydocumentsInsertUpdate(dtDocuments);
-                if (strMsg == "1")
+                string result = objEmp.EmployeemydocumentsInsertUpdate(dtDocuments);
+                if (result == "1")
                 {
                     Bindgrid();
                     lblMessage.Visible = true;
-                    lblMessage.Text = "Documets uploaded successfully";
+                    lblMessage.Text = "Documents uploaded successfully";
                 }
                 else
                 {
-                    throw new Exception("Something went wrong");
+                    throw new Exception("Database operation failed");
                 }
             }
             else
             {
                 lblMessage.Visible = true;
-                lblMessage.Text = "Invalid File.";
+                lblMessage.Text = "One or more files were invalid or unsafe.";
             }
-           
         }
         catch (Exception ex)
         {
             lblMessage.Visible = true;
             lblMessage.Text = ex.Message;
+            showError(ex.ToString());
         }
     }
+
     #endregion
 
     #region Common Functions
@@ -220,7 +375,7 @@ public partial class EmployeePortal_Control_MyDocuments_Add : EmployeePortalAdmi
         }
         ddlYearList.Items.FindByText(year.ToString()).Selected = true;
     }
-    
+
 
     private bool Check_SQL_Injection()
     {
@@ -481,8 +636,8 @@ public partial class EmployeePortal_Control_MyDocuments_Add : EmployeePortalAdmi
     private void Bindgrid()
     {
         try
-        {                    
-            object[] insertdata = new object[2];            
+        {
+            object[] insertdata = new object[2];
             insertdata[0] = Search();
             DataSet ds = objEmp.GetEmployeemydocumentsDetailsByWhereClause(insertdata);
 
@@ -522,8 +677,8 @@ public partial class EmployeePortal_Control_MyDocuments_Add : EmployeePortalAdmi
     {
         string where = "";
         try
-        {            
-            string Year = ddlYearList.SelectedItem.Text;            
+        {
+            string Year = ddlYearList.SelectedItem.Text;
             where += " dbo_mdl.tbl_Employee_mydocuments.Del_Sts='N' and dbo_mdl.tbl_Employee_mydocuments.[Year]=" + Year + "";
             if (ddltype.SelectedItem.Value.ToString() != "0")
             {

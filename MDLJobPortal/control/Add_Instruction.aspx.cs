@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -92,75 +93,110 @@ public partial class MDLJobPortal_control_Add_Instruction : JobPortalAdminSessio
             showError(ex.ToString());
         }
     }
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
+    //        {
+    //            var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+
+    //            var allowedExtensionsStr = "PDF,DOC,DOCX";
+
+    //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //            {
+    //                string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/Documents/");
+    //                HttpFileCollection UploadFiles = Request.Files;
+    //                for (int i = 0; i < UploadFiles.Count; i++)
+    //                {
+    //                    if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                    {
+    //                        HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                        string Extension = System.IO.Path.GetExtension(UserPostedFile.FileName);
+    //                        if (Extension == ".pdf" || Extension == ".PDF" ||
+    //                            Extension == ".doc" || Extension == ".DOC" ||
+    //                            Extension == ".docx" || Extension == ".DOCX")
+    //                        {
+    //                            if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 3072000)
+    //                            {
+    //                                DateTime dt = DateTime.Now;
+    //                                string date = dt.ToString();
+    //                                date = date.ToString().Replace("/", "");
+    //                                date = date.ToString().Replace(":", "");
+    //                                date = date.ToString().Replace(" ", "");
+    //                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                            }
+    //                            else
+    //                            {
+    //                                flag = "true";
+    //                                lblMessage.Visible = true;
+    //                                lblMessage.Text = "Instructions File Size Limit Exceeds 3 MB";
+    //                            }
+    //                        }
+    //                        else
+    //                        {
+    //                            flag = "true";
+    //                            lblMessage.Visible = true;
+    //                            lblMessage.Text = "Please select only  pdf, doc, docx file.";
+    //                        }
+    //                    }
+    //                }
+    //            }
+    //            else {
+    //                flag = "true";
+    //                lblMessage.Visible = true;
+    //                lblMessage.Text = "Please select only  pdf, doc, docx file.";
+    //            }
+    //        }
+    //        else
+    //        {
+    //            FileName = "";
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+
     public string InsertFile()
     {
-        string FileName = "";
         try
         {
-            if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
-            {
-                var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+            if (!fu_UploadFile.HasFile)
+                return "";
 
-                var allowedExtensionsStr = "PDF,DOC,DOCX";
+            string savePath = Server.MapPath("~/MDLJobPortal/writereaddata/Documents/");
 
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
 
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                {
-                    string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/Documents/");
-                    HttpFileCollection UploadFiles = Request.Files;
-                    for (int i = 0; i < UploadFiles.Count; i++)
-                    {
-                        if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                        {
-                            HttpPostedFile UserPostedFile = UploadFiles[i];
-                            string Extension = System.IO.Path.GetExtension(UserPostedFile.FileName);
-                            if (Extension == ".pdf" || Extension == ".PDF" ||
-                                Extension == ".doc" || Extension == ".DOC" ||
-                                Extension == ".docx" || Extension == ".DOCX")
-                            {
-                                if (UserPostedFile.ContentLength >= 0 && UserPostedFile.ContentLength < 3072000)
-                                {
-                                    DateTime dt = DateTime.Now;
-                                    string date = dt.ToString();
-                                    date = date.ToString().Replace("/", "");
-                                    date = date.ToString().Replace(":", "");
-                                    date = date.ToString().Replace(" ", "");
-                                    FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                    UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                                }
-                                else
-                                {
-                                    flag = "true";
-                                    lblMessage.Visible = true;
-                                    lblMessage.Text = "Instructions File Size Limit Exceeds 3 MB";
-                                }
-                            }
-                            else
-                            {
-                                flag = "true";
-                                lblMessage.Visible = true;
-                                lblMessage.Text = "Please select only  pdf, doc, docx file.";
-                            }
-                        }
-                    }
-                }
-                else {
-                    flag = "true";
-                    lblMessage.Visible = true;
-                    lblMessage.Text = "Please select only  pdf, doc, docx file.";
-                }
-            }
-            else
-            {
-                FileName = "";
-            }
+            //  Central secure upload
+            string storedFileName = SecureUploadHelper.SaveFile(
+                fu_UploadFile.PostedFile,
+                savePath,
+                new string[] { ".pdf", ".doc", ".docx" },
+                3072 // 3 MB
+            );
+
+            return storedFileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            flag = "true";
+            lblMessage.Visible = true;
+            lblMessage.Text = "Invalid or unsafe document. Upload blocked.";
+
+            return "";
         }
-        return FileName;
     }
 
     public void BindJobList()

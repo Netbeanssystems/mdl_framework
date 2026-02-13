@@ -184,68 +184,138 @@ public partial class control_AddINDNotification : System.Web.UI.Page
                 return;
             }
 
-            HttpFileCollection hfc = Request.Files;
+            //HttpFileCollection hfc = Request.Files;
 
-            Random objrandom = new Random();
+            //Random objrandom = new Random();
+            //string PDF_XML = "<ROOT>";
+
+            //for (int Index = 0; Index < GridView1.Rows.Count; Index++)
+            //{
+            //    TextBox txtTitle = (TextBox)GridView1.Rows[Index].FindControl("txtTitle");
+            //    if (!string.IsNullOrEmpty(txtTitle.ToString()))
+            //    {
+            //        FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
+            //        if (fuTitleFile.HasFile)
+            //        {
+            //            string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
+            //            var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
+            //            //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
+
+            //            var allowedExtensionsStr = "PDF";
+
+            //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+            //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension)) {
+            //                DateTime dt = DateTime.Now;
+            //                int mil = dt.Millisecond;
+            //                string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
+            //                fname += dt.ToString().Replace("/", "");
+            //                fname = fname.ToString().Replace(":", "");
+            //                fname = fname.ToString().Replace(" ", "");
+            //                fname = fname + act_file.Replace(" ", "");
+            //                fname = fname.Replace("&", "and");
+            //                PDF_XML += "<pdf Document_Name='" + RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() + "' Document_PDF='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
+            //                fuTitleFile.SaveAs(Server.MapPath("../writereaddata/tenders\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
+
+
+            //                //    string extenssion = System.IO.Path.GetExtension(act_file);
+            //                //extenssion = extenssion.Trim('.');
+            //                //if (extenssion.ToLower() != "pdf")
+            //                //{
+            //                //HttpContext.Current.Response.Redirect("~/Error.aspx", false);
+            //                //return;
+
+
+            //            }
+            //            else
+            //            {
+            //                count++;
+            //                ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
+
+            //            }
+
+
+            //        }
+            //        else
+            //        {
+            //            divError.InnerText = "Please select file";
+            //        }
+            //    }
+            //    else
+            //    {
+            //        divError.InnerText = "Please select document title.";
+            //    }
+            //}
+            //PDF_XML += "</ROOT>";
+
             string PDF_XML = "<ROOT>";
 
             for (int Index = 0; Index < GridView1.Rows.Count; Index++)
             {
-                TextBox txtTitle = (TextBox)GridView1.Rows[Index].FindControl("txtTitle");
-                if (!string.IsNullOrEmpty(txtTitle.ToString()))
+                TextBox txtTitle =
+                    (TextBox)GridView1.Rows[Index].FindControl("txtTitle");
+
+                if (txtTitle == null || string.IsNullOrWhiteSpace(txtTitle.Text))
                 {
-                    FileUpload fuTitleFile = (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
-                    if (fuTitleFile.HasFile)
-                    {
-                        string act_file = System.IO.Path.GetFileName(fuTitleFile.FileName);
-                        var extension = objvalid.GetFileExtType(fuTitleFile.FileBytes).ToUpper();
-                        //  var allowedExtensionsStr = ConfigurationManager.AppSettings["AllowedFileExtensions"].ToString();
-
-                        var allowedExtensionsStr = "PDF";
-
-                        var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                        if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension)) {
-                            DateTime dt = DateTime.Now;
-                            int mil = dt.Millisecond;
-                            string fname = objrandom.Next(1000).ToString() + dt.Millisecond.ToString();
-                            fname += dt.ToString().Replace("/", "");
-                            fname = fname.ToString().Replace(":", "");
-                            fname = fname.ToString().Replace(" ", "");
-                            fname = fname + act_file.Replace(" ", "");
-                            fname = fname.Replace("&", "and");
-                            PDF_XML += "<pdf Document_Name='" + RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() + "' Document_PDF='" + RemoveSpecialChars(fname.Replace("'", "")).Trim() + "'></pdf>";
-                            fuTitleFile.SaveAs(Server.MapPath("../writereaddata/tenders\\") + RemoveSpecialChars(fname.Replace("'", "")).Trim());
-
-
-                            //    string extenssion = System.IO.Path.GetExtension(act_file);
-                            //extenssion = extenssion.Trim('.');
-                            //if (extenssion.ToLower() != "pdf")
-                            //{
-                            //HttpContext.Current.Response.Redirect("~/Error.aspx", false);
-                            //return;
-
-
-                        }
-                        else
-                        {
-                            count++;
-                            ScriptManager.RegisterStartupScript(this, GetType(), "FixMenus", "alert('Please upload a valid file')", true);
-
-                        }
-
-
-                    }
-                    else
-                    {
-                        divError.InnerText = "Please select file";
-                    }
+                    ScriptManager.RegisterStartupScript(
+                        this,
+                        GetType(),
+                        "NoTitleTender",
+                        "alert('Please select document title.');",
+                        true
+                    );
+                    return;
                 }
-                else
+
+                FileUpload fuTitleFile =
+                    (FileUpload)GridView1.Rows[Index].FindControl("fuTitleFile");
+
+                if (fuTitleFile == null || !fuTitleFile.HasFile)
                 {
-                    divError.InnerText = "Please select document title.";
+                    ScriptManager.RegisterStartupScript(
+                        this,
+                        GetType(),
+                        "NoFileTender",
+                        "alert('Please select PDF file.');",
+                        true
+                    );
+                    return;
+                }
+
+                try
+                {
+                    // 🔒 Upload path (UNCHANGED)
+                    string uploadPath = Server.MapPath("../writereaddata/tenders/");
+
+                    // 🔒 COMMON METHOD CALL
+                    string safeFileName = SecureUploadHelper.SaveFile(
+                        fuTitleFile.PostedFile,
+                        uploadPath,
+                        new[] { ".pdf" },   // allowed extensions
+                        1024                // size in KB
+                    );
+
+                    // 🔒 XML uses SAFE filename only
+                    PDF_XML += "<pdf Document_Name='" +
+                               RemoveSpecialChars(txtTitle.Text.Replace("'", "")).Trim() +
+                               "' Document_PDF='" +
+                               safeFileName +
+                               "'></pdf>";
+                }
+                catch
+                {
+                    ScriptManager.RegisterStartupScript(
+                        this,
+                        GetType(),
+                        "InvalidTenderPdf",
+                        "alert('Invalid or corrupted PDF file.');",
+                        true
+                    );
+                    return;
                 }
             }
+
             PDF_XML += "</ROOT>";
+
 
             object[] insertdata = new object[20];
             if (ddlCategory.SelectedValue != "0" && count == 0)

@@ -191,7 +191,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 lbtnRejectAcceptCandidate.Visible = false;
                 lbtnWtUserNamePaswordNE.Visible = true;
             }
-			else if (ddlUplaodType.SelectedValue.ToString() == "9")
+            else if (ddlUplaodType.SelectedValue.ToString() == "9")
             {
                 lbtnPIMarks.Visible = false;
                 lbtnWtMarks.Visible = false;
@@ -753,137 +753,174 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
         }
     }
 
+    //public string InsertFile()
+    //{
+    //    string FileName = "";
+    //    try
+    //    {
+    //        if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
+    //        {
+    //            var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+
+    //            var allowedExtensionsStr = "XLSX,XLS";
+
+    //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+
+    //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //            {
+    //                string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/ShortlistCandidate/");
+    //                HttpFileCollection UploadFiles = Request.Files;
+
+    //                for (int i = 0; i < UploadFiles.Count; i++)
+    //                {
+    //                    if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
+    //                    {
+    //                        HttpPostedFile UserPostedFile = UploadFiles[i];
+    //                        string Extension = Path.GetExtension(UserPostedFile.FileName);
+
+    //                        if (Extension == ".xlsx" || Extension == ".XLSX")
+    //                        {
+    //                            DateTime dt = DateTime.Now;
+    //                            string date = dt.ToString();
+    //                            date = date.ToString().Replace("/", "");
+    //                            date = date.ToString().Replace(":", "");
+    //                            date = date.ToString().Replace(" ", "");
+    //                            FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
+    //                            UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
+    //                        }
+    //                        else
+    //                        {
+    //                            flagXls = "true";
+    //                            lblMessage.Visible = true;
+    //                            lblMessage.Text = "Please select only xlsx file.";
+    //                        }
+
+    //                    }
+    //                }
+    //            }
+    //            else {
+    //                flagXls = "true";
+    //                lblMessage.Visible = true;
+    //                lblMessage.Text = "Please select only xlsx file.";
+    //            }           
+    //        }
+    //        else
+    //        {
+
+    //            FileName = hfflagXls.Value;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //    return FileName;
+    //}
+
+
+
+
     public string InsertFile()
     {
-        string FileName = "";
         try
         {
-            if (!string.IsNullOrEmpty(fu_UploadFile.FileName))
-            {
-                var extension = objvalid.GetFileExtType(fu_UploadFile.FileBytes).ToUpper();
+            if (!fu_UploadFile.HasFile)
+                return hfflagXls.Value;
 
-                var allowedExtensionsStr = "XLSX,XLS";
+            string savePath = Server.MapPath("~/MDLJobPortal/writereaddata/ShortlistCandidate/");
 
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+            if (!Directory.Exists(savePath))
+                Directory.CreateDirectory(savePath);
 
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                {
-                    string filepath = Server.MapPath("~/MDLJobPortal/writereaddata/ShortlistCandidate/");
-                    HttpFileCollection UploadFiles = Request.Files;
+            //  Central secure upload (ONLY XLS / XLSX)
+            string storedFileName = SecureUploadHelper.SaveFile(
+                fu_UploadFile.PostedFile,
+                savePath,
+                new string[] { ".xls", ".xlsx" },
+                2048 // 2 MB (change if required)
+            );
 
-                    for (int i = 0; i < UploadFiles.Count; i++)
-                    {
-                        if (UploadFiles.GetKey(i).Contains("fu_UploadFile"))
-                        {
-                            HttpPostedFile UserPostedFile = UploadFiles[i];
-                            string Extension = Path.GetExtension(UserPostedFile.FileName);
-
-                            if (Extension == ".xlsx" || Extension == ".XLSX")
-                            {
-                                DateTime dt = DateTime.Now;
-                                string date = dt.ToString();
-                                date = date.ToString().Replace("/", "");
-                                date = date.ToString().Replace(":", "");
-                                date = date.ToString().Replace(" ", "");
-                                FileName = date + "_" + System.IO.Path.GetFileName(UserPostedFile.FileName.ToString().Replace(" ", ""));
-                                UserPostedFile.SaveAs(filepath + "\\" + FileName.ToString());
-                            }
-                            else
-                            {
-                                flagXls = "true";
-                                lblMessage.Visible = true;
-                                lblMessage.Text = "Please select only xlsx file.";
-                            }
-
-                        }
-                    }
-                }
-                else {
-                    flagXls = "true";
-                    lblMessage.Visible = true;
-                    lblMessage.Text = "Please select only xlsx file.";
-                }           
-            }
-            else
-            {
-
-                FileName = hfflagXls.Value;
-            }
+            return storedFileName;
         }
         catch (Exception ex)
         {
             showError(ex.ToString());
+
+            flagXls = "true";
+            lblMessage.Visible = true;
+            lblMessage.Text = "Invalid or unsafe Excel file. Upload blocked.";
+
+            return hfflagXls.Value;
         }
-        return FileName;
     }
 
     #region File Import & Bulk Insert Code
 
     protected void ImportData()
-	{
-		DataSet ds = new DataSet();
-		string table = "";
-		try
-		{
-			string strNewPath = Server.MapPath(ConfigurationManager.AppSettings["UploadFilePath"].ToString()) + fileName;
+    {
+        DataSet ds = new DataSet();
+        string table = "";
+        try
+        {
+            string strNewPath = Server.MapPath(ConfigurationManager.AppSettings["UploadFilePath"].ToString()) + fileName;
 
-			XLWorkbook workBook = new XLWorkbook(strNewPath);
+            XLWorkbook workBook = new XLWorkbook(strNewPath);
 
-			int sheetIndex = 1; // Use this if you have multiple sheets and want to keep track
-			IXLWorksheet workSheet = workBook.Worksheet(1);
+            int sheetIndex = 1; // Use this if you have multiple sheets and want to keep track
+            IXLWorksheet workSheet = workBook.Worksheet(1);
 
-			DataTable dt = new DataTable("Sheet" + sheetIndex); // Create a new DataTable for each worksheet
-			bool firstRow = true;
+            DataTable dt = new DataTable("Sheet" + sheetIndex); // Create a new DataTable for each worksheet
+            bool firstRow = true;
 
-			foreach (IXLRow row in workSheet.Rows())
-			{
-				if (firstRow)
-				{
-					foreach (IXLCell cell in row.Cells())
-					{
-						dt.Columns.Add(cell.Value.ToString());
-					}
-					firstRow = false;
-				}
-				else
-				{
-					DataRow dataRow = dt.NewRow(); // Create a new DataRow
-					int i = 0;
-					foreach (IXLCell cell in row.Cells())
-					{
-						dataRow[i] = cell.Value.ToString(); // Assign cell values to the DataRow
-						i++;
-					}
-					dt.Rows.Add(dataRow); // Add the DataRow to the DataTable
-				}
-			}
+            foreach (IXLRow row in workSheet.Rows())
+            {
+                if (firstRow)
+                {
+                    foreach (IXLCell cell in row.Cells())
+                    {
+                        dt.Columns.Add(cell.Value.ToString());
+                    }
+                    firstRow = false;
+                }
+                else
+                {
+                    DataRow dataRow = dt.NewRow(); // Create a new DataRow
+                    int i = 0;
+                    foreach (IXLCell cell in row.Cells())
+                    {
+                        dataRow[i] = cell.Value.ToString(); // Assign cell values to the DataRow
+                        i++;
+                    }
+                    dt.Rows.Add(dataRow); // Add the DataRow to the DataTable
+                }
+            }
 
-			ds.Tables.Add(dt); // Add the DataTable to the DataSet
+            ds.Tables.Add(dt); // Add the DataTable to the DataSet
 
-			if (ds.Tables.Count > 0)
-			{
-				if (ds.Tables[0].Rows.Count > 0)
-				{
-					string conString = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
-					BulkInsert(ds.Tables[0], table, conString);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			showError(ex.ToString());
+            if (ds.Tables.Count > 0)
+            {
+                if (ds.Tables[0].Rows.Count > 0)
+                {
+                    string conString = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
+                    BulkInsert(ds.Tables[0], table, conString);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            showError(ex.ToString());
             //	lblMessage.Text = ex.Message.ToString();
             lblMessage.Text = "Fill data in correct format";
 
             lblMessage.ForeColor = Color.Red;
-			lblMessage.Visible = true;
-		}
-		finally
-		{
-			ds.Dispose();
-			ds = null;
-		}
-	}
+            lblMessage.Visible = true;
+        }
+        finally
+        {
+            ds.Dispose();
+            ds = null;
+        }
+    }
 
     private void BulkInsert(DataTable dt, string table, string conString)
     {
@@ -937,7 +974,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                     conn.Open();
                     foreach (DataRow r in dt.Rows)
                     {
-                     
+
 
 
 
@@ -1124,7 +1161,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                                 {
                                     string _query = " select top 1 stdComment_Id from  dbo_mdl.tbl_mst_stdComments where stdComment_name='" + r[4].ToString().Trim() + "' ";
                                     DataSet ds_std_comment = objdal.ExecDataSet(_query);
-                                    if (ds_std_comment.Tables[0].Rows.Count>0)
+                                    if (ds_std_comment.Tables[0].Rows.Count > 0)
                                     {
                                         cmd.Parameters.AddWithValue("@Standard_comment", ds_std_comment.Tables[0].Rows[0]["stdComment_Id"].ToString());
                                     }
@@ -1137,7 +1174,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                                 {
                                     cmd.Parameters.AddWithValue("@Standard_comment", r[4]);
                                 }
-                                if (r[5].ToString().Trim()=="Y")
+                                if (r[5].ToString().Trim() == "Y")
                                 {
                                     cmd.Parameters.AddWithValue("@IsAccepted", "Y");
                                     cmd.Parameters.AddWithValue("@sh_wt", "Y");
@@ -1166,7 +1203,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                                 UniqueIDs += r[0].ToString() + ",";
                             }
                         }
-                        else if(ddlUplaodType.SelectedValue.ToString() == "8")
+                        else if (ddlUplaodType.SelectedValue.ToString() == "8")
                         {
                             if (r[0].ToString() != "" && r[1].ToString() != "" && r[2].ToString() != "" && r[3].ToString() != "" && r[4].ToString() != "" && r[5].ToString() != "" && r[6].ToString() != "" && r[7].ToString() != "" && r[8].ToString() != "" && r[9].ToString() != "" && r[10].ToString() != "" && r[11].ToString() != "" && r[12].ToString() != "")
                             {
@@ -1180,7 +1217,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                                 cmd.Parameters.AddWithValue("@password", r[3]);
                                 cmd.Parameters.AddWithValue("@roll_no", r[4]);
                                 cmd.Parameters.AddWithValue("@wt_date", r[5]);
-                                cmd.Parameters.AddWithValue("@wt_time", r[6].ToString().Replace("_",":"));
+                                cmd.Parameters.AddWithValue("@wt_time", r[6].ToString().Replace("_", ":"));
                                 cmd.Parameters.AddWithValue("@wt_City", r[7]);
                                 cmd.Parameters.AddWithValue("@wt_venue", r[8]);
                                 cmd.Parameters.AddWithValue("@wt_street1", r[9]);
@@ -1220,7 +1257,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
 
                                 SqlCommand cmd = new SqlCommand("usp_WTE_Testmarks  ", conn);
                                 cmd.CommandType = CommandType.StoredProcedure;
-                                
+
                                 cmd.Parameters.AddWithValue("@jobRegNum", r[0]);
                                 cmd.Parameters.AddWithValue("@Name", r[1]);
                                 cmd.Parameters.AddWithValue("@Oln_WritternMarks", r[2]);
@@ -1228,22 +1265,22 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                                 cmd.Parameters.AddWithValue("@Exp_Marks", r[4]);
                                 cmd.Parameters.AddWithValue("@Final_Marks", r[5]);
                                 cmd.Parameters.AddWithValue("@Category", ddlCategory.SelectedValue);
-                                cmd.Parameters.AddWithValue("@JobList",ddlJobList.SelectedValue);
+                                cmd.Parameters.AddWithValue("@JobList", ddlJobList.SelectedValue);
                                 cmd.Parameters.AddWithValue("@Uplaodtype", ddlUplaodType.SelectedValue);
                                 cmd.ExecuteNonQuery();
 
-								//
-								// Shortlist_Wt_mail(r[1].ToString());
-								//
-								obj_canaudit.JobId = ddlJobList.SelectedValue;
-								obj_canaudit.Can_id = r[1].ToString();
-								obj_canaudit.User_id = Session["User_id"].ToString();
-								obj_canaudit.Action = "Shortlisted for Written test";
-								obj_canaudit.Inserttbl_Candidate_Audit_Trail();
-								#endregion
+                                //
+                                // Shortlist_Wt_mail(r[1].ToString());
+                                //
+                                obj_canaudit.JobId = ddlJobList.SelectedValue;
+                                obj_canaudit.Can_id = r[1].ToString();
+                                obj_canaudit.User_id = Session["User_id"].ToString();
+                                obj_canaudit.Action = "Shortlisted for Written test";
+                                obj_canaudit.Inserttbl_Candidate_Audit_Trail();
+                                #endregion
 
-							}
-							else
+                            }
+                            else
                             {
                                 lblMessage.Text = "Fill data in correct format";
                                 lblMessage.ForeColor = Color.Red;
@@ -1258,7 +1295,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
 
                     if (UniqueIDs == "")
                     {
-                       // RejectedCandidateMail();
+                        // RejectedCandidateMail();
 
                         if (ddlUplaodType.SelectedValue.ToString() == "1" || ddlUplaodType.SelectedValue.ToString() == "8")
                         {
@@ -1324,7 +1361,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 {
                     for (int i = 0; i < dsWt.Tables[0].Rows.Count; i++)
                     {
-                       //  Rejected_Wt_mail(dsWt.Tables[0].Rows[i]["Job_reg_No"].ToString());
+                        //  Rejected_Wt_mail(dsWt.Tables[0].Rows[i]["Job_reg_No"].ToString());
 
                         obj_canaudit.JobId = ddlJobList.SelectedValue;
                         obj_canaudit.Can_id = dsWt.Tables[0].Rows[i]["Job_reg_No"].ToString();
@@ -1351,7 +1388,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 {
                     for (int i = 0; i < dsWt.Tables[0].Rows.Count; i++)
                     {
-                      //  Rejected_PI_mail(dsWt.Tables[0].Rows[i]["Job_reg_No"].ToString());
+                        //  Rejected_PI_mail(dsWt.Tables[0].Rows[i]["Job_reg_No"].ToString());
                         obj_canaudit.JobId = ddlJobList.SelectedValue;
                         obj_canaudit.Can_id = dsWt.Tables[0].Rows[i]["Job_reg_No"].ToString();
                         obj_canaudit.User_id = Session["User_id"].ToString();
@@ -1373,7 +1410,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                     {
                         for (int i = 0; i < dsPI_Rejected.Tables[0].Rows.Count; i++)
                         {
-                           // Rejected_PI_mail(dsPI_Rejected.Tables[0].Rows[i]["Job_reg_No"].ToString());
+                            // Rejected_PI_mail(dsPI_Rejected.Tables[0].Rows[i]["Job_reg_No"].ToString());
                             obj_canaudit.JobId = ddlJobList.SelectedValue;
                             obj_canaudit.Can_id = dsPI_Rejected.Tables[0].Rows[i]["Job_reg_No"].ToString();
                             obj_canaudit.User_id = Session["User_id"].ToString();
@@ -1428,7 +1465,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 {
                     Address += ds.Tables[0].Rows[0]["wt_street4"].ToString() + " ,";
                 }
-                Address= Address.TrimEnd(',');
+                Address = Address.TrimEnd(',');
                 string FullName = ds.Tables[0].Rows[0]["salutation"].ToString() + " " + ds.Tables[0].Rows[0]["first_name"].ToString() + " " + ds.Tables[0].Rows[0]["middle_name"].ToString() + " " + ds.Tables[0].Rows[0]["last_name"].ToString();
                 string to = ds.Tables[0].Rows[0]["primary_email"].ToString().Trim();
 
@@ -1436,12 +1473,12 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 string from = ConfigurationManager.AppSettings["from"].ToString();
 
 
-                if (ddlCategory.SelectedValue.ToString()=="N")
+                if (ddlCategory.SelectedValue.ToString() == "N")
                 {
-                      cc = ConfigurationManager.AppSettings["MDLNonexecutive"].ToString();
-                      from = ConfigurationManager.AppSettings["MDLNonexecutive"].ToString();
+                    cc = ConfigurationManager.AppSettings["MDLNonexecutive"].ToString();
+                    from = ConfigurationManager.AppSettings["MDLNonexecutive"].ToString();
                 }
-                string subject = "Written Test Schedule for “"+ ds.Tables[0].Rows[0]["Job_title"].ToString() + "” – “"+ ds.Tables[0].Rows[0]["Job_reg_No"].ToString() + "”";
+                string subject = "Written Test Schedule for “" + ds.Tables[0].Rows[0]["Job_title"].ToString() + "” – “" + ds.Tables[0].Rows[0]["Job_reg_No"].ToString() + "”";
 
                 StringBuilder Message = new StringBuilder();
                 Message.Append("<font color='#00008A' size='2'><table width='100%' border='0' cellspacing='0' cellpadding='0'><tr><td valign='top'>");
@@ -1471,7 +1508,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 //objdal.sendMail(to, from, Message.ToString(), subject, cc);
 
                 objdal.sendMail_Online(to, from, Message.ToString(), subject, cc);
-                
+
 
             }
         }
@@ -1525,7 +1562,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 strbody += " </td></tr></table></font>";
                 //  objdal.sendMail(to, from, strbody, subject, cc);
 
-                 objdal.sendMail_Online(to, from, strbody, subject, cc);
+                objdal.sendMail_Online(to, from, strbody, subject, cc);
             }
         }
         catch (Exception ex)
@@ -1555,7 +1592,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 Message += " <tr><td>Reporting Time </td><td>:" + ds.Tables[0].Rows[0]["PI_time"].ToString() + "</td> </tr>";
                 Message += "<tr> <td>Venue </td><td>:" + ds.Tables[0].Rows[0]["PI_venue"].ToString() + "," + ds.Tables[0].Rows[0]["PI_City"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street1"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street2"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street3"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street4"].ToString() + "</td></tr>";
                 Message += " </table> ";
-               // Message += "<br/> Venue  :" + ds.Tables[0].Rows[0]["PI_venue"].ToString() + "," + ds.Tables[0].Rows[0]["PI_City"].ToString() + ds.Tables[0].Rows[0]["PI_street1"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street2"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street3"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street4"].ToString() + ".";
+                // Message += "<br/> Venue  :" + ds.Tables[0].Rows[0]["PI_venue"].ToString() + "," + ds.Tables[0].Rows[0]["PI_City"].ToString() + ds.Tables[0].Rows[0]["PI_street1"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street2"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street3"].ToString() + "," + ds.Tables[0].Rows[0]["PI_street4"].ToString() + ".";
                 Message += "<br/><br/> It is pertinent to mention that call letters will neither be emailed nor sent through ";
                 Message += " Courier/ Postal Services. Therefore, you are advised to download the call letter and instructions for ";
                 Message += " the Personal Interview from logging into MDL Online Application System.";
@@ -1612,7 +1649,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
                 string PrimaryEmail = ds.Tables[0].Rows[0]["primary_email"].ToString().Trim();
                 string Message = "";
                 Message = " This has reference to your application " + ds.Tables[0].Rows[0]["Job_reg_No"].ToString() + " for the post of " + ds.Tables[0].Rows[0]["Job_title"].ToString() + " in MDL against Advt. No." + ds.Tables[0].Rows[0]["Advertisement_no"].ToString();
-                Message += ".<br/><br/>We are unable to process your candidature further owing to following reason;<br/><br/> <b>“" + ds.Tables[0].Rows[0]["stdComment_name"].ToString().ToUpper()+ "”";
+                Message += ".<br/><br/>We are unable to process your candidature further owing to following reason;<br/><br/> <b>“" + ds.Tables[0].Rows[0]["stdComment_name"].ToString().ToUpper() + "”";
                 Message += "</b> <br/><br/> In case of any discrepancy in the reason for not eligible, the same may be brought to our notice within 10 days in reply to this email failing which the reason for not eligible as informed above shall be treated as final.";
                 string FullName = ds.Tables[0].Rows[0]["salutation"].ToString() + " " + ds.Tables[0].Rows[0]["first_name"].ToString() + " " + ds.Tables[0].Rows[0]["middle_name"].ToString() + " " + ds.Tables[0].Rows[0]["last_name"].ToString();
                 string to = ds.Tables[0].Rows[0]["primary_email"].ToString().Trim();
@@ -1631,7 +1668,7 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
 
                 strbody = "<font size=\"3\" color=\"#000000\"><table style=\"font-family:'Bookman Old Style';color:#000000;\" width='100%' border='0' cellspacing='0' cellpadding='0'><tr><td valign='top'>";
                 strbody += "<b>" + FullName + ",</b><br/><br/>" + Message + "";
-            
+
 
                 if (ddlCategory.SelectedValue.ToString() == "N")
                 {
@@ -1852,8 +1889,8 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
             showError(ex.ToString());
         }
     }
-	
-	protected void lbtnWtTradeEM_Click(object sender, EventArgs e)
+
+    protected void lbtnWtTradeEM_Click(object sender, EventArgs e)
     {
         try
         {
@@ -1936,158 +1973,158 @@ public partial class MDLJobPortal2016_control_upload_data : JobPortalAdminSessio
             showError(ex.ToString());
         }
     }
-	
-	protected void btnSend_Click(object sender, EventArgs e)
-	{
-		lblMessage.Text = "";
-		lblError.Text = "";
 
-		// Validate input
-		if (string.IsNullOrEmpty(txtDate.Text))
-		{
-			lblError.Text = "Please select a date.";
-			return;
-		}
+    protected void btnSend_Click(object sender, EventArgs e)
+    {
+        lblMessage.Text = "";
+        lblError.Text = "";
 
-		int emailCount = 0;
-		if (txtCount.Text != "")
-		{
-			if (!int.TryParse(txtCount.Text, out emailCount) || emailCount < 1 || emailCount > 500)
-			{
-				lblError.Text = "Enter a valid number between 1 and 500.";
-				return;
-			}
-		}
+        // Validate input
+        if (string.IsNullOrEmpty(txtDate.Text))
+        {
+            lblError.Text = "Please select a date.";
+            return;
+        }
 
-		try
-		{
-			DateTime selectedDate = DateTime.Parse(txtDate.Text);
-			List<string> emailList = GetEmailAddresses(emailCount);
-		}
-		catch (Exception ex)
-		{
-			lblError.Text = "An error occurred: " + ex.Message;
-		}
-	}
+        int emailCount = 0;
+        if (txtCount.Text != "")
+        {
+            if (!int.TryParse(txtCount.Text, out emailCount) || emailCount < 1 || emailCount > 500)
+            {
+                lblError.Text = "Enter a valid number between 1 and 500.";
+                return;
+            }
+        }
 
-	private List<string> GetEmailAddresses(int count)
-	{
-		List<string> emails = new List<string>();
-		string connStr = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
+        try
+        {
+            DateTime selectedDate = DateTime.Parse(txtDate.Text);
+            List<string> emailList = GetEmailAddresses(emailCount);
+        }
+        catch (Exception ex)
+        {
+            lblError.Text = "An error occurred: " + ex.Message;
+        }
+    }
 
-		using (SqlConnection conn = new SqlConnection(connStr))
-		{
-			string query = "";
-			
-			if(count == 0) query = "SELECT wt_date, job_reg_No FROM [dbo_mdl].tbl_job_applicants WHERE wt_date = @wt_date AND wt_IsMailSent IS NULL";
-			else query = "SELECT TOP (@Count) wt_date, job_reg_No FROM [dbo_mdl].tbl_job_applicants WHERE wt_date = @wt_date AND wt_IsMailSent IS NULL";
-			using (SqlCommand cmd = new SqlCommand(query, conn))
-			{
-				if (count != 0)
-				cmd.Parameters.AddWithValue("@Count", count);
-				cmd.Parameters.AddWithValue("@wt_date", txtDate.Text.ToString());
-				conn.Open();
-				DataSet ds = new DataSet();
-				using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-				{
-					da.Fill(ds);
-				}
+    private List<string> GetEmailAddresses(int count)
+    {
+        List<string> emails = new List<string>();
+        string connStr = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
 
-				int rowCount = ds.Tables[0].Rows.Count;
-				int sentMails = 0;
-				if (rowCount > 0)
-				{
-					foreach (DataRow row in ds.Tables[0].Rows)
-					{
-						string jobRegNo = row["job_reg_No"].ToString();
-						Shortlist_Wt_mail(jobRegNo);
-						UpdateUserIsMailSent(jobRegNo);
-						sentMails++;
-					}
+        using (SqlConnection conn = new SqlConnection(connStr))
+        {
+            string query = "";
 
-					Response.Write("<script>alert('Mail Sent');</script>");
-					txtDate.Text = "";
-					txtCount.Text = "";
-					lbltotalmails.InnerText = "Total mails sent";
-					totalmails.InnerText = sentMails.ToString();
-				}
-				else
-				{
-					Response.Write("<script>alert('No records found for the selected date.');</script>");
-				}
-			}
-		}
-		return emails;
-	}
+            if (count == 0) query = "SELECT wt_date, job_reg_No FROM [dbo_mdl].tbl_job_applicants WHERE wt_date = @wt_date AND wt_IsMailSent IS NULL";
+            else query = "SELECT TOP (@Count) wt_date, job_reg_No FROM [dbo_mdl].tbl_job_applicants WHERE wt_date = @wt_date AND wt_IsMailSent IS NULL";
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                if (count != 0)
+                    cmd.Parameters.AddWithValue("@Count", count);
+                cmd.Parameters.AddWithValue("@wt_date", txtDate.Text.ToString());
+                conn.Open();
+                DataSet ds = new DataSet();
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    da.Fill(ds);
+                }
 
-	private void UpdateUserIsMailSent(string jobRegNo)
-	{
-		try
-		{
-			string connStr = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
+                int rowCount = ds.Tables[0].Rows.Count;
+                int sentMails = 0;
+                if (rowCount > 0)
+                {
+                    foreach (DataRow row in ds.Tables[0].Rows)
+                    {
+                        string jobRegNo = row["job_reg_No"].ToString();
+                        Shortlist_Wt_mail(jobRegNo);
+                        UpdateUserIsMailSent(jobRegNo);
+                        sentMails++;
+                    }
 
-			using (SqlConnection conn = new SqlConnection(connStr))
-			{
-				string query = "UPDATE [dbo_mdl].tbl_job_applicants SET wt_IsMailSent = '1' WHERE job_reg_No = @jobRegNo";
+                    Response.Write("<script>alert('Mail Sent');</script>");
+                    txtDate.Text = "";
+                    txtCount.Text = "";
+                    lbltotalmails.InnerText = "Total mails sent";
+                    totalmails.InnerText = sentMails.ToString();
+                }
+                else
+                {
+                    Response.Write("<script>alert('No records found for the selected date.');</script>");
+                }
+            }
+        }
+        return emails;
+    }
 
-				using (SqlCommand cmd = new SqlCommand(query, conn))
-				{
-					cmd.Parameters.AddWithValue("@jobRegNo", jobRegNo);
+    private void UpdateUserIsMailSent(string jobRegNo)
+    {
+        try
+        {
+            string connStr = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
 
-					conn.Open();
-					cmd.ExecuteNonQuery(); // Executes the update command
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			// Log the error instead of displaying it to the user
-			Response.Write("<script>alert('Error updating mail status: " + ex.Message + "');</script>");
-		}
-	}
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                string query = "UPDATE [dbo_mdl].tbl_job_applicants SET wt_IsMailSent = '1' WHERE job_reg_No = @jobRegNo";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@jobRegNo", jobRegNo);
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery(); // Executes the update command
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log the error instead of displaying it to the user
+            Response.Write("<script>alert('Error updating mail status: " + ex.Message + "');</script>");
+        }
+    }
 
 
-	protected void txtDate_TextChanged(object sender, EventArgs e)
-	{
-		try
-		{
-			string selectedDate = txtDate.Text.Trim();
+    protected void txtDate_TextChanged(object sender, EventArgs e)
+    {
+        try
+        {
+            string selectedDate = txtDate.Text.Trim();
 
-			// Validate if the date is empty
-			if (string.IsNullOrEmpty(selectedDate))
-			{
-				totalmails.InnerText = "Please select a valid date.";
-				return;
-			}
+            // Validate if the date is empty
+            if (string.IsNullOrEmpty(selectedDate))
+            {
+                totalmails.InnerText = "Please select a valid date.";
+                return;
+            }
 
-			// Validate date format
-			DateTime validDate;
-			if (!DateTime.TryParse(selectedDate, out validDate))
-			{
-				totalmails.InnerText = "Invalid date format!";
-				return;
-			}
+            // Validate date format
+            DateTime validDate;
+            if (!DateTime.TryParse(selectedDate, out validDate))
+            {
+                totalmails.InnerText = "Invalid date format!";
+                return;
+            }
 
-			string connStr = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
-			int rowCount = 0;
+            string connStr = ConfigurationManager.ConnectionStrings["mdlcconnect"].ToString();
+            int rowCount = 0;
 
-			using (SqlConnection conn = new SqlConnection(connStr))
-			{
-				string query = "SELECT COUNT(*) FROM [dbo_mdl].tbl_job_applicants WHERE wt_date = @wt_date AND wt_IsMailSent IS NULL";
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                string query = "SELECT COUNT(*) FROM [dbo_mdl].tbl_job_applicants WHERE wt_date = @wt_date AND wt_IsMailSent IS NULL";
 
-				using (SqlCommand cmd = new SqlCommand(query, conn))
-				{
-					cmd.Parameters.AddWithValue("@wt_date", validDate);
-					conn.Open();
-					rowCount = (int)cmd.ExecuteScalar(); // Get the count directly
-				}
-			}
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@wt_date", validDate);
+                    conn.Open();
+                    rowCount = (int)cmd.ExecuteScalar(); // Get the count directly
+                }
+            }
 
-			totalmails.InnerText = rowCount > 0 ? $"{rowCount.ToString()} mails found on {validDate.ToString("dd/MM/yyyy")}" : $"No pending emails found on {validDate.ToString("dd/MM/yyyy")}";
-		}
-		catch (Exception ex)
-		{
-			totalmails.InnerText = "Error!";
-		}
-	}
+            totalmails.InnerText = rowCount > 0 ? $"{rowCount.ToString()} mails found on {validDate.ToString("dd/MM/yyyy")}" : $"No pending emails found on {validDate.ToString("dd/MM/yyyy")}";
+        }
+        catch (Exception ex)
+        {
+            totalmails.InnerText = "Error!";
+        }
+    }
 }
