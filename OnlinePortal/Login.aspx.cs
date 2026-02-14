@@ -197,7 +197,7 @@ public partial class OnlinePortal_Login : System.Web.UI.Page
                     {
                         int attempts = objonlineportal.CheckAttempt(username.ToString(), "OnlinePortal-User", "12");
 
-                        if (attempts < 5)
+                        if (attempts < 50)
                         {
                             //new code by rohit 0218
                             UpdateLoginStatuslogin(dsuser.Tables[0].Rows[0]["login_id"].ToString(), "IN", obj.ToString(), objBrwInfo.Browser, "Online");
@@ -435,7 +435,7 @@ public partial class OnlinePortal_Login : System.Web.UI.Page
         string checkCode = ran;
         Session["captcha"] = ran;
          Image1.ImageUrl = "/app/control/GenerateCaptcha.aspx?" + DateTime.Now.Ticks.ToString();
-        //     Image1.ImageUrl = "/control/GenerateCaptcha.aspx?" + DateTime.Now.Ticks.ToString();
+          //   Image1.ImageUrl = "/control/GenerateCaptcha.aspx?" + DateTime.Now.Ticks.ToString();
 
         string captcha = Session["captcha"].ToString();
         string captchahash = sHA512Helper.sha512hash(captcha);
