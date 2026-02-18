@@ -66,10 +66,12 @@
                 <div class="batterlogs">
                     <h3>
                         <asp:Label ID="lbl_message" runat="server" Text="Forgot Password"></asp:Label></h3>
+
                     <div class="holdlogsin">
                         <ul>
                             <li>
                                 <asp:Label ID="lblmsg" runat="server" Font-Bold="True" Font-Size="Small" ForeColor="#993333"></asp:Label></li>
+                             <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
                             <li>
                                 <label>Username</label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
@@ -196,4 +198,13 @@ onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" placehol
          }
          sha512auth();
      }
+
+     $(function () {
+         var getErrorMsgs = $('#lbl_message').html();
+         var getErrorMsgs1 = $('#lbl_attempt').html();
+         if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+             $('.errors').hide();
+         }
+         $('#dlNewsAdmin > span:odd').addClass('odd');
+     });
  </script>

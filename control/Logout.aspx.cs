@@ -19,6 +19,23 @@ public partial class control_Logout : Session
     {
         try
         {
+            // STEP 1 — Get values BEFORE clearing session
+            string loginId = "";
+            string portal = "";
+
+            if (Session["Login_id"] != null)
+                loginId = Session["Login_id"].ToString();
+
+            if (Session["portal"] != null)
+                portal = Session["portal"].ToString();
+
+            // STEP 2 — Update login status FIRST
+            if (!string.IsNullOrEmpty(loginId))
+            {
+                UpdateLoginStatuslogin(loginId, "OUT", portal);
+            }
+
+
             Session.Clear();
             Session.Abandon();
             Session.RemoveAll();
@@ -35,7 +52,7 @@ public partial class control_Logout : Session
                 Response.Cookies["AuthToken"].Expires = DateTime.Now.AddMonths(-20);
             }
             //new code
-            UpdateLoginStatuslogin(Session["Login_id"].ToString().Trim().Replace("'", "''"), "OUT", "");
+         //   UpdateLoginStatuslogin(Session["Login_id"].ToString().Trim().Replace("'", "''"), "OUT", "");
            // Response.Cookies["login_id"].Expires = DateTime.Now.AddDays(-1);
             // new code
 
@@ -48,12 +65,14 @@ public partial class control_Logout : Session
     }
 
     // new code by rohit 0219
+    string portal = "";
     private void UpdateLoginStatuslogin(string loginId, string loginstatus, string portal)
     {
         string loginStat = "";
+         portal = Session["portal"].ToString();
         try
         {
-            loginStat = objlogin.User_checklogin_JobPortal(loginId, "OUT", "", "", Session["portal"].ToString());
+            loginStat = objlogin.User_checklogin_JobPortal(loginId, "OUT", "", "",portal);
         }
         catch (Exception ex)
         {

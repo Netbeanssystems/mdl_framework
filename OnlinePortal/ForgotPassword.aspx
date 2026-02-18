@@ -74,6 +74,8 @@
                         <fieldset class="loginForm">
                             <div class="loginmsg">
                                 <asp:Label ID="lblmsg" runat="server" Font-Bold="True" Font-Size="Large" ForeColor="Red"> </asp:Label></div>
+                                <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
+
                             <div class="loginmsg">
                                 <label for="txt_username">P.No.: </label>
                                 <i class="fa fa-id-badge" aria-hidden="true"></i>
@@ -221,4 +223,13 @@
         }
         sha512auth();
     }
+
+    $(function () {
+        var getErrorMsgs = $('#lbl_message').html();
+        var getErrorMsgs1 = $('#lbl_attempt').html();
+        if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+            $('.errors').hide();
+        }
+        $('#dlNewsAdmin > span:odd').addClass('odd');
+    });
 </script>

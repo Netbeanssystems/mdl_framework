@@ -399,7 +399,7 @@
                                     <asp:TextBox runat="server" ID="lblbrower" Style="display: none"></asp:TextBox>
                                     <%--  <asp:HiddenField ID="HDcaptcha" runat="server" />--%>
                                     <asp:Label ID="lbl_message" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red;"></asp:Label>
-                                    <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite"></asp:Label>
+                                    <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
                                 </div>
 
                             </div>

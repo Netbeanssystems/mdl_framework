@@ -78,110 +78,75 @@ public partial class Publish_MDL_E_Vendor_control_vendor_gst_info : VendorPortal
         }
     }
 
+
     protected void btnSubmitGST_Click(object sender, EventArgs e)
     {
         try
         {
+            #region Secure Text Validation
 
-            #region Security
-
-            if (fileupGST.HasFile)
+            if (!SecureQueryString.IsQueryStringSecure2(txt_VenderName.Text) ||
+                !SecureQueryString.IsQueryStringSecure2(txt_Address.Text) ||
+                !SecureQueryString.IsQueryStringSecure2(txt_PANNo.Text) ||
+                !SecureQueryString.IsQueryStringSecure2(txt_EmailID.Text) ||
+                !SecureQueryString.IsQueryStringSecure2(txtGSTNo.Text))
             {
-                if (fileupGST.PostedFile.ContentLength > 2000000)
-                {
-                    success.Visible = false;
-                    error.Visible = true;
-                    lbl_error.Text = "Maximum file size limit is 2 MB.";
-                    return;
-                }
-                string FileExtention = System.IO.Path.GetExtension(fileupGST.FileName);
-                if (FileExtention == ".pdf" || FileExtention == ".PDF" )
-                {
-                }
-                else
-                {
-                    success.Visible = false;
-                    error.Visible = true;
-                    lbl_error.Text = "Invalid Extension";
-                    return;
-                }
-                var extension = objvalid.GetFileExtType(fileupGST.FileBytes).ToUpper();
-                var allowedExtensionsStr = "pdf,PDF,jpeg, gif, jpeg2";
-
-                var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
-                if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
-                {
-                   
-                }
-                else
-                {
-                    success.Visible = false;
-                    error.Visible = true;
-                    lbl_error.Text = "Please select only PDF file.";
-                    return;
-                }
+                Response.Redirect("~/Error.aspx", false);
+                return;
             }
 
             #endregion
 
-            bool IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_VenderName.Text.ToString());
-            if (IsInoutSecure == false)
-            {
-                HttpContext.Current.Response.Redirect("~/Error.aspx", false);
-                return;
-            }
-            IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_Address.Text.ToString());
-            if (IsInoutSecure == false)
-            {
-                HttpContext.Current.Response.Redirect("~/Error.aspx", false);
-                return;
-            }
-            IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_PANNo.Text.ToString());
-            if (IsInoutSecure == false)
-            {
-                HttpContext.Current.Response.Redirect("~/Error.aspx", false);
-                return;
-            }
-            IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_EmailID.Text.ToString());
-            if (IsInoutSecure == false)
-            {
-                HttpContext.Current.Response.Redirect("~/Error.aspx", false);
-                return;
-            }
-            IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txtGSTNo.Text.ToString());
-            if (IsInoutSecure == false)
-            {
-                HttpContext.Current.Response.Redirect("~/Error.aspx", false);
-                return;
-            }
-
-
             object[] insertdata = new object[4];
             insertdata[0] = hfID.Value;
-            insertdata[1] = txtGSTNo.Text.ToString().Trim();
+            insertdata[1] = txtGSTNo.Text.Trim();
+
+            #region Secure File Upload (GLOBAL HELPER USED)
 
             if (fileupGST.HasFile)
             {
-                insertdata[2] = InsertGSTFile();
+                try
+                {
+                    string savePath = Server.MapPath("~/writereaddata/VenderGST/");
+
+                    string[] allowedExt =
+                    {
+                    ".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png"
+                };
+
+                    string savedFileName = SecureUploadHelper.SaveFile(
+                        fileupGST.PostedFile,
+                        savePath,
+                        allowedExt,
+                        2048 // KB = 2MB
+                    );
+
+                    insertdata[2] = savedFileName;
+                }
+                catch (Exception ex)
+                {
+                    success.Visible = false;
+                    error.Visible = true;
+                    lbl_error.Text = ex.Message;
+                    return;
+                }
             }
             else
             {
-                insertdata[2] = hyperFileName.Text.ToString();
+                insertdata[2] = hyperFileName.Text;
             }
 
-            if (flagGSTFile == "true")
-            {
-                return;
-            }
+            #endregion
 
             insertdata[3] = Request.ServerVariables["REMOTE_ADDR"];
-            string succcess = objVender.UpdateVenderInfo(insertdata);
-            if (succcess == "1")
+
+            string result = objVender.UpdateVenderInfo(insertdata);
+
+            if (result == "1")
             {
                 success.Visible = true;
                 lbl_success.Text = "Information Updated Successfully";
             }
-
         }
         catch (Exception ex)
         {
@@ -189,6 +154,119 @@ public partial class Publish_MDL_E_Vendor_control_vendor_gst_info : VendorPortal
         }
     }
 
+
+    //protected void btnSubmitGST_Click(object sender, EventArgs e)
+    //{
+    //    try
+    //    {
+
+    //        #region Security
+
+    //        if (fileupGST.HasFile)
+    //        {
+    //            if (fileupGST.PostedFile.ContentLength > 2000000)
+    //            {
+    //                success.Visible = false;
+    //                error.Visible = true;
+    //                lbl_error.Text = "Maximum file size limit is 2 MB.";
+    //                return;
+    //            }
+    //            string FileExtention = System.IO.Path.GetExtension(fileupGST.FileName);
+    //            if (FileExtention == ".pdf" || FileExtention == ".PDF" )
+    //            {
+    //            }
+    //            else
+    //            {
+    //                success.Visible = false;
+    //                error.Visible = true;
+    //                lbl_error.Text = "Invalid Extension";
+    //                return;
+    //            }
+    //            var extension = objvalid.GetFileExtType(fileupGST.FileBytes).ToUpper();
+    //            var allowedExtensionsStr = "pdf,PDF,jpeg, gif, jpeg2";
+
+    //            var allowedExtensions = allowedExtensionsStr.Split(',').ToList();
+    //            if (allowedExtensions.Count > 0 && allowedExtensions.Contains(extension))
+    //            {
+
+    //            }
+    //            else
+    //            {
+    //                success.Visible = false;
+    //                error.Visible = true;
+    //                lbl_error.Text = "Please select only PDF file.";
+    //                return;
+    //            }
+    //        }
+
+    //        #endregion
+
+    //        bool IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_VenderName.Text.ToString());
+    //        if (IsInoutSecure == false)
+    //        {
+    //            HttpContext.Current.Response.Redirect("~/Error.aspx", false);
+    //            return;
+    //        }
+    //        IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_Address.Text.ToString());
+    //        if (IsInoutSecure == false)
+    //        {
+    //            HttpContext.Current.Response.Redirect("~/Error.aspx", false);
+    //            return;
+    //        }
+    //        IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_PANNo.Text.ToString());
+    //        if (IsInoutSecure == false)
+    //        {
+    //            HttpContext.Current.Response.Redirect("~/Error.aspx", false);
+    //            return;
+    //        }
+    //        IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txt_EmailID.Text.ToString());
+    //        if (IsInoutSecure == false)
+    //        {
+    //            HttpContext.Current.Response.Redirect("~/Error.aspx", false);
+    //            return;
+    //        }
+    //        IsInoutSecure = SecureQueryString.IsQueryStringSecure2(txtGSTNo.Text.ToString());
+    //        if (IsInoutSecure == false)
+    //        {
+    //            HttpContext.Current.Response.Redirect("~/Error.aspx", false);
+    //            return;
+    //        }
+
+
+    //        object[] insertdata = new object[4];
+    //        insertdata[0] = hfID.Value;
+    //        insertdata[1] = txtGSTNo.Text.ToString().Trim();
+
+    //        if (fileupGST.HasFile)
+    //        {
+    //            insertdata[2] = InsertGSTFile();
+    //        }
+    //        else
+    //        {
+    //            insertdata[2] = hyperFileName.Text.ToString();
+    //        }
+
+    //        if (flagGSTFile == "true")
+    //        {
+    //            return;
+    //        }
+
+    //        insertdata[3] = Request.ServerVariables["REMOTE_ADDR"];
+    //        string succcess = objVender.UpdateVenderInfo(insertdata);
+    //        if (succcess == "1")
+    //        {
+    //            success.Visible = true;
+    //            lbl_success.Text = "Information Updated Successfully";
+    //        }
+
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        showError(ex.ToString());
+    //    }
+    //}
+
+    // Currently not in use, as we are using a global helper for secure file upload. Keeping this as reference for now.
     public string InsertGSTFile()
     {
         string FileName = "";

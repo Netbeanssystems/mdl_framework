@@ -103,6 +103,8 @@
                     <div class="batterlogs">
                         <h3>
                             <asp:Label ID="lbl_message" runat="server" Text="Forgot Password"></asp:Label></h3>
+                             <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
+
                         <asp:HiddenField ID="hdnval" runat="server" />
                         <div class="holdlogsin">
                             <ul>
@@ -184,6 +186,15 @@
 </body>
 </html>
 <script type="text/javascript">
+
+    $(function () {
+        var getErrorMsgs = $('#lbl_message').html();
+        var getErrorMsgs1 = $('#lbl_attempt').html();
+        if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+            $('.errors').hide();
+        }
+        $('#dlNewsAdmin > span:odd').addClass('odd');
+    });
 
     <%--For Refreshing Captcha - By Ankit 15.05.2023--%>
     $("#ImgbtnRefresh").click(function () {

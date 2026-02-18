@@ -132,6 +132,7 @@
                     <h2 style="background: #192c64;
     text-align: center; color: white;padding: 5px;">
                         <asp:Label ID="lbl_message" runat="server" Text="Forgot Password" ></asp:Label></h2>
+                    <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite"></asp:Label>
                     <div class="holdlogsin">
                         <ul>
                             <li>
@@ -212,7 +213,16 @@
 </body>
 </html>
 <script type="text/javascript">
+    //OTP Rate Limit
 
+    $(function () {
+        var getErrorMsgs = $('#lbl_message').html();
+        var getErrorMsgs1 = $('#lbl_attempt').html();
+        if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+            $('.errors').hide();
+        }
+        $('#dlNewsAdmin > span:odd').addClass('odd');
+    });
 
     $("#ImgbtnRefresh").click(function () {
         resetCaptchaImage();
@@ -223,3 +233,4 @@
         $("#Image1").attr("src", "../image_generater.ashx?" + d.getTime());
     }
 </script>
+

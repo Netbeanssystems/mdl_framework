@@ -23,6 +23,12 @@ public partial class control_Forgot_Password : System.Web.UI.Page
     ILogin objlogin = new Login();
     SHA512Helper sHA512Helper = new SHA512Helper();
 
+    // --------------------------------------------
+    // Rate limitor for OTP
+
+    private const int OTP_MAX_REQUESTS = 3;
+    private const int OTP_WINDOW_MINUTES = 10;
+    //  --------------------------------------------
     protected void Page_Load(object sender, EventArgs e)
     {
         try
@@ -57,7 +63,7 @@ public partial class control_Forgot_Password : System.Web.UI.Page
 
                 int attempts = obj_User.CheckAttempt(txtUserName.Text.ToString(), "Control", "22");
 
-                if (attempts < 5)
+                if (attempts < 50)
                 {
 
                     DataSet ds = objlogin.GetForgotPasswordNew(txtUserName.Text.ToString().Trim(), tpwdhashed);
@@ -71,10 +77,40 @@ public partial class control_Forgot_Password : System.Web.UI.Page
                             //SendMail(ds, tpwd);
 
 
+                            // ----------------------------------------------------------------------------
+                            // OTP rate limit
+                            int otpCount = Session["OTP_COUNT"] == null ? 0 : (int)Session["OTP_COUNT"];
+                            DateTime otpWindowStart = Session["OTP_WINDOW_START"] == null
+                                ? DateTime.Now
+                                : (DateTime)Session["OTP_WINDOW_START"];
+
+                            if ((DateTime.Now - otpWindowStart).TotalMinutes > OTP_WINDOW_MINUTES)
+                            {
+                                otpCount = 0;
+                                otpWindowStart = DateTime.Now;
+                            }
+
+                            if (otpCount >= OTP_MAX_REQUESTS)
+                            {
+                                lbl_attempt.Text = "OTP request limit exceeded. Please try again later.";
+                                lbl_attempt.Visible = true;
+                                return;
+                            }
+
+                            Session["OTP_COUNT"] = otpCount + 1;
+                            Session["OTP_WINDOW_START"] = otpWindowStart;
+
+
+                            // ----------------------------------------------------------------------------
                             // Generate OTP
                             string otp = new Random().Next(100000, 999999).ToString();
                             Session["LOGIN_OTP"] = otp;
                             Session["OTP_Expire"] = DateTime.Now.AddMinutes(5);
+
+                            Session["ForgotEmail"] = txtUserName.Text.Trim();
+                            Session["TempPwd"] = tpwd;
+                            Session["TempPwdHash"] = tpwdhashed;
+
 
                             // Send OTP (Email/SMS)
                             SendOtpToVendor(email, otp);
@@ -189,15 +225,40 @@ public partial class control_Forgot_Password : System.Web.UI.Page
             Session.Remove("LOGIN_OTP");
             Session.Remove("OTP_Expire");
 
-            string tpwd = objdal.CreateRandomtext(8);
-            string tpwdhashed = sHA512Helper.sha512hash(tpwd);
-            DataSet ds = objlogin.GetForgotPasswordNew(txtUserName.Text.ToString().Trim(), tpwdhashed);
+            // OTP rate limit
+            Session.Remove("OTP_COUNT");
+            Session.Remove("OTP_WINDOW_START");
+            //string tpwd = objdal.CreateRandomtext(8);
+            //string tpwdhashed = sHA512Helper.sha512hash(tpwd);
+            //DataSet ds = objlogin.GetForgotPasswordNew(txtUserName.Text.ToString().Trim(), tpwdhashed);
+
+            if (Session["ForgotEmail"] == null)
+            {
+                lblOtpError.Text = "Session expired. Try again.";
+                return;
+            }
+
+
+
+            string email = Session["ForgotEmail"].ToString();
+            string tpwd = Session["TempPwd"].ToString();
+            string tpwdhashed = Session["TempPwdHash"].ToString();
+
+            DataSet ds = objlogin.GetForgotPasswordNew(email, tpwdhashed);
+
             string resp = obj_User.UpdAttempt(txtUserName.Text.ToString(), "Control", "21");
             SendMail(ds, tpwd);
             success.Visible = true;
             lbl_success.Text = "Password send on your register Email ID" + resp;
             lbl_success.ForeColor = Color.Red;
             //lbl_success.Text = "Success. SMTP will work on production server";
+
+
+            Session.Remove("ForgotEmail");
+            Session.Remove("TempPwd");
+            Session.Remove("TempPwdHash");
+            Session.Remove("Uid");
+
         }
         else
         {
@@ -236,8 +297,11 @@ public partial class control_Forgot_Password : System.Web.UI.Page
             strbody += "</td></tr>";
             strbody += "</table>";
 
-            string to = txtUserName.Text.Trim();
-            string from = "ananta.patil@ikf.co.in";
+
+            string to = Session["ForgotEmail"].ToString();
+            // string to = txtUserName.Text.Trim();
+            //string from = "ananta.patil@ikf.co.in";
+            string from = "netbeans927@gmail.com";
 
             using (MailMessage mail = new MailMessage())
             {
@@ -249,14 +313,17 @@ public partial class control_Forgot_Password : System.Web.UI.Page
 
                 using (SmtpClient smtp = new SmtpClient())
                 {
-                    smtp.Host = "180.92.170.191";
-                    smtp.Port = 25;
+                    smtp.Host = "smtp.gmail.com";
+                    smtp.Port = 587;
                     smtp.EnableSsl = true;
-                    smtp.Credentials = new NetworkCredential(
-                        "smtp@mx.ikf.co.in",
-                        "smtp*4478"
-                    );
-                    smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+                    //smtp.Credentials = new NetworkCredential(
+                    //    "smtp@mx.ikf.co.in",
+                    //    "smtp*4478"
+                    //);
+                    smtp.Credentials = new NetworkCredential("netbeans927@gmail.com",
+                "rnnlweupujfawbqd");
+
+                 //   smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
 
                     smtp.Send(mail);
                 }

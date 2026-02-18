@@ -294,6 +294,8 @@
                             <asp:TextBox runat="server" ID="lblbrower" Style="display: none"></asp:TextBox>
                             <asp:Label ID="lbl_success_log" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red;"></asp:Label>
                             <asp:Label ID="lbl_error_log" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red;"></asp:Label>
+                            <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
+
                             <div id="divlogin" runat="server">
                                 <div class="loginForm">
                                     <div class="">
@@ -397,4 +399,13 @@
         var d = new Date();
         $("#Image1").attr("src", "../../image_generater.ashx?" + d.getTime());
     }
+
+    $(function () {
+        var getErrorMsgs = $('#lbl_message').html();
+        var getErrorMsgs1 = $('#lbl_attempt').html();
+        if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+            $('.errors').hide();
+        }
+        $('#dlNewsAdmin > span:odd').addClass('odd');
+    });
 </script>

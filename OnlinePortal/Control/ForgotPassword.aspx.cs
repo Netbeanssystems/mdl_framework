@@ -16,7 +16,12 @@ public partial class OnlinePortal_Control_ForgotPassword : System.Web.UI.Page
     jobportal objdal = new jobportal();
     SHA512Helper sHA512Helper = new SHA512Helper();
     IOnlinePortal_User obj_User = new OnlinePortal_User();
+    // --------------------------------------------
+    // Rate limitor for OTP
 
+    private const int OTP_MAX_REQUESTS = 3;
+    private const int OTP_WINDOW_MINUTES = 10;
+    //  --------------------------------------------
     protected void Page_Load(object sender, EventArgs e)
     {
         try
@@ -156,11 +161,49 @@ public partial class OnlinePortal_Control_ForgotPassword : System.Web.UI.Page
                         if (ds.Tables[0].Rows.Count > 0)
                         {
                             string email = ds.Tables[0].Rows[0]["Email_Id"].ToString();
+
+
+                            // ----------------------------------------------------------------------------
+                            // OTP rate limit
+                            int otpCount = Session["OTP_COUNT"] == null ? 0 : (int)Session["OTP_COUNT"];
+                            DateTime otpWindowStart = Session["OTP_WINDOW_START"] == null
+                                ? DateTime.Now
+                                : (DateTime)Session["OTP_WINDOW_START"];
+
+                            if ((DateTime.Now - otpWindowStart).TotalMinutes > OTP_WINDOW_MINUTES)
+                            {
+                                otpCount = 0;
+                                otpWindowStart = DateTime.Now;
+                            }
+
+                            if (otpCount >= OTP_MAX_REQUESTS)
+                            {
+                                lbl_attempt.Text = "OTP request limit exceeded. Please try again later.";
+                                lbl_attempt.Visible = true;
+                                return;
+                            }
+
+                            Session["OTP_COUNT"] = otpCount + 1;
+                            Session["OTP_WINDOW_START"] = otpWindowStart;
+
+
+                            // ----------------------------------------------------------------------------
+
+
+
+
                             string otp = new Random().Next(100000, 999999).ToString();
                            // Session["LOGIN_OTP"] = 123456;
                             Session["LOGIN_OTP"] = otp;
                             Session["OTP_Expire"] = DateTime.Now.AddMinutes(5);
 
+
+                            // email after forgot password request
+
+                            Session["ForgotEmail"] = email;
+                            Session["TempPwd"] = tpwd;
+                            Session["TempPwdHash"] = tpwdhashed;
+                            Session["Uid"] = txt_username.Text.Trim();
 
                             SendOtpToVendor(email, otp);
 
@@ -267,16 +310,42 @@ public partial class OnlinePortal_Control_ForgotPassword : System.Web.UI.Page
             Session.Remove("LOGIN_OTP");
             Session.Remove("OTP_Expire");
 
-            string tpwd = objdal.CreateRandomtext(8);
-            string tpwdhashed = sHA512Helper.sha512hash(tpwd);
+            // OTP rate limit
+            Session.Remove("OTP_COUNT");
+            Session.Remove("OTP_WINDOW_START");
 
-            DataSet ds = objlogin.Online_Get_Admin_Login_InfoNew(txt_username.Text.ToString(), tpwdhashed);
-            generate_mail(ds, tpwd);
+
+            //string tpwd = objdal.CreateRandomtext(8);
+            //string tpwdhashed = sHA512Helper.sha512hash(tpwd);
+
+            //DataSet ds = objlogin.Online_Get_Admin_Login_InfoNew(txt_username.Text.ToString(), tpwdhashed);
+
+
+
+            if (Session["ForgotEmail"] == null)
+            {
+                lblOtpError.Text = "Session expired. Try again.";
+                return;
+            }
+
+
+
+            string email = Session["ForgotEmail"].ToString();
+            string tpwd = Session["TempPwd"].ToString();
+            string tpwdhashed = Session["TempPwdHash"].ToString();
+            DataSet ds = objlogin.Online_Get_Admin_Login_InfoNew(email, tpwdhashed);
+
+            generate_mail(email, tpwd);
             lblmsg.Text = "Password has been sent to your personal email address.";
             txt_username.Text = "";
             FillCapctha();
-            lblmsg.Text = "Success.SMTP will work on production server";
-            txt_username.Text = "";
+            //lblmsg.Text = "Success.SMTP will work on production server";
+            //txt_username.Text = "";
+
+            Session.Remove("ForgotEmail");
+            Session.Remove("TempPwd");
+            Session.Remove("TempPwdHash");
+
         }
         else
         {
@@ -287,18 +356,26 @@ public partial class OnlinePortal_Control_ForgotPassword : System.Web.UI.Page
                 "ShowOtpModalAgain", "$('#otpModal').modal('show');", true);
         }
     }
-    private void generate_mail(DataSet ds, string tpwd)
+    private void generate_mail(string email, string tpwd)
     {
         try
         {
+            string Uid = Session["Uid"].ToString().Trim();
             string strbody = "";
             string cc = "";
-            string from = ConfigurationManager.AppSettings["from"].ToString();
+           string from = ConfigurationManager.AppSettings["from"].ToString();
+
+           
             string subject = "Online Portal- Retired Executives: Forgot Password";
             strbody = "<table width='100%' border='0' cellspacing='0' cellpadding='0'><tr><td align='left' valign='top' class='table_bg'>";
             strbody += "<div align='justify'><font color='#00008A' size='2' face='Verdana, Arial, Helvetica, sans-serif'>";
-            strbody += "<br><br>Dear " + ds.Tables[0].Rows[0]["Employee_name"].ToString() + ",<br><br>Your Username and Password are as follows : <br><br>";
-            strbody += "Username : " + ds.Tables[0].Rows[0]["Username"].ToString() + "<br><br>";
+
+
+            strbody += "<br><br>Dear " +email + ",<br><br>Your Username and Password are as follows : <br><br>";
+            strbody += "Username : " + Uid + "<br><br>";
+
+            //strbody += "<br><br>Dear " + ds.Tables[0].Rows[0]["Employee_name"].ToString() + ",<br><br>Your Username and Password are as follows : <br><br>";
+            //strbody += "Username : " + ds.Tables[0].Rows[0]["Username"].ToString() + "<br><br>";
             strbody += "Password : " + tpwd;
             strbody += "<br><p><a href='" + ConfigurationManager.AppSettings["ONLINEPORTAL"].ToString() + "control/login.aspx'> Click here to login</a>";
             strbody += " or click on below link <br><br>" + ConfigurationManager.AppSettings["ONLINEPORTAL"].ToString() + "control/login.aspx </p>";
@@ -306,8 +383,43 @@ public partial class OnlinePortal_Control_ForgotPassword : System.Web.UI.Page
             strbody += "<br><br><br>Thanks & Regards,<br><br>Online Portal- Retired Executives";
             strbody += "</div></td></tr></table>";
 
-            string EmailID = ds.Tables[0].Rows[0]["Email_Id"].ToString();
-            objdal.sendMail(EmailID, from, strbody, subject, cc);
+         //   string EmailID = ds.Tables[0].Rows[0]["Email_Id"].ToString();
+
+            // testing Cira Audit
+
+            string to = Session["ForgotEmail"].ToString();
+            // string to = txtUserName.Text.Trim();
+            //string from = "ananta.patil@ikf.co.in";
+             from = "netbeans927@gmail.com";
+
+            using (MailMessage mail = new MailMessage())
+            {
+                mail.From = new MailAddress(from, "MAZAGON DOCK SHIPBUILDERS LIMITED");
+                mail.To.Add(to);
+                mail.Subject = "MAZAGON DOCK SHIPBUILDERS LIMITED :: Forgot Password";
+                mail.Body = strbody;
+                mail.IsBodyHtml = true;
+
+                using (SmtpClient smtp = new SmtpClient())
+                {
+                    smtp.Host = "smtp.gmail.com";
+                    smtp.Port = 587;
+                    smtp.EnableSsl = true;
+                    //smtp.Credentials = new NetworkCredential(
+                    //    "smtp@mx.ikf.co.in",
+                    //    "smtp*4478"
+                    //);
+                    smtp.Credentials = new NetworkCredential("netbeans927@gmail.com",
+                "rnnlweupujfawbqd");
+
+                    //   smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+
+                    smtp.Send(mail);
+                }
+            }
+
+
+            // objdal.sendMail(EmailID, from, strbody, subject, cc);
         }
         catch (Exception ex)
         {
@@ -345,7 +457,7 @@ public partial class OnlinePortal_Control_ForgotPassword : System.Web.UI.Page
         string checkCode = ran;
         Session["captcha"] = ran;
         Image1.ImageUrl = "/App/control/GenerateCaptcha.aspx?" + DateTime.Now.Ticks.ToString();
-        //Image1.ImageUrl = "/control/GenerateCaptcha.aspx?" + DateTime.Now.Ticks.ToString();
+       // Image1.ImageUrl = "/control/GenerateCaptcha.aspx?" + DateTime.Now.Ticks.ToString();
 
         string captcha = Session["captcha"].ToString();
         string captchahash = sHA512Helper.sha512hash(captcha);

@@ -21,7 +21,12 @@ public partial class EmployeePortal_ForgotPassword : System.Web.UI.Page
     IEmployee_AdminLogin obj_admin = new Employee_Admin();
     IJob_User obj_JobUser = new Job_User();
     SHA512Helper sHA512Helper = new SHA512Helper();
+    // --------------------------------------------
+    // Rate limitor for OTP
 
+    private const int OTP_MAX_REQUESTS = 3;
+    private const int OTP_WINDOW_MINUTES = 10;
+    //  --------------------------------------------
     protected void Page_Load(object sender, EventArgs e)
     {
         try
@@ -82,6 +87,32 @@ public partial class EmployeePortal_ForgotPassword : System.Web.UI.Page
                             {
                                 string resp = obj_User1.UpdAttempt(txt_username.Text.ToString(), "EmployeePortal-User", "21");
 
+
+                                // ----------------------------------------------------------------------------
+                                // OTP rate limit
+                                int otpCount = Session["OTP_COUNT"] == null ? 0 : (int)Session["OTP_COUNT"];
+                                DateTime otpWindowStart = Session["OTP_WINDOW_START"] == null
+                                    ? DateTime.Now
+                                    : (DateTime)Session["OTP_WINDOW_START"];
+
+                                if ((DateTime.Now - otpWindowStart).TotalMinutes > OTP_WINDOW_MINUTES)
+                                {
+                                    otpCount = 0;
+                                    otpWindowStart = DateTime.Now;
+                                }
+
+                                if (otpCount >= OTP_MAX_REQUESTS)
+                                {
+                                    lbl_attempt.Text = "OTP request limit exceeded. Please try again later.";
+                                    lbl_attempt.Visible = true;
+                                    return;
+                                }
+
+                                Session["OTP_COUNT"] = otpCount + 1;
+                                Session["OTP_WINDOW_START"] = otpWindowStart;
+
+
+                                // ----------------------------------------------------------------------------
                                 // Generate OTP
                                 string otp = new Random().Next(100000, 999999).ToString();
                                 Session["LOGIN_OTP"] = otp;
@@ -201,6 +232,12 @@ public partial class EmployeePortal_ForgotPassword : System.Web.UI.Page
             // Clear OTP temp data
             Session.Remove("LOGIN_OTP");
             Session.Remove("OTP_Expire");
+            // OTP rate limit
+            Session.Remove("OTP_COUNT");
+            Session.Remove("OTP_WINDOW_START");
+
+
+
             string tpwd = objdal.CreateRandomtext(8);
             string Where1 = txt_username.Text.ToString();
             string tpwdhashed = sHA512Helper.sha512hash(tpwd);
@@ -260,22 +297,50 @@ public partial class EmployeePortal_ForgotPassword : System.Web.UI.Page
 
             string to = ds.Tables[0].Rows[0]["Emp_EmailID"].ToString();
 
-            using (MailMessage msg = new MailMessage())
+            //using (MailMessage msg = new MailMessage())
+            //{
+            //    msg.From = new MailAddress(from, "MDL - eConnect");
+            //    msg.To.Add(to);
+            //    msg.Subject = subject;
+            //    msg.Body = strbody;
+            //    msg.IsBodyHtml = true;
+
+            //    using (SmtpClient smtp = new SmtpClient())
+            //    {
+            //        smtp.Host = "relay.nic.in";
+            //        smtp.Port = 25;          // NIC relay usually works on 25
+            //        smtp.EnableSsl = false; // NIC relay = no SSL
+            //        smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+
+            //        smtp.Send(msg);
+            //    }
+            //}
+
+            from = "netbeans927@gmail.com";
+
+            using (MailMessage mail = new MailMessage())
             {
-                msg.From = new MailAddress(from, "MDL - eConnect");
-                msg.To.Add(to);
-                msg.Subject = subject;
-                msg.Body = strbody;
-                msg.IsBodyHtml = true;
+                mail.From = new MailAddress(from, "MAZAGON DOCK SHIPBUILDERS LIMITED");
+                mail.To.Add(to);
+                mail.Subject = "MAZAGON DOCK SHIPBUILDERS LIMITED :: Forgot Password";
+                mail.Body = strbody;
+                mail.IsBodyHtml = true;
 
                 using (SmtpClient smtp = new SmtpClient())
                 {
-                    smtp.Host = "relay.nic.in";
-                    smtp.Port = 25;          // NIC relay usually works on 25
-                    smtp.EnableSsl = false; // NIC relay = no SSL
-                    smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+                    smtp.Host = "smtp.gmail.com";
+                    smtp.Port = 587;
+                    smtp.EnableSsl = true;
+                    //smtp.Credentials = new NetworkCredential(
+                    //    "smtp@mx.ikf.co.in",
+                    //    "smtp*4478"
+                    //);
+                    smtp.Credentials = new NetworkCredential("netbeans927@gmail.com",
+                "rnnlweupujfawbqd");
 
-                    smtp.Send(msg);
+                    //   smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+
+                    smtp.Send(mail);
                 }
             }
         }

@@ -90,6 +90,8 @@
                                     </div>
                                 </td>
                             </tr>
+                            <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
+
                             <tr id="msg" runat="server">
                                 <td colspan="2" align="left" valign="top">Enter your Email Id below to receive an email with your password.
                                 </td>
@@ -169,4 +171,13 @@
         var d = new Date();
         $("#Image1").attr("src", "../../image_generater.ashx?" + d.getTime());
     }
+
+    $(function () {
+        var getErrorMsgs = $('#lbl_message').html();
+        var getErrorMsgs1 = $('#lbl_attempt').html();
+        if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+            $('.errors').hide();
+        }
+        $('#dlNewsAdmin > span:odd').addClass('odd');
+    });
 </script>

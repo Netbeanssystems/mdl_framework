@@ -148,7 +148,7 @@
              $(document).on("click", ".document", function () {                 
                  $filename = $(this).attr("data-file");                 
                  $document_name = $(this).attr("data-document");
-                 window.open(window.location.origin + "/aap/EmployeePortal/Control/ControlDocumentHandler.ashx?filename=" + $filename +"&DocumentName="+$document_name);
+                 window.open(window.location.origin + "/app/EmployeePortal/Control/ControlDocumentHandler.ashx?filename=" + $filename +"&DocumentName="+$document_name);
              })
          })
      </script>

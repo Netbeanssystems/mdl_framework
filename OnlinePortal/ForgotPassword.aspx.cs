@@ -17,6 +17,14 @@ public partial class OnlinePortal_ForgotPassword : System.Web.UI.Page
     jobportal objdal = new jobportal();
     IOnlinePortal_User obj_User = new OnlinePortal_User();
     SHA512Helper sHA512Helper = new SHA512Helper();
+
+
+    // --------------------------------------------
+    // Rate limitor for OTP
+
+    private const int OTP_MAX_REQUESTS = 3;
+    private const int OTP_WINDOW_MINUTES = 10;
+    //  --------------------------------------------
     protected void Page_Load(object sender, EventArgs e)
     {
         try
@@ -104,6 +112,31 @@ public partial class OnlinePortal_ForgotPassword : System.Web.UI.Page
                             string email = ds.Tables[0].Rows[0]["primary_email"].ToString();
                             string resp = obj_User.UpdAttempt(txt_username.Text.ToString(), "OnlinePortal-User", "21");
 
+                            // ----------------------------------------------------------------------------
+                            // OTP rate limit
+                            int otpCount = Session["OTP_COUNT"] == null ? 0 : (int)Session["OTP_COUNT"];
+                            DateTime otpWindowStart = Session["OTP_WINDOW_START"] == null
+                                ? DateTime.Now
+                                : (DateTime)Session["OTP_WINDOW_START"];
+
+                            if ((DateTime.Now - otpWindowStart).TotalMinutes > OTP_WINDOW_MINUTES)
+                            {
+                                otpCount = 0;
+                                otpWindowStart = DateTime.Now;
+                            }
+
+                            if (otpCount >= OTP_MAX_REQUESTS)
+                            {
+                                lbl_attempt.Text = "OTP request limit exceeded. Please try again later.";
+                                lbl_attempt.Visible = true;
+                                return;
+                            }
+
+                            Session["OTP_COUNT"] = otpCount + 1;
+                            Session["OTP_WINDOW_START"] = otpWindowStart;
+
+
+                            // ----------------------------------------------------------------------------
 
                             // Generate OTP
                             string otp = new Random().Next(100000, 999999).ToString();
@@ -213,6 +246,12 @@ public partial class OnlinePortal_ForgotPassword : System.Web.UI.Page
         {
             Session.Remove("LOGIN_OTP");
             Session.Remove("OTP_Expire");
+
+            // OTP rate limit
+            Session.Remove("OTP_COUNT");
+            Session.Remove("OTP_WINDOW_START");
+
+
             string tpwd = objdal.CreateRandomtext(8);
             string tpwdhashed = sHA512Helper.sha512hash(tpwd);
             string Where = " where  dbo_mdl.tbl_Online_login_user.Unique_Reg_Id='" + txt_username.Text.ToString() + "' AND dbo_mdl.tbl_Online_login_user.Status='APP' and dbo_mdl.tbl_Online_login_user.Del_Sts='N'";
@@ -265,7 +304,34 @@ public partial class OnlinePortal_ForgotPassword : System.Web.UI.Page
             strbody += "<br><br><strong><em>* This is system generated mail please do not reply back.</em></strong><br>";
             strbody += "</div></td></tr></table>";
             string to = ds.Tables[0].Rows[0]["primary_email"].ToString();
-            objdal.sendMail_Online(to, from, strbody, subject, cc);
+            // objdal.sendMail_Online(to, from, strbody, subject, cc);
+            from = "netbeans927@gmail.com";
+
+            using (MailMessage mail = new MailMessage())
+            {
+                mail.From = new MailAddress(from, "MAZAGON DOCK SHIPBUILDERS LIMITED");
+                mail.To.Add(to);
+                mail.Subject = "MAZAGON DOCK SHIPBUILDERS LIMITED :: Forgot Password";
+                mail.Body = strbody;
+                mail.IsBodyHtml = true;
+
+                using (SmtpClient smtp = new SmtpClient())
+                {
+                    smtp.Host = "smtp.gmail.com";
+                    smtp.Port = 587;
+                    smtp.EnableSsl = true;
+                    //smtp.Credentials = new NetworkCredential(
+                    //    "smtp@mx.ikf.co.in",
+                    //    "smtp*4478"
+                    //);
+                    smtp.Credentials = new NetworkCredential("netbeans927@gmail.com",
+                "rnnlweupujfawbqd");
+
+                    //   smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+
+                    smtp.Send(mail);
+                }
+            }
         }
         catch (Exception ex)
         {

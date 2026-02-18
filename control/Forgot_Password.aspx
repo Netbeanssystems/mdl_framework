@@ -109,6 +109,8 @@
                 </div>
                 <div class="container">
                     <div class="fullview loginbox">
+                     <asp:Label ID="lbl_attempt" runat="server" Font-Size="Large" Font-Bold="true" Style="color: Red; margin-left: 50px;" aria-live="polite" Visible="false"></asp:Label>
+
                         <ul>
                             <li>
                                 <label class="formLabel" for="normal">
@@ -191,4 +193,13 @@
         var d = new Date();
         $("#Image1").attr("src", "../image_generater.ashx?" + d.getTime());
     }
+
+    $(function () {
+        var getErrorMsgs = $('#lbl_message').html();
+        var getErrorMsgs1 = $('#lbl_attempt').html();
+        if (getErrorMsgs == '' || getErrorMsgs1 == '') {
+            $('.errors').hide();
+        }
+        $('#dlNewsAdmin > span:odd').addClass('odd');
+    });
 </script>

@@ -35,6 +35,13 @@ public partial class MDLApprentice_control_Login : System.Web.UI.Page
     #endregion
 
     #region Page Load
+
+    // --------------------------------------------
+    // Rate limitor for OTP
+
+    private const int OTP_MAX_REQUESTS = 3;
+    private const int OTP_WINDOW_MINUTES = 10;
+    //  --------------------------------------------
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack)
@@ -198,20 +205,46 @@ public partial class MDLApprentice_control_Login : System.Web.UI.Page
                                                         Data[0] = Session["Id"].ToString();
                                                         Data[1] = count.ToString();
                                                         string succcess = objlogin.AppUpdatetbl_login(Data);
-                                                Session["Pending_Vendor_Id"] = ds.Tables[0].Rows[0]["Id"].ToString();
-                                                Session["Pending_Vendor_Code"] = ds.Tables[0].Rows[0]["Username"].ToString();
+                                                        Session["Pending_Vendor_Id"] = ds.Tables[0].Rows[0]["Id"].ToString();
+                                                        Session["Pending_Vendor_Code"] = ds.Tables[0].Rows[0]["Username"].ToString();
 
-                                                // Generate OTP
-                                                string otp = new Random().Next(100000, 999999).ToString();
-                                                Session["LOGIN_OTP"] = otp;
-                                                Session["OTP_Expire"] = DateTime.Now.AddMinutes(5);
+                                                        // ----------------------------------------------------------------------------
+                                                        // OTP rate limit
+                                                        int otpCount = Session["OTP_COUNT"] == null ? 0 : (int)Session["OTP_COUNT"];
+                                                        DateTime otpWindowStart = Session["OTP_WINDOW_START"] == null
+                                                            ? DateTime.Now
+                                                            : (DateTime)Session["OTP_WINDOW_START"];
 
-                                                // Send OTP (Email/SMS)
-                                                 SendOtpToVendor(email, otp);
+                                                        if ((DateTime.Now - otpWindowStart).TotalMinutes > OTP_WINDOW_MINUTES)
+                                                        {
+                                                            otpCount = 0;
+                                                            otpWindowStart = DateTime.Now;
+                                                        }
 
-                                                // Show OTP modal popup
-                                                ScriptManager.RegisterStartupScript(this, this.GetType(), "openPopup", "document.getElementById('otpPopup').style.display='flex';", true);
-                                                Session["Attempt_Count"] = "";
+                                                        if (otpCount >= OTP_MAX_REQUESTS)
+                                                        {
+                                                            lbl_attempt.Text = "OTP request limit exceeded. Please try again later.";
+                                                            lbl_attempt.Visible = true;
+                                                            return;
+                                                        }
+
+                                                        Session["OTP_COUNT"] = otpCount + 1;
+                                                        Session["OTP_WINDOW_START"] = otpWindowStart;
+
+
+                                                        // ----------------------------------------------------------------------------
+
+                                                        // Generate OTP
+                                                        string otp = new Random().Next(100000, 999999).ToString();
+                                                        Session["LOGIN_OTP"] = otp;
+                                                        Session["OTP_Expire"] = DateTime.Now.AddMinutes(5);
+
+                                                        // Send OTP (Email/SMS)
+                                                         SendOtpToVendor(email, otp);
+
+                                                        // Show OTP modal popup
+                                                        ScriptManager.RegisterStartupScript(this, this.GetType(), "openPopup", "document.getElementById('otpPopup').style.display='flex';", true);
+                                                        Session["Attempt_Count"] = "";
                                                         string set = objlogin.App_Initialise_Admin_Count(username.ToString());
                                                       //  Response.Redirect("Apprentice_JobPost.aspx", false);
                                                     }
@@ -380,6 +413,12 @@ public partial class MDLApprentice_control_Login : System.Web.UI.Page
             // Clear OTP temp data
             Session.Remove("LOGIN_OTP");
             Session.Remove("OTP_Expire");
+
+            // OTP rate limit
+            Session.Remove("OTP_COUNT");
+            Session.Remove("OTP_WINDOW_START");
+
+
 
             Response.Redirect("Apprentice_JobPost.aspx", false);
         }
