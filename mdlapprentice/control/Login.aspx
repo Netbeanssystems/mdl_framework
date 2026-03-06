@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Login :: Job Portal :: Mazagon Dock Limited</title>
     <%--Added by akash--%>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link rel="stylesheet" href="../../assets/css/custom.css">
     <%--   End--%>
     <script type="text/javascript" src="../js/jquery.min.js"></script>
@@ -333,7 +333,8 @@
                                         <span style="font-weight: 600">User Name</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                             <img class="logimg" src="../../img/prsn.png" al="" />
-                                            <asp:TextBox ID="txt_username" runat="server" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" autocomplete="off" placeholder="यूजर का नाम / Username" TabIndex="1" ValidationGroup="login" MaxLength="32"></asp:TextBox>
+                                            <asp:TextBox ID="txt_username" runat="server" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" 
+                                                onpaste="return fasle" autocomplete="off" placeholder="यूजर का नाम / Username" TabIndex="1" ValidationGroup="login" MaxLength="32"></asp:TextBox>
                                             <asp:HiddenField ID="HDusername" runat="server" />
                                             <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Please enter username"
                                                 ControlToValidate="txt_username" ValidationGroup="login"></asp:RequiredFieldValidator>
@@ -344,7 +345,8 @@
                                         <span style="font-weight: 600">Password</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                             <img class="logimg" src="../../img/key.png" alt="" />
-                                            <asp:TextBox ID="txt_password" runat="server" onkeypress="validateKeypressCustom();" class="input_field inputform form-control" TextMode="Password" MaxLength="256" autocomplete="off" placeholder="पासवर्ड / Password" TabIndex="2" ValidationGroup="login"></asp:TextBox>
+                                            <asp:TextBox ID="txt_password" runat="server" onkeypress="validateKeypressCustom();" class="input_field inputform form-control" TextMode="Password" MaxLength="256" autocomplete="off" 
+                                                onpaste="return fasle" placeholder="पासवर्ड / Password" TabIndex="2" ValidationGroup="login"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <asp:RequiredFieldValidator ValidationGroup="login" ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter password"
                                                 ControlToValidate="txt_password">Please enter Password</asp:RequiredFieldValidator>

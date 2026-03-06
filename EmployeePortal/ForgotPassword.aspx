@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgot Password : MDL eConnect</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link rel="stylesheet" href="../assets/css/custom.css">
     <link rel="stylesheet" type="text/css" href="css/Singup.css">
     <script type="text/javascript" src="js/jquery.min.js"></script>
@@ -148,7 +148,8 @@
                             <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                 <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/prsn.png" />
 
-                                <asp:TextBox ID="txt_username" runat="server" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" class="width200 form-control" placeholder="P.No." aria-describedby="rfv_txt_username RegularExpressionValidator1" style="border: 1px solid #192c64;"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" runat="server" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" 
+                                    onpaste="return fasle" class="width200 form-control" placeholder="P.No." aria-describedby="rfv_txt_username RegularExpressionValidator1" style="border: 1px solid #192c64;"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server" ErrorMessage="Please Enter P No." ValidationGroup="confirm"
                                     ControlToValidate="txt_username" aria-live="polite"></asp:RequiredFieldValidator>
                                 <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red" ValidationExpression="^[0-9]*$" ValidationGroup="confirm" runat="server" ErrorMessage="Please enter a valid P No." aria-live="polite"></asp:RegularExpressionValidator>
@@ -163,7 +164,8 @@
                                             <asp:Image ID="Image1" runat="server" alt="verification code image enter the code shown in the image"/>
                                             <asp:ImageButton runat="server" ID="imgrefress" OnClick="imgrefress_Click" Style="margin-bottom: -7px; height: 62px; cursor: pointer;" ImageUrl="~/refresh_new.png" alt="Refresh CAPTCHA image"/>
                                         </p>
-                                        <asp:TextBox ID="txt_code" runat="server" MaxLength="6" class="inputtext refbtn" placeholder="Verification code" Style="margin: 0px 0px; height: 44px;" aria-describedby="RequiredFieldValidator2"></asp:TextBox>
+                                        <asp:TextBox ID="txt_code" runat="server" MaxLength="6" class="inputtext refbtn" placeholder="Verification code" Style="margin: 0px 0px; height: 44px;" 
+                                            onpaste="return fasle" aria-describedby="RequiredFieldValidator2"></asp:TextBox>
                                          <asp:HiddenField ID="HDcaptcha" runat="server" />
                                         <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter Verification code" ControlToValidate="txt_code" ValidationGroup="confirm" aria-live="polite"></asp:RequiredFieldValidator><br />
                                     </div>

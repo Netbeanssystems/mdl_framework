@@ -7,7 +7,7 @@
     <title>Online Vendor Registration - Mazagon Dock Limited</title>
     
     <%--Added by akash--%>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+	<link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link rel="stylesheet" href="../assets/css/custom.css">
     <%--   End--%>
 
@@ -551,7 +551,7 @@
                   </div>
                  <div class="sidDiv" >
                      <label for="txt_emailid">ईमेल आईडी / Email Id</label>
-                     <asp:TextBox ID="txt_emailid" runat="server" MaxLength="64" tabindex="0" aria-describedby="Req_txt_emailid" aria-label="Enter Email Id"></asp:TextBox>
+                     <asp:TextBox ID="txt_emailid" runat="server" MaxLength="64" tabindex="0" aria-describedby="Req_txt_emailid" aria-label="Enter Email Id" onpaste="return false"></asp:TextBox>
                      <asp:RequiredFieldValidator ID="Req_txt_emailid" runat="server" ValidationGroup="valid1"
                         ControlToValidate="txt_emailid" style="font-size: 13px;" Font-Bold="true" ForeColor="Red" aria-label="Enter Email Id" ErrorMessage="Enter Email Id">Please enter a valid credentials</asp:RequiredFieldValidator>
                      <asp:RegularExpressionValidator ID="RegularExpressiontxt_emailid" runat="server" aria-label="Enter valid Email "
@@ -574,7 +574,7 @@
                   </div>
                  <div class="sidDiv" >
                      <label for="txt_Password">पासवर्ड / Password</label>
-                     <asp:TextBox ID="txt_Password" aria-label="Enter Password"  onkeypress="validateKeypressCustom();" runat="server" CssClass="width200"
+                     <asp:TextBox ID="txt_Password" aria-label="Enter Password" onpaste="return false" onkeypress="validateKeypressCustom();" runat="server" CssClass="width200"
                         TextMode="Password" tabindex="0"></asp:TextBox>
 
                       <asp:RegularExpressionValidator ID="RegularExpressionValidator2"  style="font-size: 13px;" Font-Bold="true" ForeColor="Red"  runat="server" Display="Dynamic"
@@ -588,7 +588,7 @@
                   </div>
                  <div class="sidDiv" >
                      <label for="txt_Confirm_Password">पासवर्ड की पुष्टि करें / Confirm Password</label>
-                     <asp:TextBox ID="txt_Confirm_Password"  onkeypress="validateKeypressCustom();" aria-label="Enter Confirm Password"  runat="server" CssClass="width200"
+                     <asp:TextBox ID="txt_Confirm_Password"  onkeypress="validateKeypressCustom();"  aria-label="Enter Confirm Password"  runat="server" CssClass="width200" onpaste="return false"
                         TextMode="Password" tabindex="0"></asp:TextBox>
 
                        <asp:RegularExpressionValidator ID="RegularExpressionValidator3"  style="font-size: 13px;" Font-Bold="true" ForeColor="Red"  runat="server" Display="Dynamic"
@@ -670,7 +670,7 @@
                                        <span style="font-weight:600;font-size:15px;">वेंडर कोड / Vendor Code</span>
                                        <div style="display: flex;align-items: center; gap: 5px;margin-bottom:20px; flex-wrap: wrap;" >
                                           <img class="logimg" src="../img/prsn.png" al=""/>
-                                          <asp:TextBox ID="txt_vendor_code" onkeypress="validateKeypressAllSymbol();" runat="server" MaxLength="8"  class="input_field inputform form-control" tabindex="0"></asp:TextBox>
+                                          <asp:TextBox ID="txt_vendor_code" onkeypress="validateKeypressAllSymbol();" runat="server" MaxLength="8" onpaste="return false" class="input_field inputform form-control" tabindex="0"></asp:TextBox>
 
                                            <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_vendor_code" ID="RegularExpressionValidator6" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[A-Za-z0-9]*$" ValidationGroup="renew" runat="server" ErrorMessage="Please enter a valid credentials"></asp:RegularExpressionValidator>
@@ -685,7 +685,7 @@
                                        <div style="display: flex;align-items: center; gap: 5px;margin-bottom:20px;flex-wrap: wrap; ">
                                           <img class="logimg" src="../img/prsn.png" al=""/>
                                           <asp:TextBox ID="txt_re_username" onkeypress="validateKeypressemail();" 
-										  onblur="if (!/^[A-Za-z0-9@.-]*$/.test(this.value)) { this.value = ''; }" runat="server" MaxLength="80" class="input_field inputform form-control" tabindex="0"></asp:TextBox>
+										  onblur="if (!/^[A-Za-z0-9@.-]*$/.test(this.value)) { this.value = ''; }" runat="server" MaxLength="80" class="input_field inputform form-control" tabindex="0" onpaste="return fasle"></asp:TextBox>
                                          
                                            <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_re_username" ID="RegularExpressionValidator5" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ValidationGroup="renew" runat="server" ErrorMessage="Please enter a valid credentials"></asp:RegularExpressionValidator>
@@ -699,7 +699,7 @@
                                        <span style="font-weight:600;font-size:15px;">Password <span class="redap">*</span></span>
                                        <div style="display: flex;align-items: center; gap: 5px;margin-bottom:15px ; flex-wrap:wrap;">
                                           <img  class="logimg" src="../img/key.png"  alt="" />
-                                          <asp:TextBox ID="txt_re_password" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" TextMode="Password" tabindex="0"></asp:TextBox>
+                                          <asp:TextBox ID="txt_re_password" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" TextMode="Password" tabindex="0" onpaste="return false"></asp:TextBox>
                                           <asp:HiddenField ID="HD_encryptedtxt_re_password" runat="server" />
                                           <asp:RequiredFieldValidator ID="rfv_txt_re_password" runat="server" Font-Bold="true" ForeColor="Red" ValidationGroup="renew"
                                              ControlToValidate="txt_re_password" ErrorMessage="Enter Password">Enter Password</asp:RequiredFieldValidator>
@@ -722,7 +722,7 @@
                                           </p>
                                        </div>
                                        <div class=" ">
-                                          <asp:TextBox ID="txtRenewalVerificationCode" runat="server" class="inputtext fillcaptch" autocomplete="off" tabindex="0" MaxLength="6"
+                                          <asp:TextBox ID="txtRenewalVerificationCode" runat="server" class="inputtext fillcaptch" autocomplete="off" onpaste="return false" tabindex="0" MaxLength="6"
                                              ></asp:TextBox>
                                           <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter Verification Code"
                                              ControlToValidate="txtRenewalVerificationCode" ValidationGroup="renew">Please Enter Verification Code</asp:RequiredFieldValidator>
@@ -781,7 +781,7 @@
                                        <span style="font-weight:600;font-size:15px;">ईमेल आईडी / Email Id</span>
                                        <div style="display: flex;align-items: center; gap: 5px;margin-bottom:20px; flex-wrap: wrap;">
                                           <img class="logimg" src="../img/prsn.png" al=""/>
-                                          <asp:TextBox ID="txt_username" runat="server" MaxLength="64" onblur="if (!/^[A-Za-z0-9@._ -]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" tabindex="0"></asp:TextBox>
+                                          <asp:TextBox ID="txt_username" runat="server" MaxLength="64" onpaste="return false" onblur="if (!/^[A-Za-z0-9@._ -]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" tabindex="0"></asp:TextBox>
                                           
                                            <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator4" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" ValidationGroup="login" runat="server" ErrorMessage="Please enter a valid Credential"></asp:RegularExpressionValidator>
@@ -795,7 +795,7 @@
                                        <span style="font-weight:600;font-size:15px;">Password</span>
                                        <div style="display: flex;align-items: center; gap: 5px;margin-bottom:15px ; flex-wrap:wrap;">
                                           <img  class="logimg" src="../img/key.png"  alt="" />
-                                          <asp:TextBox ID="txt_log_password"  onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control"
+                                          <asp:TextBox ID="txt_log_password"  onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" onpaste="return false"
                                              TextMode="Password" tabindex="0"></asp:TextBox>
                                           <asp:HiddenField ID="HD_encryptedtxt_log_password" runat="server" />
                                           <asp:RequiredFieldValidator ID="Req_txt_password" runat="server" Font-Bold="true" ForeColor="Red" ValidationGroup="login"
@@ -824,7 +824,7 @@
                                   <%--  </ContentTemplate>
                                  </asp:UpdatePanel>--%>
                                    <div class=" ">
-                                          <asp:TextBox ID="txtloginVerification" class="inputtext fillcaptch" runat="server" autocomplete="off" tabindex="0" MaxLength="6"
+                                          <asp:TextBox ID="txtloginVerification" class="inputtext fillcaptch" runat="server" autocomplete="off" tabindex="0" MaxLength="6" onpaste="return false"
                                              ></asp:TextBox>
                                           <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter Verification Code"
                                              ControlToValidate="txtloginVerification" ValidationGroup="login"><span class="redap">*</span></asp:RequiredFieldValidator>

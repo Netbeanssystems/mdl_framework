@@ -141,7 +141,8 @@
                             <li>
                                 <label for="txt_username">Email Id </label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" runat="server"  onkeypress="" class="width200" placeholder="Primary Email ID" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }"  autocomplete="off" MaxLength="64" aria-describedby="rev_txt_username"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" runat="server"  onkeypress="" class="width200" placeholder="Primary Email ID" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" 
+                                    onpaste="return fasle" autocomplete="off" MaxLength="64" aria-describedby="rev_txt_username"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server" ValidationGroup="test" ErrorMessage="Please enter username"
                                     ControlToValidate="txt_username"></asp:RequiredFieldValidator>
                                 <asp:RegularExpressionValidator
@@ -172,7 +173,7 @@
                             <!--</li>
                             <li>-->
                                 <i class="fa fa-key" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_code" autocomplete="off" runat="server" MaxLength="6" placeholder="Verification Code" aria-describedby="info"></asp:TextBox>
+                                <asp:TextBox ID="txt_code" autocomplete="off" runat="server" MaxLength="6" placeholder="Verification Code" aria-describedby="info" onpaste="return fasle"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ValidationGroup="test" ErrorMessage="Please enter security code" ControlToValidate="txt_code">*</asp:RequiredFieldValidator>
                                 <br />
                                 <span class="distfrmabove" id="info">(Please type the Verification Code)</span>

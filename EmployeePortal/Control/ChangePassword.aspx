@@ -82,7 +82,7 @@
                     <li>
                         <label>Old Password</label>
                         <i class="fa fa-key" aria-hidden="true"></i>
-                        <asp:TextBox ID="txt_old_pass" runat="server" onkeypress="validateKeypressCustom();" class="input_field" placeholder="Old Password" TextMode="Password"></asp:TextBox>
+                        <asp:TextBox ID="txt_old_pass" runat="server" onkeypress="validateKeypressCustom();" class="input_field" placeholder="Old Password" onpaste="return fasle" TextMode="Password"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Please enter old password"
                             ControlToValidate="txt_old_pass" Display="Dynamic" SetFocusOnError="true">*</asp:RequiredFieldValidator>
                         <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender2" runat="server" FilterType="UppercaseLetters,LowercaseLetters"
@@ -93,7 +93,7 @@
                     <li>
                         <label>New Password</label>
                         <i class="fa fa-key" aria-hidden="true"></i>
-                        <asp:TextBox ID="txt_new_pass" runat="server" onkeypress="validateKeypressCustom();" class="input_field" placeholder="New Password" TextMode="Password"></asp:TextBox>
+                        <asp:TextBox ID="txt_new_pass" runat="server" onkeypress="validateKeypressCustom();" class="input_field" placeholder="New Password" TextMode="Password" onpaste="return fasle"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="RequiredFieldValidator3" runat="server" ErrorMessage="Please enter new password"
                             ControlToValidate="txt_new_pass" Display="Dynamic" SetFocusOnError="true">*</asp:RequiredFieldValidator>
                         <asp:CompareValidator ID="CompareValidator1" runat="server" ControlToValidate="txt_old_pass" ControlToCompare="txt_new_pass"
@@ -109,7 +109,7 @@
                     <li>
                         <label>Confirm Password</label>
                         <i class="fa fa-key" aria-hidden="true"></i>
-                        <asp:TextBox ID="txt_con_pass" runat="server" onkeypress="validateKeypressCustom();" class="input_field" placeholder="Confirm Password" TextMode="Password"></asp:TextBox>
+                        <asp:TextBox ID="txt_con_pass" runat="server" onkeypress="validateKeypressCustom();" class="input_field" placeholder="Confirm Password" TextMode="Password" onpaste="return fasle"></asp:TextBox>
                         <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter confirm password"
                             ControlToValidate="txt_con_pass" Display="Dynamic" SetFocusOnError="true">*</asp:RequiredFieldValidator>
                         <asp:CompareValidator ID="CompareValidator2" runat="server" ControlToValidate="txt_con_pass" ControlToCompare="txt_new_pass"

@@ -7,7 +7,7 @@
     <title>Login :: MDL Aprentice :: Mazagon Dock Shipbuilders Limited</title>
 
     <%--Added by akash--%>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
    
     <%--   End--%>
     <script type="text/javascript" src="js/jquery.min.js"></script>
@@ -409,7 +409,8 @@
                                      <label for="txtUserName"><span style="font-weight: 600">User Name</span></label>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                             <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/prsn.png" alt="" />
-                                            <asp:TextBox ID="txtUserName" onkeypress="validateKeypressAllSymbol();" autocomplete="off"  runat="server" MaxLength="64" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" placeholder="यूजर का नाम / Username" TabIndex="2" aria-describedby="RequiredFieldValidator1 RegularExpressionValidator1"></asp:TextBox>
+                                            <asp:TextBox ID="txtUserName" onkeypress="validateKeypressAllSymbol();" autocomplete="off"  runat="server" MaxLength="64"  onpaste="return fasle"
+                                                onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" placeholder="यूजर का नाम / Username" TabIndex="2" aria-describedby="RequiredFieldValidator1 RegularExpressionValidator1"></asp:TextBox>
                                             <asp:HiddenField ID="HDusername" runat="server" />
                                             <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Please enter username" ValidationGroup="login"
                                                 ControlToValidate="txtUserName" aria-live="polite">Please Enter User Name</asp:RequiredFieldValidator>
@@ -421,7 +422,7 @@
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                             <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/key.png" alt="" />
                                             <asp:TextBox ID="txtPassword" runat="server" onkeypress="validateKeypressCustom();" class="input_field inputform form-control" TextMode="Password" TabIndex="3"
-                                                autocomplete="off" MaxLength="256" placeholder="पासवर्ड /Password" aria-describedby="RequiredFieldValidator2"></asp:TextBox>
+                                               onpaste="return fasle" autocomplete="off" MaxLength="256" placeholder="पासवर्ड /Password" aria-describedby="RequiredFieldValidator2"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter password" ValidationGroup="login"
                                                 ControlToValidate="txtPassword" aria-live="polite">Please Enter Password</asp:RequiredFieldValidator>

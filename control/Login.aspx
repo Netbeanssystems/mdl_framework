@@ -6,7 +6,7 @@
     <title> Welcome to Mazagon Dock Shipbuilders Limited</title>
 
     <%--Added by akash--%>
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous"> 
+      <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" /> 
      <link rel="stylesheet" href="../../assets/css/custom.css"> 
     <%--   End--%>
 
@@ -299,7 +299,8 @@
                                         <span style="font-weight: 600">User Name</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                             <img class="logimg" src="../img/prsn.png" al="" />
-                                            <asp:TextBox ID="txtUserName" runat="server" class="input_field inputform form-control" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32" AutoCompleteType="Disabled" autocomplete="off" TabIndex="1"></asp:TextBox>
+                                            <asp:TextBox ID="txtUserName" runat="server" class="input_field inputform form-control" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }"
+                                                onpaste="return fasle" MaxLength="32" AutoCompleteType="Disabled" autocomplete="off" TabIndex="1"></asp:TextBox>
                                             <asp:HiddenField ID="HDusername" runat="server" />
                                             <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txtUserName" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[A-Za-z0-9@.]*$" ValidationGroup="submit" runat="server" ErrorMessage="Please enter a valid username"></asp:RegularExpressionValidator>
@@ -313,7 +314,8 @@
                                         <span style="font-weight: 600">Password</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                             <img class="logimg" src="../img/key.png" alt="" />
-                                            <asp:TextBox ID="txtPassword" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" AutoCompleteType="Disabled" TextMode="Password" autocomplete="off" TabIndex="2"></asp:TextBox>
+                                            <asp:TextBox ID="txtPassword" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" AutoCompleteType="Disabled"
+                                                onpaste="return fasle" TextMode="Password" autocomplete="off" TabIndex="2"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <asp:RequiredFieldValidator ID="rfd2" ControlToValidate="txtPassword" runat="server"
                                                 ErrorMessage="Please Enter Password" Display="Dynamic" SetFocusOnError="true"

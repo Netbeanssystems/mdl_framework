@@ -302,7 +302,7 @@
                                         <span style="font-weight: 600; font-size: 15px;">User Name</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                             <img class="logimg" src="../../img/prsn.png" al="" />
-                                            <asp:TextBox ID="txt_username" runat="server" autocomplete="off" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32" class="input_field inputform form-control" Style="width: 70% !important;" TabIndex="1"></asp:TextBox>
+                                            <asp:TextBox ID="txt_username" runat="server" autocomplete="off" onpaste="return false" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32" class="input_field inputform form-control" Style="width: 70% !important;" TabIndex="1"></asp:TextBox>
 
                                             <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[A-Za-z0-9@.]*$" ValidationGroup="Login" runat="server" ErrorMessage="Please enter a valid credentials"></asp:RegularExpressionValidator>
@@ -319,7 +319,7 @@
                                         <span style="font-weight: 600; font-size: 15px;">Password</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                             <img class="logimg" src="../../img/key.png" alt="" />
-                                            <asp:TextBox ID="txt_password" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control"
+                                            <asp:TextBox ID="txt_password" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" onpaste="return false"
                                                 TextMode="Password" TabIndex="2" Style="width: 70% !important;"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterType="Custom,UppercaseLetters,LowercaseLetters"

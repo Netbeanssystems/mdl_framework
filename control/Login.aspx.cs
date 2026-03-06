@@ -96,6 +96,20 @@ public partial class control_Login : System.Web.UI.Page
                 myCookie.Values["brower"] = lblbrower.Text.ToString();
                 myCookie.Values["IP"] = userip;
                 myCookie.Values["Keys"] = obj.ToString();
+
+
+
+                // 🔐 Force secure settings
+                myCookie.HttpOnly = true;
+                myCookie.Secure = Request.IsSecureConnection;
+                myCookie.SameSite = SameSiteMode.Strict;
+
+                // ✅ THIS IS THE IMPORTANT LINE
+                myCookie.Path = "/app";   // <-- force /app here
+
+                // Optional but good
+                myCookie.Domain = Request.Url.Host;
+
                 Response.Cookies.Add(myCookie);
                 //cookie
 

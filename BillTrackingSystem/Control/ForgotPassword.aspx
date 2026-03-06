@@ -95,7 +95,8 @@
                             <li>
                                 <label>Username</label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" placeholder="Username" autocomplete="off" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" runat="server" MaxLength="32" class="width200"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" placeholder="Username" autocomplete="off" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" runat="server"
+                                    onpaste="return fasle" MaxLength="32" class="width200"></asp:TextBox>
                                 <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                     ValidationExpression="^[A-Za-z0-9@.]*$" ValidationGroup="submit" runat="server" ErrorMessage="Please enter a valid username"></asp:RegularExpressionValidator>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" ValidationGroup="Submit" runat="server" ErrorMessage="Please enter username"

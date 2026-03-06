@@ -125,7 +125,8 @@
                             <li>
                                 <label for="txt_username">Vendor Code </label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" autocomplete="off" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" placeholder="Vendor Code" runat="server" class="width200" MaxLength="8" TabIndex="1"  aria-describedby="rfv_txt_username"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" autocomplete="off" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" placeholder="Vendor Code" 
+                                    onpaste="return fasle" runat="server" class="width200" MaxLength="8" TabIndex="1"  aria-describedby="rfv_txt_username"></asp:TextBox>
                                  <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[0-9]*$" ValidationGroup="submit" runat="server" ErrorMessage="Please enter a valid vendor code"></asp:RegularExpressionValidator>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server" ErrorMessage="Please enter a valid vendor code" ValidationGroup="submit"

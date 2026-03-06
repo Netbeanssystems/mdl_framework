@@ -8,7 +8,8 @@
     <title>Login :: MDL Retired Executive :: Mazagon Dock Shipbuilders Limited</title>
 
     <%--Added by akash--%>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <%--<link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />--%>
+   <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link rel="stylesheet" href="../assets/css/custom.css">
     <%--   End--%>
 
@@ -194,7 +195,8 @@
                                         <label for="txtUserName"><b>यूज़र नेम / User Name</b></label>
                                         <div style="display: flex; align-items: center; gap: 5px;">
                                             <img src="./assets/images/prsn.png" alt="" class="image2">
-                                            <asp:TextBox ID="txtUserName" runat="server" MaxLength="32" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="form-control" placeholder="P.No." TabIndex="1" autocomplete="off" ValidationGroup="login"></asp:TextBox>
+                                            <asp:TextBox ID="txtUserName" runat="server" MaxLength="32" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="form-control" 
+                                                placeholder="P.No." TabIndex="1" autocomplete="off" ValidationGroup="login" onpaste="return false"></asp:TextBox>
 
                                             <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txtUserName" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                                 ValidationExpression="^[A-Za-z0-9]*$" ValidationGroup="login" runat="server" ErrorMessage=""></asp:RegularExpressionValidator>
@@ -210,7 +212,7 @@
                                         <div style="display: flex; align-items: center; gap: 5px;">
                                             <img src="./assets/images/prsn.png" alt="" class="image2">
                                             <asp:TextBox ID="txtPassword" runat="server" class="form-control" onkeypress="validateKeypressCustom();" TextMode="Password" TabIndex="2" ValidationGroup="login"
-                                                autocomplete="off" placeholder="पासवर्ड /Password"></asp:TextBox>
+                                                onpaste="return false" autocomplete="off" placeholder="पासवर्ड /Password"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" Font-Bold="true" ForeColor="Red" ErrorMessage="Please enter password" ValidationGroup="login"
                                                 ControlToValidate="txtPassword">*</asp:RequiredFieldValidator>

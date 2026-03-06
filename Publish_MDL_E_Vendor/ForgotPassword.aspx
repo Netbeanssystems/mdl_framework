@@ -91,7 +91,7 @@
                             <li>
                                 <label for="txt_username">Email Id <span class="star">*</span></label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" autocomplete="off" runat="server"  MaxLength="64" onblur="if (!/^[A-Za-z0-9@.- _]*$/.test(this.value)) { this.value = ''; }" class="width200" placeholder="Email Id" TabIndex="1" aria-describedby="rev_txt_username"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" autocomplete="off" runat="server" onpaste="return false" MaxLength="64" onblur="if (!/^[A-Za-z0-9@.- _]*$/.test(this.value)) { this.value = ''; }" class="width200" placeholder="Email Id" TabIndex="1" aria-describedby="rev_txt_username"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server" ErrorMessage="Please enter username" ValidationGroup="submit" ControlToValidate="txt_username">*</asp:RequiredFieldValidator>
                                 <asp:RegularExpressionValidator ID="rev_txt_username" runat="server" ErrorMessage="Please enter valid Email Id" ValidationGroup="submit" ControlToValidate="txt_username" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"></asp:RegularExpressionValidator> 
                             </li>

@@ -15,7 +15,7 @@
     <title>Login :: Job Portal :: Mazagon Dock Limited</title>
 
     <%--Added by --%>
-<%--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">--%>
+<%--    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />--%>
 
      <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link rel="stylesheet" href="../assets/css/custom.css">
@@ -288,7 +288,8 @@
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                             <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/prsn.png" alt="" />
 
-                                            <asp:TextBox ID="txtUserName" aria-describedby="RegularExpressionValidator1" runat="server" MaxLength="32" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="inputform form-control input_field" placeholder="यूजर का नाम / Username" TabIndex="1" autocomplete="off"></asp:TextBox>
+                                            <asp:TextBox ID="txtUserName" aria-describedby="RegularExpressionValidator1" runat="server" onpaste="return fasle"
+                                                MaxLength="32" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="inputform form-control input_field" placeholder="यूजर का नाम / Username" TabIndex="1" autocomplete="off"></asp:TextBox>
                                             <asp:HiddenField ID="HDusername" runat="server" />
 
                                             <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txtUserName" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
@@ -304,7 +305,7 @@
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                             <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/key.png" alt="" />
                                             <asp:TextBox ID="txtPassword" runat="server" onkeypress="validateKeypressCustom();" aria-describedby="RequiredFieldValidator2" class="inputform form-control input_field" TextMode="Password" TabIndex="2"
-                                                autocomplete="off" placeholder="पासवर्ड /Password"></asp:TextBox>
+                                                autocomplete="off" placeholder="पासवर्ड /Password" onpaste="return fasle"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" Font-Bold="true" ForeColor="Red" ErrorMessage="Please enter password" ValidationGroup="login"
                                                 ControlToValidate="txtPassword">*</asp:RequiredFieldValidator>

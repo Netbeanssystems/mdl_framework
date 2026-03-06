@@ -7,7 +7,7 @@
     <title>Login: Online Portal- Retired Executives:: Mazagon Dock Shipbuilders Limited</title>
 
     <%--Added by akash--%>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
     <link rel="stylesheet" href="../../assets/css/custom.css">
     <%--   End--%>
 
@@ -325,7 +325,7 @@
                                         <span style="font-weight: 600">User Name</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                             <img class="logimg" src="../../img/prsn.png" al="" />
-                                            <asp:TextBox ID="txt_username" runat="server" onkeypress="validateKeypressCustom();" autocomplete="off" MaxLength="32"
+                                            <asp:TextBox ID="txt_username" runat="server" onkeypress="validateKeypressCustom();" autocomplete="off" MaxLength="32" onpaste="return false"
                                                 onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" class="input_field inputform form-control" placeholder="यूजर का नाम / Username" TabIndex="1"></asp:TextBox>
 
                                             <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
@@ -340,7 +340,8 @@
                                         <span style="font-weight: 600">Password</span>
                                         <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                             <img class="logimg" src="../../img/key.png" alt="" />
-                                            <asp:TextBox ID="txt_password" runat="server" class="input_field inputform form-control" onkeypress="validateKeypressCustom();" TextMode="Password" autocomplete="off" placeholder="पासवर्ड / Password" TabIndex="2"></asp:TextBox>
+                                            <asp:TextBox ID="txt_password" runat="server" class="input_field inputform form-control" onkeypress="validateKeypressCustom();"
+                                                onpaste="return false" TextMode="Password" autocomplete="off" placeholder="पासवर्ड / Password" TabIndex="2"></asp:TextBox>
                                             <asp:HiddenField ID="HDPassword" runat="server" />
                                             <asp:RequiredFieldValidator ID="RequiredFieldValidator2" Font-Bold="true" ForeColor="Red" runat="server" ErrorMessage="Please enter password" ValidationGroup="login"
                                                 ControlToValidate="txt_password">Please enter Password</asp:RequiredFieldValidator>
@@ -356,7 +357,8 @@
                                             </p>
                                         </div>
                                         <div class=" row">
-                                            <asp:TextBox ID="txt_login_verify" runat="server" placeholder="Catpcha" ValidationGroup="Submit" class="inputtext fillcaptch" TabIndex="3" onpaste="return false" ondrag="return false" ondrop="return false"
+                                            <asp:TextBox ID="txt_login_verify" runat="server" placeholder="Catpcha" ValidationGroup="Submit" class="inputtext fillcaptch" 
+                                                TabIndex="3" onpaste="return false" ondrag="return false" ondrop="return false"
                                                 MaxLength="6"></asp:TextBox>
                                                <asp:HiddenField ID="HDcaptcha" runat="server" />
                                         </div>

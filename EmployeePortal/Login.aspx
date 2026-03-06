@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Login :: MDL Employee Portal :: Mazagon Dock Shipbuilders Limited</title>
     <%--Added by akash--%>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link href="../Content/bootstrap.min.css" rel="stylesheet" runat="server" />
 
     <link rel="stylesheet" href="../assets/css/custom.css">
     <%--   End--%>
@@ -397,7 +397,8 @@
                                   <label for="txtUserName">  <span style="font-weight: 600">P.No</span></label>
                                     <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                         <img style="border-radius: 5px; height: 40px; box-shadow: 0px 0px 8px 3px #00000014;" src="../img/prsn.png" />
-                                        <asp:TextBox ID="txtUserName" onkeypress="validateKeypressCustom();" runat="server" Width="418px" Height="40px" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" class="form-control loginfirld" placeholder="P.No." TabIndex="1" autocomplete="off" ValidationGroup="login" aria-describedby="RequiredFieldValidator1 RegularExpressionValidator1"></asp:TextBox>
+                                        <asp:TextBox ID="txtUserName" onkeypress="validateKeypressCustom();" runat="server" Width="418px" Height="40px" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" class="form-control loginfirld" 
+                                            onpaste="return fasle" placeholder="P.No." TabIndex="1" autocomplete="off" ValidationGroup="login" aria-describedby="RequiredFieldValidator1 RegularExpressionValidator1"></asp:TextBox>
                                         <asp:HiddenField ID="HDusername" runat="server" />
                                         <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Please Enter your P.No." ValidationGroup="login"
                                             ControlToValidate="txtUserName"></asp:RequiredFieldValidator>

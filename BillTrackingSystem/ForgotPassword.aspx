@@ -100,7 +100,7 @@
                                 <label for="txt_username">Vendor Code </label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
                                 <asp:TextBox ID="txt_username" autocomplete="off" runat="server" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))"
-                                    class="width200" placeholder="Vendor Code" TabIndex="1"  aria-describedby="rfv_txt_username"></asp:TextBox>
+                                   onpaste="return fasle" class="width200" placeholder="Vendor Code" TabIndex="1"  aria-describedby="rfv_txt_username"></asp:TextBox>
                                 <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                     ValidationExpression="^[0-9]*$" ValidationGroup="submit" runat="server" ErrorMessage="Please enter a valid Vendor Code"></asp:RegularExpressionValidator>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" ValidationGroup="Submit" runat="server" ErrorMessage="Please enter Vendor Code"

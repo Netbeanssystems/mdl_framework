@@ -118,7 +118,7 @@
                             <li>
                                 <label>Username</label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" placeholder="Username" autocomplete="off" runat="server" class="width200" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" placeholder="Username" autocomplete="off" runat="server" class="width200" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32" onpaste="return fasle"></asp:TextBox>
                                 
                             </li>
                             <li>
@@ -155,7 +155,7 @@
                             </li>
                             <li>
                                 <i class="fa fa-key" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_code" runat="server" placeholder="Verification code" autocomplete="off" MaxLength="6"></asp:TextBox>
+                                <asp:TextBox ID="txt_code" runat="server" placeholder="Verification code" autocomplete="off" MaxLength="6" onpaste="return fasle"></asp:TextBox>
                           <asp:HiddenField ID="HDcaptcha" runat="server" />
                                 <span class="distfrmabove">(Please type the above code.)</span>
                             </li>

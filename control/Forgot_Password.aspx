@@ -117,7 +117,7 @@
                                     <asp:Label ID="lblUserName" runat="server" Text="User Name"></asp:Label>
                                     <span class="star">*</span>
                                 </label>
-                                <asp:TextBox ID="txtUserName" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32" autocomplete="off" runat="server"></asp:TextBox>
+                                <asp:TextBox ID="txtUserName" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" MaxLength="32" autocomplete="off" runat="server" onpaste="return fasle"></asp:TextBox>
 
                                 <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txtUserName" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                     ValidationExpression="^[A-Za-z0-9@.]*$" ValidationGroup="submit" runat="server" ErrorMessage="Please enter a valid username"></asp:RegularExpressionValidator>

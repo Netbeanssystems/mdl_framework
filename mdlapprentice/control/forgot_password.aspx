@@ -113,7 +113,7 @@
                                 <li>
                                     <label>Username</label>
                                     <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                    <asp:TextBox ID="txt_username" runat="server" CssClass="widthfull" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" placeholder="Username" AutoCompleteType="Disabled" MaxLength="64"></asp:TextBox>
+                                    <asp:TextBox ID="txt_username" runat="server" CssClass="widthfull" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" placeholder="Username" AutoCompleteType="Disabled" MaxLength="64" onpaste="return fasle"></asp:TextBox>
                                     <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server" ErrorMessage="Please enter username" ValidationGroup="submit"
                                         ControlToValidate="txt_username"></asp:RequiredFieldValidator>
                                     <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red" ValidationExpression="^[A-Za-z0-9@.]*$" ValidationGroup="submit" runat="server" ErrorMessage="Please enter a valid username"></asp:RegularExpressionValidator>
@@ -144,7 +144,7 @@
 
                                 <li>
                                     <i class="fa fa-key" aria-hidden="true"></i>
-                                    <asp:TextBox ID="txt_code" autocomplete="off" runat="server" placeholder="Verification code" MaxLength="6"></asp:TextBox>
+                                    <asp:TextBox ID="txt_code" autocomplete="off" runat="server" placeholder="Verification code" MaxLength="6" onpaste="return fasle"></asp:TextBox>
                                    <%-- <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter security code" ControlToValidate="txt_code" ValidationGroup="submit"></asp:RequiredFieldValidator><br />
                                     <span class="distfrmabove">(Please type the above code.)</span>--%>
                                 </li>

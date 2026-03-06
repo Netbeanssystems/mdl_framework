@@ -75,7 +75,7 @@
                             <li>
                                 <label>Username</label>
                                 <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" autocomplete="off" 
+                                <asp:TextBox ID="txt_username" autocomplete="off"  onpaste="return false"
 onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" placeholder="Username" runat="server" class="width200"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="rfv_txt_username" runat="server"  Font-Bold="true" ForeColor="Red" ErrorMessage="Please enter username" ValidationGroup="submit"
                                     ControlToValidate="txt_username"></asp:RequiredFieldValidator>
@@ -103,7 +103,7 @@ onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" placehol
                             </li>
                             <li>
                                 <i class="fa fa-key" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_code" autocomplete="off"  runat="server" placeholder="Verification code" MaxLength="6"></asp:TextBox>
+                                <asp:TextBox ID="txt_code" autocomplete="off"  runat="server" placeholder="Verification code" MaxLength="6" onpaste="return false"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server"  Font-Bold="true" ForeColor="Red" ErrorMessage="Please enter security code" ControlToValidate="txt_code" ValidationGroup="submit"></asp:RequiredFieldValidator><br />
                                  <asp:HiddenField ID="HDcaptcha" runat="server" />
                                 <span class="distfrmabove">(Please type the answer.)</span>

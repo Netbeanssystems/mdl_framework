@@ -58,61 +58,61 @@
 
 
     <%--//--%>
+  <script>
+      window.onload = function () {
+
+          //document.getElementById("txt_pan_no").type = "password";
+          document.getElementById("<%= txt_pan_no.ClientID %>").type = "password";
+          //document.getElementById("txt_GST_Number").type = "password";
+          document.getElementById("<%= txt_GST_Number.ClientID %>").type = "password";
+
+      };
+  </script>
+
+
     <script type="text/javascript">
         $(document).ready(function () {
-            $('#txt_pan_no').blur(function () {
-                var PAN_Number = $('#txt_pan_no').val();
-                var GST_Number = $('#txt_GST_Number').val();
 
-                if (PAN_Number != '' && GST_Number != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: "financial_information.aspx/Check_IS_GST_PAN_VALID",
-                        data: "{'PAN_Number': '" + PAN_Number + "',GST_Number:'" + GST_Number + "'}",
-                        contentType: "application/json; charset=utf-8",
-                        dataType: "json",
-                        success: function (msg) {
-                            if (msg.d != '') {
-                                alert(msg.d);
-                                $('#txt_GST_Number').val('');
-                            }
-                        },
-                        failure: function (msg) {
-                            alert(msg.d);
+            var panSelector = '#<%= txt_pan_no.ClientID %>';
+        var gstSelector = '#<%= txt_GST_Number.ClientID %>';
+
+        $(panSelector + ',' + gstSelector).blur(function () {
+
+            var GST_Number = $(gstSelector).val();
+
+            if (GST_Number && GST_Number.trim() !== '') {
+
+                $.ajax({
+                    type: "POST",
+                    url: "financial_information.aspx/Check_IS_GST_PAN_VALID",
+                    data: JSON.stringify({
+                        GST_Number: GST_Number
+                    }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+
+                    success: function (response) {
+
+                        if (response.d && response.d !== '') {
+
+                            alert(response.d);
+
+                            $(gstSelector).val('');
+                            $(gstSelector).focus();
                         }
-                    });
-                }
-            });
+                    },
+
+                    error: function () {
+
+                        alert("Error validating GST Number");
+
+                    }
+                });
+            }
 
         });
-    </script>
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('#txt_GST_Number').blur(function () {
-                var PAN_Number = $('#txt_pan_no').val();
-                var GST_Number = $('#txt_GST_Number').val();
 
-                if (PAN_Number != '' && GST_Number != '') {
-                    $.ajax({
-                        type: "POST",
-                        url: "financial_information.aspx/Check_IS_GST_PAN_VALID",
-                        data: "{'PAN_Number': '" + PAN_Number + "',GST_Number:'" + GST_Number + "'}",
-                        contentType: "application/json; charset=utf-8",
-                        dataType: "json",
-                        success: function (msg) {
-                            if (msg.d != '') {
-                                alert(msg.d);
-                                $('#txt_GST_Number').val('');
-                            }
-                        },
-                        failure: function (msg) {
-                            alert(msg.d);
-                        }
-                    });
-                }
-            });
-
-        });
+    });
     </script>
 
     <%--//--%>
@@ -214,7 +214,13 @@
                                     <span class="star">*</span>
                                 </td>
                                 <td width="79%" align="left" valign="middle" style="margin-bottom:12px !important">
-                                    <asp:TextBox ID="txt_pan_no" runat="server" CssClass="width320" width="39%"  TextMode="Password"  aria-describedby=" RequiredFieldValidator2 rev_txt_pan_no" MaxLength="10" onkeyup="ValidateInput(this);"></asp:TextBox>
+<%--                                    <asp:TextBox ID="txt_pan_no" runat="server"  ClientIDMode="Static"  width="39%"   aria-describedby=" RequiredFieldValidator2 rev_txt_pan_no" MaxLength="10" onkeyup="ValidateInput(this);"></asp:TextBox>--%>
+                                  <asp:TextBox 
+    ID="txt_pan_no"
+    runat="server"
+    TextMode="SingleLine"  width="39%"
+    AutoComplete="off"
+    MaxLength="10" />
                                    <button type="button" onclick="togglePAN()" 
                                             style="border:none;background:none;cursor:pointer;">
                                         👁
@@ -281,8 +287,16 @@
                                     <span id="gst_span" runat="server" class="star">*</span>
                                 </td>
                                 <td align="left" valign="top">
-                                    <asp:TextBox ID="txt_GST_Number" runat="server" aria-describedby="rfv_txt_GST_Number rev_txt_GST_Number" CssClass="width320" MaxLength="15" onkeyup="ValidateInput(this);"></asp:TextBox>
-
+<%--                                    <asp:TextBox ID="txt_GST_Number" runat="server"  onchange="Val" ClientIDMode="Static" width="39%" aria-describedby="rfv_txt_GST_Number rev_txt_GST_Number" CssClass="width320" MaxLength="15" onkeyup="ValidateInput(this);"></asp:TextBox>--%>
+                                    <asp:TextBox 
+    ID="txt_GST_Number"
+    runat="server"
+    TextMode="SingleLine"
+    AutoComplete="off"  width="39%"
+    MaxLength="15" />
+                                     <button type="button" onclick="toggleGST()" style="border:none;background:none;cursor:pointer;">
+                                          👁
+                                     </button>
                                     <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender12" runat="server" FilterType="Numbers, UppercaseLetters, LowercaseLetters"
                                         TargetControlID="txt_GST_Number" />
                                     <asp:RequiredFieldValidator ControlToValidate="txt_GST_Number" ID="rfv_txt_GST_Number"
@@ -762,17 +776,55 @@
 
 </body>
 
-t>
-
 </html>
- <script>
- function togglePAN() {
-        var panInput = document.getElementById('<%= txt_pan_no.ClientID %>');
+<script>
+    function toggleGST() {
+        var gstInput = document.getElementById('txt_GST_Number');
+        gstInput.type = gstInput.type === "password" ? "text" : "password";
+    }
+</script>
+<script>
+    function togglePAN() {
+        var panInput = document.getElementById('txt_pan_no');
+        panInput.type = panInput.type === "password" ? "text" : "password";
+    }
+</script>
+<script>
+    function ValidateGSTPAN() {
+        var gst = $("#<%= txt_GST_Number.ClientID %>").val();
 
-     if (panInput.type === "password") {
-         panInput.type = "text";
-     } else {
-         panInput.type = "password";
-     }
- }
- </script>
+         if (!gst || gst.trim() === "") {
+             return;
+         }
+
+         $.ajax({
+             type: "POST",
+             url: "financial_information.aspx/Check_IS_GST_PAN_VALID",
+             data: JSON.stringify({
+                 GST_Number: gst
+             }),
+             contentType: "application/json; charset=utf-8",
+             dataType: "json",
+
+             success: function (response) {
+
+                 if (response.d && response.d !== "") {
+
+                     alert(response.d);
+
+                     $("#<%= txt_GST_Number.ClientID %>").val("");
+                    $("#<%= txt_GST_Number.ClientID %>").focus();
+                },
+
+                error: function (xhr, status, error) {
+
+                    console.log(error);
+                    alert("Error validating GST Number");
+
+                }
+            });
+    }
+
+    
+</script>
+

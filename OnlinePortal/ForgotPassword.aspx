@@ -79,7 +79,7 @@
                             <div class="loginmsg">
                                 <label for="txt_username">P.No.: </label>
                                 <i class="fa fa-id-badge" aria-hidden="true"></i>
-                                <asp:TextBox ID="txt_username" MaxLength="8" runat="server" class="width200" placeholder="P.No." tabindex="0" aria-describedby="rfv_txt_username"></asp:TextBox>
+                                <asp:TextBox ID="txt_username" MaxLength="8" runat="server" onpaste="return false" class="width200" placeholder="P.No." tabindex="0" aria-describedby="rfv_txt_username"></asp:TextBox>
 
                                 <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txt_username" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                     ValidationExpression="^[A-Za-z0-9]*$" ValidationGroup="confirm" runat="server" ErrorMessage="Please enter Personnel No."></asp:RegularExpressionValidator>

@@ -100,7 +100,7 @@
                                 <td align="left" width="16%" valign="top">Email : <span class="star">*</span>
                                 </td>
                                 <td align="left" valign="middle">
-                                    <asp:TextBox ID="txt_email" MaxLength="64" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" runat="server" class="width200"></asp:TextBox>
+                                    <asp:TextBox ID="txt_email" MaxLength="64" onblur="if (!/^[A-Za-z0-9@.]*$/.test(this.value)) { this.value = ''; }" runat="server" class="width200" onpaste="return false"></asp:TextBox>
                                     <asp:RequiredFieldValidator ID="Req_txt_txt_email" ValidationGroup="submit" runat="server" ControlToValidate="txt_email"
                                         ErrorMessage="Enter Email Id"></asp:RequiredFieldValidator><br />
                                     <asp:RegularExpressionValidator ID="Regular_txt_txt_email" runat="server" ControlToValidate="txt_email"

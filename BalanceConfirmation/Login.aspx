@@ -6,7 +6,8 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Login :: Balance Confirmation System :: Mazagon Dock Shipbuilders Limited</title>
          <%--Added by akash--%>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+<%--	<link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />--%>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" runat="server" />
 <link rel="stylesheet" href="../assets/css/custom.css">
     <%--   End--%>
 
@@ -376,7 +377,8 @@
                                           <label for="txtUserName">    <span style="font-weight: 600">User Name <span class="redap">*</span></span></label>
                                               <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 20px">
                                                   <img class="logimg" src="../img/prsn.png" al="" />
-                                                  <asp:TextBox ID="txtUserName" aria-describedby="RegularExpressionValidator1" runat="server" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" autocomplete="off" class="input_field inputform form-control" placeholder="Vendor Code" TabIndex="1"></asp:TextBox>
+                                                  <asp:TextBox ID="txtUserName" aria-describedby="RegularExpressionValidator1" runat="server" MaxLength="8" onblur="$(this).val(isNaN(parseFloat($(this).val())) ? '' : parseFloat($(this).val()))" 
+                                                      onpaste="return fasle" autocomplete="off" class="input_field inputform form-control" placeholder="Vendor Code" TabIndex="1"></asp:TextBox>
                                                   <asp:HiddenField ID="HDusername" runat="server" />
                                                   <asp:RegularExpressionValidator Display="Dynamic" ControlToValidate="txtUserName" ID="RegularExpressionValidator1" Font-Bold="true" ForeColor="Red"
                                                       ValidationExpression="^[0-9]*$" ValidationGroup="login" runat="server" ErrorMessage="Please enter valid username"></asp:RegularExpressionValidator>
@@ -388,7 +390,8 @@
                                               <label for="txtPassword"><span style="font-weight: 600">Password <span class="redap">*</span></span></label>
                                               <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 15px">
                                                   <img class="logimg" src="../img/key.png" alt="" />
-                                                  <asp:TextBox ID="txtPassword" aria-describedby="RequiredFieldValidator2" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" autocomplete="off" TextMode="Password" TabIndex="2"
+                                                  <asp:TextBox ID="txtPassword" aria-describedby="RequiredFieldValidator2" onkeypress="validateKeypressCustom();" runat="server" class="input_field inputform form-control" autocomplete="off" 
+                                                      onpaste="return fasle" TextMode="Password" TabIndex="2"
                                                       placeholder="पासवर्ड /Password"></asp:TextBox>
                                                   <asp:HiddenField ID="HDPassword" runat="server" />
                                                   <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Please enter password" ValidationGroup="login"

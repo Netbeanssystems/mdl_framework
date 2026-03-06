@@ -1,14 +1,15 @@
-﻿using System;
-using System.Data;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.IO;
-using ServiceProvider;
-using DataProvider;
+﻿using DataProvider;
 using MdlVendor;
+using ServiceProvider;
+using System;
+using System.Configuration;
+using System.Data;
+using System.IO;
 using System.Web;
 using System.Web.Configuration;
-using System.Configuration;
+using System.Web.Services;
+using System.Web.UI;
+using System.Web.UI.WebControls;
 
 
 public partial class financial_information : VendorPortalUserSession
@@ -36,7 +37,8 @@ public partial class financial_information : VendorPortalUserSession
                 SetInitialRow();
                 Check_SQL_Injection();
                 if (Session["login_vendor_id"].ToString() != null)
-                {
+                { 
+
                     Get_Visible_Status();
                     Label lbl_vendor_code = (Label)header.FindControl("lbl_vendor_code");
                     Label lbl_vendor_name = (Label)header.FindControl("lbl_vendor_name");
@@ -107,8 +109,25 @@ public partial class financial_information : VendorPortalUserSession
                 {
                     if (!string.IsNullOrEmpty(ds.Tables[0].Rows[0]["vendor_Reg_pan_no1"].ToString()))
                     {
-                        txt_pan_no.Text = ds.Tables[0].Rows[0]["vendor_Reg_pan_no1"].ToString();
+                        // txt_pan_no.text = ds.tables[0].rows[0]["vendor_reg_pan_no1"].tostring();
+
+                        if (!string.IsNullOrEmpty(ds.Tables[0].Rows[0]["vendor_Reg_pan_no1"].ToString()))
+                        {
+                            string pan = ds.Tables[0].Rows[0]["vendor_Reg_pan_no1"].ToString();
+
+                            if (!string.IsNullOrEmpty(pan))
+                            {
+                                // Store full PAN in session only
+                                Session["login_vendor_pan"] = pan;
+
+                                // Show masked PAN
+                                txt_pan_no.Text = MaskPAN(pan);
+                               // lbl_pan.value = MaskPAN(pan);
+                               // lbl_pan.value = MaskPAN(pan);
+                            }
+                        }
                     }
+
                     if (!string.IsNullOrEmpty(ds.Tables[0].Rows[0]["vendor_Reg_VAT"].ToString()))
                     {
                         txt_vat.Text = ds.Tables[0].Rows[0]["vendor_Reg_VAT"].ToString();
@@ -216,7 +235,15 @@ public partial class financial_information : VendorPortalUserSession
                     //NEW
                     if (!string.IsNullOrEmpty(ds.Tables[0].Rows[0]["GST_Number1"].ToString()))
                     {
-                        txt_GST_Number.Text = ds.Tables[0].Rows[0]["GST_Number1"].ToString();
+                       // txt_GST_Number.Text = ds.Tables[0].Rows[0]["GST_Number1"].ToString();
+                       // new code for GST masking
+                        string gst = ds.Tables[0].Rows[0]["GST_Number1"].ToString();
+
+                        if (!string.IsNullOrEmpty(gst))
+                        {
+                            Session["login_vendor_gst"] = gst;
+                            txt_GST_Number.Text = MaskGST(gst);
+                        }
                     }
                     if (ds.Tables[0].Rows[0]["Vendor_Loss_Incurred_Last_Three_Year_Status"].ToString() == "Y")
                     {
@@ -311,7 +338,31 @@ public partial class financial_information : VendorPortalUserSession
                 }
                 if (!string.IsNullOrEmpty(txt_pan_no.Text.ToString()))
                 {
-                    InsertData[2] = Server.HtmlEncode(txt_pan_no.Text).Replace("'", "''");
+                    // InsertData[2] = Server.HtmlEncode(txt_pan_no.Text).Replace("'", "''");
+                    //InsertData[2] = CryptoHelper.Encrypt(Server.HtmlEncode(txt_pan_no.Text));
+
+                    // new  logic
+                    string submittedPan = txt_pan_no.Text.Trim();
+                    string originalPan = Session["login_vendor_pan"]?.ToString();
+
+                    if (!string.IsNullOrEmpty(submittedPan))
+                    {
+                        if (!string.IsNullOrEmpty(originalPan) &&
+                            submittedPan == MaskPAN(originalPan))
+                        {
+                            // User did NOT change PAN
+                            InsertData[2] = originalPan;
+                        }
+                        else
+                        {
+                            // User entered new PAN
+                            InsertData[2] = submittedPan.ToUpper();
+                        }
+                    }
+                    else
+                    {
+                        InsertData[2] = DBNull.Value;
+                    }
                 }
                 else
                 {
@@ -619,7 +670,30 @@ public partial class financial_information : VendorPortalUserSession
                 }
                 if (!string.IsNullOrEmpty(txt_GST_Number.Text))
                 {
-                    InsertData[35] = txt_GST_Number.Text.ToString();
+                    //  InsertData[35] = txt_GST_Number.Text.ToString();
+                    //InsertData[35] = CryptoHelper.Encrypt(txt_GST_Number.Text);
+
+                    string submittedGst = txt_GST_Number.Text.Trim();
+                    string originalGst = Session["login_vendor_gst"]?.ToString();
+
+                    if (!string.IsNullOrEmpty(submittedGst))
+                    {
+                        if (!string.IsNullOrEmpty(originalGst) &&
+                            submittedGst == MaskGST(originalGst))
+                        {
+                            // User did NOT change GST
+                            InsertData[35] = originalGst;
+                        }
+                        else
+                        {
+                            // User entered new GST
+                            InsertData[35] = submittedGst.ToUpper();
+                        }
+                    }
+                    else
+                    {
+                        InsertData[35] = DBNull.Value;
+                    }
                 }
                 else
                 {
@@ -1565,24 +1639,58 @@ public partial class financial_information : VendorPortalUserSession
     }
 
 
-    [System.Web.Services.WebMethod]
-    public static string Check_IS_GST_PAN_VALID(string PAN_Number, string GST_Number)
+    //[System.Web.Services.WebMethod]
+    //public static string Check_IS_GST_PAN_VALID(string PAN_Number, string GST_Number)
+    //{
+    //    string msg = "";
+
+    //    if (PAN_Number != "" && GST_Number != "")
+    //    {
+    //        if (GST_Number.Contains(PAN_Number))
+    //        {
+    //        }
+    //        else
+    //        {
+    //            msg = " Invalid GST Number";
+    //        }
+    //    }
+    //    return msg;
+    //}
+
+    [System.Web.Services.WebMethod(EnableSession = true)]
+    public static string Check_IS_GST_PAN_VALID(string GST_Number)
     {
-        string msg = "";
-
-        if (PAN_Number != "" && GST_Number != "")
+        try
         {
-            if (GST_Number.Contains(PAN_Number))
-            {
-            }
-            else
-            {
-                msg = " Invalid GST Number";
-            }
-        }
-        return msg;
-    }
+            if (string.IsNullOrWhiteSpace(GST_Number) || GST_Number.Length < 12)
+                return "";
 
+            string panFromGST = GST_Number.Substring(2, 10);
+
+            // Get current PAN (prefer textbox value)
+            string currentPan = HttpContext.Current.Request.Form["txt_pan_no"];
+
+            // If textbox not available, fallback to session
+            if (string.IsNullOrEmpty(currentPan))
+            {
+                currentPan = HttpContext.Current.Session["login_vendor_pan"]?.ToString();
+            }
+
+            if (string.IsNullOrEmpty(currentPan))
+                return "";
+
+            if (!panFromGST.Equals(currentPan, StringComparison.OrdinalIgnoreCase))
+            {
+                return "Invalid GST Number (PAN mismatch)";
+            }
+
+            return "";
+        }
+        catch
+        {
+            return "Validation error.";
+        }
+    }
     private void checkSession()
     {
         try
@@ -1597,5 +1705,22 @@ public partial class financial_information : VendorPortalUserSession
         {
             vendor.ErrorLog(ex.Message, ex.StackTrace);
         }
+    }
+
+    // code for masking PAN & GST
+    private string MaskPAN(string pan)
+    {
+        if (string.IsNullOrEmpty(pan) || pan.Length != 10)
+            return "";
+
+        return pan.Substring(0, 2) + "XXXXXX" + pan.Substring(8, 2);
+    }
+
+    private string MaskGST(string gst)
+    {
+        if (string.IsNullOrEmpty(gst) || gst.Length != 15)
+            return "";
+
+        return gst.Substring(0, 2) + "XXXXXXXXXX" + gst.Substring(12, 3);
     }
 }
